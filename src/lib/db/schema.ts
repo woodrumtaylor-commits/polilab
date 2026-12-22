@@ -12,7 +12,16 @@ export const users = sqliteTable("users", {
   name: text("name").notNull(),
   passwordHash: text("password_hash").notNull(),
   role: text("role", { enum: ["instructor", "student"] }).notNull(),
+  /** True after an instructor set a temporary password: the student must choose a new one before doing anything else. */
+  mustChangePassword: integer("must_change_password", { mode: "boolean" }).notNull().default(false),
   createdAt: createdAt(),
+});
+
+/** Failed sign-ins per key (e-mail, e-mail + address, or address) in a fixed time window. See lib/auth/throttle.ts. */
+export const loginAttempts = sqliteTable("login_attempts", {
+  key: text("key").primaryKey(),
+  count: integer("count").notNull(),
+  windowStartedAt: integer("window_started_at", { mode: "timestamp_ms" }).notNull(),
 });
 
 export const sessions = sqliteTable(
@@ -39,7 +48,8 @@ export const courses = sqliteTable(
     title: text("title").notNull(),
     /** Free text, e.g. "Fall 2027". */
     term: text("term").notNull().default(""),
-    datasetId: text("dataset_id").notNull().default("ces2024"),
+    /** A dataset id from lib/data/registry.ts. */
+    datasetId: text("dataset_id").notNull(),
     /** Short code students type to enrol. */
     joinCode: text("join_code").notNull().unique(),
     archived: integer("archived", { mode: "boolean" }).notNull().default(false),
@@ -75,6 +85,11 @@ export const assignments = sqliteTable(
       .references(() => courses.id, { onDelete: "cascade" }),
     /** Lab template this assignment was created from, if any. */
     templateId: text("template_id"),
+    /**
+     * Dataset the questions and keys are about: the lab template's, or the course's for blank assignments.
+     * Always set by the app; the empty default exists only because SQLite needs one to add the column.
+     */
+    datasetId: text("dataset_id").notNull().default(""),
     title: text("title").notNull(),
     /** Markdown shown at the top of the assignment. */
     description: text("description").notNull().default(""),
