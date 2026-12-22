@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local databases and per-agent build folders
+/.data/
+/.next-*/
+/test-results/
+/playwright-report/
+/data-pipeline/raw/
+/data-pipeline/venv/
+!.env.example

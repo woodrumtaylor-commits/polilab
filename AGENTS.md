@@ -15,3 +15,25 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## PoliLab project conventions
+
+PoliLab is a browser-based statistics lab for undergraduate political-science research-methods courses.
+Read `docs/ARCHITECTURE.md` first. The rules that matter most:
+
+- **Next.js 16, App Router, previous caching model.** `cacheComponents` is off, so pages that read cookies or the
+  database are simply dynamic. `cookies()`, `headers()`, `params` and `searchParams` are async: always `await` them.
+  Read the bundled docs in `node_modules/next/dist/docs/` before using a Next.js API you have not used in this repo.
+- **Contracts are shared.** `src/lib/data/types.ts`, `src/lib/stats/types.ts` and `src/lib/assignments/types.ts`
+  are imported everywhere. Add optional fields freely; do not rename or remove fields without updating every consumer.
+- **Answer keys are server-only.** Anything under `src/lib/labs`, the `keys` column of assignments, and any
+  `AnswerKeys` value must never reach a student's browser unless the assignment's reveal policy allows it.
+  Never import `src/lib/labs` or `src/lib/db` from a client component.
+- **Statistics run in the browser.** `src/lib/stats`, `src/lib/interpret`, `src/lib/rcode` and `src/lib/data`
+  (except `load-node.ts`) are pure TypeScript with no Node or React imports.
+- **UI.** Use the primitives in `src/components/ui`. Brand colour is `brand-*` (violet); red and blue are reserved
+  for partisan data (`text-dem`, `bg-rep`, ...) and red also for errors. Light theme only. Write for undergraduates:
+  plain words, no jargon without a definition.
+- **Tests.** `npm test` (Vitest) for logic, `npm run test:e2e` (Playwright) for flows. `npm run typecheck` must pass.
+- **Dev servers.** To run more than one at a time, give each its own build folder, port and database:
+  `NEXT_DIST_DIR=.next-x DATABASE_URL=file:./.data/x.db npx next dev -p 3101`.
