@@ -30,7 +30,7 @@ export interface Filter {
 }
 
 interface SpecBase {
-  /** Dataset id, e.g. "ces2024". */
+  /** Dataset id, e.g. "cps2024". */
   dataset: string;
   /** Use survey weights. Treated as false when the dataset has none. */
   weighted: boolean;

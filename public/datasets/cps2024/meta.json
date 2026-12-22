@@ -1,0 +1,1579 @@
+{
+  "formatVersion": 1,
+  "id": "cps2024",
+  "title": "Who votes? Current Population Survey, November 2024 (teaching extract)",
+  "shortTitle": "CPS 2024",
+  "description": "72,590 adult U.S. citizens from the Census Bureau's survey on the 2024 election: who registered, who voted, how and why not, with demographics, education, income, work, household and state. It does not ask about party or candidate choice. Confidence intervals and tests computed from this file use the weights but not the survey's clustered sample design, so they are too narrow: for national turnout, about two-thirds as wide as the Census Bureau's own margin of error.",
+  "citation": "Current Population Survey, November 2024: Voting and Registration Supplement [machine-readable data file] conducted by the Bureau of the Census for the Bureau of Labor Statistics. Washington: Bureau of the Census [producer and distributor], 2024.",
+  "sourceUrl": "https://www.census.gov/data/datasets/time-series/demo/cps/cps-supp_cps-repwgt/cps-voting.html",
+  "sourceVersion": "Public-use file nov24pub.csv; technical documentation cpsnov24.pdf",
+  "license": "U.S. government public-use data. The Census Bureau's catalog entry for this supplement (api.census.gov/data/2024/cps/voting/nov.json) says \"rights\": \"public\" and \"license\": \"https://creativecommons.org/publicdomain/zero/1.0/\". Recoded by PoliLab; per the Bureau, \"Conclusions drawn from any analysis of these data are the sole responsibility of the performing party.\"",
+  "n": 72590,
+  "rowLabels": null,
+  "topics": [
+    {
+      "id": "voting",
+      "label": "Voting"
+    },
+    {
+      "id": "registration",
+      "label": "Registration"
+    },
+    {
+      "id": "demographics",
+      "label": "Demographics"
+    },
+    {
+      "id": "economic",
+      "label": "Education, income and work"
+    },
+    {
+      "id": "household",
+      "label": "Household"
+    },
+    {
+      "id": "place",
+      "label": "Place"
+    }
+  ],
+  "weights": [
+    {
+      "name": "weight",
+      "label": "Person weight (Census final weight divided by its mean, so it averages 1)",
+      "role": "default",
+      "source": "PWSSWGT"
+    }
+  ],
+  "variables": [
+    {
+      "name": "voted",
+      "label": "Voted in the November 2024 election",
+      "question": "In any election, some people are not able to vote because they are sick or busy or have some other reason, and others do not want to vote. Did (you/name) vote in the election held on Tuesday, November 5, 2024?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "Did not vote"
+        },
+        {
+          "code": 1,
+          "label": "Voted"
+        }
+      ],
+      "topic": "voting",
+      "source": [
+        "PES1"
+      ],
+      "note": "People who answered yes or no. Missing for 9,495 people: \"don't know\", refused, and 7,398 people with no voting-supplement interview. Leaving them out makes turnout look higher than the Census Bureau's published rate: use voted_census for that. Answers are self-reports, or reports by another household member; they were not checked against voting records.",
+      "storage": "u8",
+      "validN": 63095
+    },
+    {
+      "name": "voted_census",
+      "label": "Voted (Census Bureau convention: no answer counts as not voting)",
+      "question": "In any election, some people are not able to vote because they are sick or busy or have some other reason, and others do not want to vote. Did (you/name) vote in the election held on Tuesday, November 5, 2024?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "Did not vote or no answer"
+        },
+        {
+          "code": 1,
+          "label": "Voted"
+        }
+      ],
+      "topic": "voting",
+      "source": [
+        "PES1"
+      ],
+      "note": "Everyone in the file. This is how the Census Bureau computes its published turnout rate of 65.3% of adult citizens: reported voters divided by all adult citizens, so people who did not know, refused or were not interviewed for the supplement stay in the denominator as if they had not voted.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "vote_answer",
+      "label": "Answer to the voting question, including no answer",
+      "question": "In any election, some people are not able to vote because they are sick or busy or have some other reason, and others do not want to vote. Did (you/name) vote in the election held on Tuesday, November 5, 2024?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Yes, voted"
+        },
+        {
+          "code": 2,
+          "label": "No, did not vote"
+        },
+        {
+          "code": 3,
+          "label": "No answer"
+        }
+      ],
+      "topic": "voting",
+      "source": [
+        "PES1",
+        "PRSUPINT"
+      ],
+      "note": "\"No answer\" combines don't know (1,080), refused (1,017) and people with no voting-supplement interview (7,398). Shows why voted and voted_census give different turnout rates.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "vote_method",
+      "label": "How the ballot was cast",
+      "question": "Did (you/he/she) vote in person or did (you/he/she) vote by mail? Was that on election day or before election day?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "In person on Election Day"
+        },
+        {
+          "code": 2,
+          "label": "In person before Election Day"
+        },
+        {
+          "code": 3,
+          "label": "By mail"
+        }
+      ],
+      "topic": "voting",
+      "source": [
+        "PES5",
+        "PES6"
+      ],
+      "note": "Voters only. Same three groups as the Census Bureau's published Table 14: every mail ballot is in \"By mail\", whenever it was sent. In-person voters who did not say when they voted are missing.",
+      "storage": "u8",
+      "validN": 48106
+    },
+    {
+      "name": "voted_by_mail",
+      "label": "Voted by mail",
+      "question": "Did (you/he/she) vote in person or did (you/he/she) vote by mail?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "In person"
+        },
+        {
+          "code": 1,
+          "label": "By mail"
+        }
+      ],
+      "topic": "voting",
+      "source": [
+        "PES5"
+      ],
+      "note": "Voters only; don't know, refused and no response are missing.",
+      "storage": "u8",
+      "validN": 48169
+    },
+    {
+      "name": "voted_early",
+      "label": "Voted before Election Day",
+      "question": "Was that on election day or before election day?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "On Election Day"
+        },
+        {
+          "code": 1,
+          "label": "Before Election Day"
+        }
+      ],
+      "topic": "voting",
+      "source": [
+        "PES6"
+      ],
+      "note": "Voters only, in person and by mail together; don't know, refused and no response are missing.",
+      "storage": "u8",
+      "validN": 48114
+    },
+    {
+      "name": "why_not_voted",
+      "label": "Main reason for not voting",
+      "question": "What was the main reason (you/name) did not vote?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Illness or disability"
+        },
+        {
+          "code": 2,
+          "label": "Out of town"
+        },
+        {
+          "code": 3,
+          "label": "Forgot"
+        },
+        {
+          "code": 4,
+          "label": "Not interested, vote wouldn't matter"
+        },
+        {
+          "code": 5,
+          "label": "Too busy, schedule conflict"
+        },
+        {
+          "code": 6,
+          "label": "Didn't like candidates or issues"
+        },
+        {
+          "code": 7,
+          "label": "Registration problems"
+        },
+        {
+          "code": 8,
+          "label": "Transportation, polling place or weather"
+        },
+        {
+          "code": 9,
+          "label": "Other reason"
+        }
+      ],
+      "topic": "voting",
+      "source": [
+        "PES4"
+      ],
+      "note": "Asked only of people who said they were registered but did not vote; missing for everyone else. Category 8 combines three small answers: transportation problems, inconvenient hours or polling place or long lines, and bad weather.",
+      "storage": "u8",
+      "validN": 5313
+    },
+    {
+      "name": "self_report",
+      "label": "Answered the voting questions for themselves",
+      "question": "INTERVIEWER CHECK ITEM: Who reported for this person?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "Another household member answered"
+        },
+        {
+          "code": 1,
+          "label": "Answered for self"
+        }
+      ],
+      "topic": "voting",
+      "source": [
+        "PESCK4"
+      ],
+      "note": "One household member may answer for the others (a \"proxy\" report). Filled in by the interviewer, not asked. Missing for people with no voting-supplement interview.",
+      "storage": "u8",
+      "validN": 65011
+    },
+    {
+      "name": "registered",
+      "label": "Registered to vote in November 2024",
+      "question": "(Were you/Was name) registered to vote in the November 5, 2024 election?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "Not registered"
+        },
+        {
+          "code": 1,
+          "label": "Registered"
+        }
+      ],
+      "topic": "registration",
+      "source": [
+        "PES1",
+        "PES2"
+      ],
+      "note": "Voters were not asked this question and are counted as registered. Missing for people who gave no yes/no answer or had no supplement interview. Use registered_census for the Census Bureau's published rate.",
+      "storage": "u8",
+      "validN": 62772
+    },
+    {
+      "name": "registered_census",
+      "label": "Registered (Census Bureau convention: no answer counts as not registered)",
+      "question": "(Were you/Was name) registered to vote in the November 5, 2024 election?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "Not registered or no answer"
+        },
+        {
+          "code": 1,
+          "label": "Registered"
+        }
+      ],
+      "topic": "registration",
+      "source": [
+        "PES1",
+        "PES2"
+      ],
+      "note": "Everyone in the file. This is how the Census Bureau computes its published registration rate of 73.6% of adult citizens: voters plus others who said they were registered, divided by all adult citizens.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "how_registered",
+      "label": "How they last registered to vote",
+      "question": "There are various places and ways people can register to vote. The last time (you/name) registered, how did (you/name) register to vote?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Motor vehicle office"
+        },
+        {
+          "code": 2,
+          "label": "Town, county or government office"
+        },
+        {
+          "code": 3,
+          "label": "By mail"
+        },
+        {
+          "code": 4,
+          "label": "Online"
+        },
+        {
+          "code": 5,
+          "label": "At the polling place"
+        },
+        {
+          "code": 6,
+          "label": "School, hospital or campus"
+        },
+        {
+          "code": 7,
+          "label": "Registration drive"
+        },
+        {
+          "code": 8,
+          "label": "Other way"
+        }
+      ],
+      "topic": "registration",
+      "source": [
+        "PES7"
+      ],
+      "note": "Registered people only. 9,583 registered people did not know and are missing, as are refusals. \"Other way\" combines other (2,318 people) and public assistance agencies (453).",
+      "storage": "u8",
+      "validN": 44294
+    },
+    {
+      "name": "why_not_registered",
+      "label": "Main reason for not being registered",
+      "question": "Which of the following was the MAIN reason (you/name) (were/was) not registered to vote?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Not interested in the election or politics"
+        },
+        {
+          "code": 2,
+          "label": "Missed the registration deadline"
+        },
+        {
+          "code": 3,
+          "label": "Not eligible to vote"
+        },
+        {
+          "code": 4,
+          "label": "Permanent illness or disability"
+        },
+        {
+          "code": 5,
+          "label": "Vote would not make a difference"
+        },
+        {
+          "code": 6,
+          "label": "Did not know where or how to register"
+        },
+        {
+          "code": 7,
+          "label": "Did not meet residency requirements"
+        },
+        {
+          "code": 8,
+          "label": "Other reason"
+        }
+      ],
+      "topic": "registration",
+      "source": [
+        "PES3"
+      ],
+      "note": "Asked only of people who said they were not registered; missing for everyone else. \"Other reason\" includes difficulty with English (91 people).",
+      "storage": "u8",
+      "validN": 8229
+    },
+    {
+      "name": "age",
+      "label": "Age",
+      "level": "interval",
+      "topic": "demographics",
+      "source": [
+        "PRTAGE"
+      ],
+      "note": "Top-coded by the Census Bureau to protect privacy: 80 means 80 to 84, and 85 means 85 or older. The Bureau also masks some ages.",
+      "unit": "years",
+      "min": 18,
+      "max": 85,
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "age4",
+      "label": "Age group (4 categories)",
+      "level": "ordinal",
+      "values": [
+        {
+          "code": 1,
+          "label": "18-29"
+        },
+        {
+          "code": 2,
+          "label": "30-44"
+        },
+        {
+          "code": 3,
+          "label": "45-64"
+        },
+        {
+          "code": 4,
+          "label": "65 or older"
+        }
+      ],
+      "topic": "demographics",
+      "source": [
+        "PRTAGE"
+      ],
+      "note": "Grouped from age.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "age7",
+      "label": "Age group (7 categories)",
+      "level": "ordinal",
+      "values": [
+        {
+          "code": 1,
+          "label": "18-24"
+        },
+        {
+          "code": 2,
+          "label": "25-34"
+        },
+        {
+          "code": 3,
+          "label": "35-44"
+        },
+        {
+          "code": 4,
+          "label": "45-54"
+        },
+        {
+          "code": 5,
+          "label": "55-64"
+        },
+        {
+          "code": 6,
+          "label": "65-74"
+        },
+        {
+          "code": 7,
+          "label": "75 or older"
+        }
+      ],
+      "topic": "demographics",
+      "source": [
+        "PRTAGE"
+      ],
+      "note": "Grouped from age, using the age groups in the Census Bureau's published Table 1.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "sex",
+      "label": "Sex",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Male"
+        },
+        {
+          "code": 2,
+          "label": "Female"
+        }
+      ],
+      "topic": "demographics",
+      "source": [
+        "PESEX"
+      ],
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "race",
+      "label": "Race and Hispanic origin",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "White"
+        },
+        {
+          "code": 2,
+          "label": "Black"
+        },
+        {
+          "code": 3,
+          "label": "Hispanic"
+        },
+        {
+          "code": 4,
+          "label": "Asian"
+        },
+        {
+          "code": 5,
+          "label": "Other or multiracial"
+        }
+      ],
+      "topic": "demographics",
+      "source": [
+        "PEHSPNON",
+        "PTDTRACE"
+      ],
+      "note": "Hispanic people of any race are in \"Hispanic\"; the other groups are non-Hispanic. White, Black and Asian mean that race only. \"Other or multiracial\" combines American Indian or Alaska Native, Native Hawaiian or Pacific Islander, and two or more races.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "naturalized",
+      "label": "Became a citizen by naturalization",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "Citizen from birth"
+        },
+        {
+          "code": 1,
+          "label": "Naturalized citizen"
+        }
+      ],
+      "topic": "demographics",
+      "source": [
+        "PRCITSHP"
+      ],
+      "note": "Everyone in the file is a U.S. citizen. \"Citizen from birth\" combines people born in the United States, born in Puerto Rico or another U.S. island area, and born abroad to an American parent.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "veteran",
+      "label": "Ever served on active duty",
+      "question": "Did you ever serve on active duty in the U.S. Armed Forces?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "No"
+        },
+        {
+          "code": 1,
+          "label": "Yes"
+        }
+      ],
+      "topic": "demographics",
+      "source": [
+        "PEAFEVER"
+      ],
+      "note": "People serving in the Armed Forces now are not in the file.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "disability",
+      "label": "Has a disability",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "No"
+        },
+        {
+          "code": 1,
+          "label": "Yes"
+        }
+      ],
+      "topic": "demographics",
+      "source": [
+        "PRDISFLG"
+      ],
+      "note": "Yes if any of six conditions was reported: serious difficulty hearing; seeing; concentrating, remembering or making decisions; walking or climbing stairs; or any difficulty dressing or bathing, or doing errands alone.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "educ",
+      "label": "Education",
+      "question": "What is the highest level of school ... has completed or the highest degree ... has received?",
+      "level": "ordinal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Less than high school"
+        },
+        {
+          "code": 2,
+          "label": "High school graduate"
+        },
+        {
+          "code": 3,
+          "label": "Some college or associate degree"
+        },
+        {
+          "code": 4,
+          "label": "Bachelor's degree"
+        },
+        {
+          "code": 5,
+          "label": "Advanced degree"
+        }
+      ],
+      "topic": "economic",
+      "source": [
+        "PEEDUCA"
+      ],
+      "note": "Collapsed from 16 categories. High school graduate includes a GED. Advanced degree means a master's, professional or doctorate degree.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "college",
+      "label": "Has a bachelor's degree or more",
+      "question": "What is the highest level of school ... has completed or the highest degree ... has received?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "No"
+        },
+        {
+          "code": 1,
+          "label": "Yes"
+        }
+      ],
+      "topic": "economic",
+      "source": [
+        "PEEDUCA"
+      ],
+      "note": "Yes for the top two categories of educ.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "educ_years",
+      "label": "Years of schooling (approximate)",
+      "question": "What is the highest level of school ... has completed or the highest degree ... has received?",
+      "level": "interval",
+      "topic": "economic",
+      "source": [
+        "PEEDUCA"
+      ],
+      "note": "An approximation: the survey records the highest grade or degree, not years. Grades 9 to 12 keep their number and grouped lower grades take the midpoint (1st-4th = 2.5, 5th-6th = 5.5, 7th-8th = 7.5). High school graduate = 12, some college without a degree = 13, associate degree = 14, bachelor's = 16. All advanced degrees = 18, because their length varies.",
+      "unit": "years",
+      "min": 0,
+      "max": 18,
+      "storage": "f32",
+      "validN": 72590
+    },
+    {
+      "name": "enrolled",
+      "label": "Enrolled in school (ages 18-54)",
+      "question": "Last week, were you enrolled in a high school, college, or university?",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "No"
+        },
+        {
+          "code": 1,
+          "label": "Yes"
+        }
+      ],
+      "topic": "economic",
+      "source": [
+        "PESCHENR"
+      ],
+      "note": "Asked only of people aged 16 to 54; missing for anyone 55 or older.",
+      "storage": "u8",
+      "validN": 39747
+    },
+    {
+      "name": "income",
+      "label": "Family income",
+      "level": "ordinal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Under $25,000"
+        },
+        {
+          "code": 2,
+          "label": "$25,000-$49,999"
+        },
+        {
+          "code": 3,
+          "label": "$50,000-$74,999"
+        },
+        {
+          "code": 4,
+          "label": "$75,000-$99,999"
+        },
+        {
+          "code": 5,
+          "label": "$100,000-$149,999"
+        },
+        {
+          "code": 6,
+          "label": "$150,000 or more"
+        }
+      ],
+      "topic": "economic",
+      "source": [
+        "HEFAMINC"
+      ],
+      "note": "Collapsed from 16 brackets. Total income of the family over the last 12 months. The Census Bureau filled in (\"allocated\") this item for 20% of people in this file whose family income was not reported, so treat it with caution.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "income_k",
+      "label": "Family income (thousands of dollars, capped at 150)",
+      "level": "interval",
+      "topic": "economic",
+      "source": [
+        "HEFAMINC"
+      ],
+      "note": "Midpoint of each of the 16 income brackets. The top bracket, \"$150,000 or more\", has no midpoint, so it is set to 150, its lower limit. That is 24% of adult citizens, so the mean understates true average income. Total income of the family over the last 12 months. The Census Bureau filled in (\"allocated\") this item for 20% of people in this file whose family income was not reported, so treat it with caution.",
+      "unit": "thousand dollars",
+      "min": 2.5,
+      "max": 150,
+      "storage": "f32",
+      "validN": 72590
+    },
+    {
+      "name": "employment",
+      "label": "Employment status",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Employed"
+        },
+        {
+          "code": 2,
+          "label": "Unemployed"
+        },
+        {
+          "code": 3,
+          "label": "Retired"
+        },
+        {
+          "code": 4,
+          "label": "Disabled, not in labor force"
+        },
+        {
+          "code": 5,
+          "label": "Other, not in labor force"
+        }
+      ],
+      "topic": "economic",
+      "source": [
+        "PEMLR"
+      ],
+      "note": "Status in the week before the survey. Unemployed means on layoff or looking for work.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "work_class",
+      "label": "Type of employer",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Private company"
+        },
+        {
+          "code": 2,
+          "label": "Nonprofit"
+        },
+        {
+          "code": 3,
+          "label": "Government"
+        },
+        {
+          "code": 4,
+          "label": "Self-employed"
+        }
+      ],
+      "topic": "economic",
+      "source": [
+        "PEIO1COW",
+        "PEMLR"
+      ],
+      "note": "Main job of employed people; missing for everyone else and for the few unpaid family workers. Government combines federal, state and local. Self-employed includes people whose business is incorporated; the Census Bureau's published Table 6 counts those as private industry.",
+      "storage": "u8",
+      "validN": 42668
+    },
+    {
+      "name": "hours",
+      "label": "Usual hours worked per week, all jobs",
+      "question": "How many hours per week do you usually work at your main job? How many hours per week do you usually work at your other (job/jobs)?",
+      "level": "interval",
+      "topic": "economic",
+      "source": [
+        "PEHRUSLT"
+      ],
+      "note": "Employed people only. Missing for 2,849 workers whose hours vary.",
+      "unit": "hours",
+      "min": 0,
+      "max": 140,
+      "storage": "u8",
+      "validN": 39838
+    },
+    {
+      "name": "marital",
+      "label": "Marital status",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Married"
+        },
+        {
+          "code": 2,
+          "label": "Widowed"
+        },
+        {
+          "code": 3,
+          "label": "Divorced or separated"
+        },
+        {
+          "code": 4,
+          "label": "Never married"
+        }
+      ],
+      "topic": "household",
+      "source": [
+        "PEMARITL"
+      ],
+      "note": "Married includes people whose spouse lives elsewhere, unless they are separated.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "married",
+      "label": "Married",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "No"
+        },
+        {
+          "code": 1,
+          "label": "Yes"
+        }
+      ],
+      "topic": "household",
+      "source": [
+        "PEMARITL"
+      ],
+      "note": "Yes for the first category of marital.",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "children",
+      "label": "Number of own children under 18 at home",
+      "level": "interval",
+      "topic": "household",
+      "source": [
+        "PRNMCHLD"
+      ],
+      "note": "The person's own children who live in the household. Other children living there are not counted.",
+      "unit": "children",
+      "min": 0,
+      "max": 11,
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "parent",
+      "label": "Has own child under 18 at home",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "No"
+        },
+        {
+          "code": 1,
+          "label": "Yes"
+        }
+      ],
+      "topic": "household",
+      "source": [
+        "PRNMCHLD"
+      ],
+      "note": "Yes if children is 1 or more. Parents whose children are grown or live elsewhere are \"No\".",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "household_size",
+      "label": "Number of people in the household",
+      "level": "interval",
+      "topic": "household",
+      "source": [
+        "HRNUMHOU"
+      ],
+      "unit": "people",
+      "min": 1,
+      "max": 16,
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "own_home",
+      "label": "Lives in an owned home",
+      "question": "Are your living quarters...",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "Rented or rent-free"
+        },
+        {
+          "code": 1,
+          "label": "Owned"
+        }
+      ],
+      "topic": "household",
+      "source": [
+        "HETENURE"
+      ],
+      "note": "Owned means owned or being bought by someone in the household, not necessarily this person. The other category combines rented for cash and occupied without paying rent (799 people).",
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "residence",
+      "label": "Time living at current address",
+      "question": "How long (have you/has name) lived at this address?",
+      "level": "ordinal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Less than 1 year"
+        },
+        {
+          "code": 2,
+          "label": "1-2 years"
+        },
+        {
+          "code": 3,
+          "label": "3-4 years"
+        },
+        {
+          "code": 4,
+          "label": "5 years or longer"
+        }
+      ],
+      "topic": "household",
+      "source": [
+        "PRS8"
+      ],
+      "note": "Asked at the end of the supplement. Missing for people with no voting-supplement interview and 1,541 others with no recorded answer.",
+      "storage": "u8",
+      "validN": 63651
+    },
+    {
+      "name": "metro",
+      "label": "Lives in a metropolitan area",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "Nonmetropolitan"
+        },
+        {
+          "code": 1,
+          "label": "Metropolitan"
+        }
+      ],
+      "topic": "place",
+      "source": [
+        "GTMETSTA"
+      ],
+      "note": "Missing for 817 people whose area is not identified, to protect privacy.",
+      "storage": "u8",
+      "validN": 71773
+    },
+    {
+      "name": "region",
+      "label": "Census region",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Northeast"
+        },
+        {
+          "code": 2,
+          "label": "Midwest"
+        },
+        {
+          "code": 3,
+          "label": "South"
+        },
+        {
+          "code": 4,
+          "label": "West"
+        }
+      ],
+      "topic": "place",
+      "source": [
+        "GEREG"
+      ],
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "division",
+      "label": "Census division",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "New England"
+        },
+        {
+          "code": 2,
+          "label": "Middle Atlantic"
+        },
+        {
+          "code": 3,
+          "label": "East North Central"
+        },
+        {
+          "code": 4,
+          "label": "West North Central"
+        },
+        {
+          "code": 5,
+          "label": "South Atlantic"
+        },
+        {
+          "code": 6,
+          "label": "East South Central"
+        },
+        {
+          "code": 7,
+          "label": "West South Central"
+        },
+        {
+          "code": 8,
+          "label": "Mountain"
+        },
+        {
+          "code": 9,
+          "label": "Pacific"
+        }
+      ],
+      "topic": "place",
+      "source": [
+        "GEDIV"
+      ],
+      "storage": "u8",
+      "validN": 72590
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Alabama"
+        },
+        {
+          "code": 2,
+          "label": "Alaska"
+        },
+        {
+          "code": 4,
+          "label": "Arizona"
+        },
+        {
+          "code": 5,
+          "label": "Arkansas"
+        },
+        {
+          "code": 6,
+          "label": "California"
+        },
+        {
+          "code": 8,
+          "label": "Colorado"
+        },
+        {
+          "code": 9,
+          "label": "Connecticut"
+        },
+        {
+          "code": 10,
+          "label": "Delaware"
+        },
+        {
+          "code": 11,
+          "label": "District of Columbia"
+        },
+        {
+          "code": 12,
+          "label": "Florida"
+        },
+        {
+          "code": 13,
+          "label": "Georgia"
+        },
+        {
+          "code": 15,
+          "label": "Hawaii"
+        },
+        {
+          "code": 16,
+          "label": "Idaho"
+        },
+        {
+          "code": 17,
+          "label": "Illinois"
+        },
+        {
+          "code": 18,
+          "label": "Indiana"
+        },
+        {
+          "code": 19,
+          "label": "Iowa"
+        },
+        {
+          "code": 20,
+          "label": "Kansas"
+        },
+        {
+          "code": 21,
+          "label": "Kentucky"
+        },
+        {
+          "code": 22,
+          "label": "Louisiana"
+        },
+        {
+          "code": 23,
+          "label": "Maine"
+        },
+        {
+          "code": 24,
+          "label": "Maryland"
+        },
+        {
+          "code": 25,
+          "label": "Massachusetts"
+        },
+        {
+          "code": 26,
+          "label": "Michigan"
+        },
+        {
+          "code": 27,
+          "label": "Minnesota"
+        },
+        {
+          "code": 28,
+          "label": "Mississippi"
+        },
+        {
+          "code": 29,
+          "label": "Missouri"
+        },
+        {
+          "code": 30,
+          "label": "Montana"
+        },
+        {
+          "code": 31,
+          "label": "Nebraska"
+        },
+        {
+          "code": 32,
+          "label": "Nevada"
+        },
+        {
+          "code": 33,
+          "label": "New Hampshire"
+        },
+        {
+          "code": 34,
+          "label": "New Jersey"
+        },
+        {
+          "code": 35,
+          "label": "New Mexico"
+        },
+        {
+          "code": 36,
+          "label": "New York"
+        },
+        {
+          "code": 37,
+          "label": "North Carolina"
+        },
+        {
+          "code": 38,
+          "label": "North Dakota"
+        },
+        {
+          "code": 39,
+          "label": "Ohio"
+        },
+        {
+          "code": 40,
+          "label": "Oklahoma"
+        },
+        {
+          "code": 41,
+          "label": "Oregon"
+        },
+        {
+          "code": 42,
+          "label": "Pennsylvania"
+        },
+        {
+          "code": 44,
+          "label": "Rhode Island"
+        },
+        {
+          "code": 45,
+          "label": "South Carolina"
+        },
+        {
+          "code": 46,
+          "label": "South Dakota"
+        },
+        {
+          "code": 47,
+          "label": "Tennessee"
+        },
+        {
+          "code": 48,
+          "label": "Texas"
+        },
+        {
+          "code": 49,
+          "label": "Utah"
+        },
+        {
+          "code": 50,
+          "label": "Vermont"
+        },
+        {
+          "code": 51,
+          "label": "Virginia"
+        },
+        {
+          "code": 53,
+          "label": "Washington"
+        },
+        {
+          "code": 54,
+          "label": "West Virginia"
+        },
+        {
+          "code": 55,
+          "label": "Wisconsin"
+        },
+        {
+          "code": 56,
+          "label": "Wyoming"
+        }
+      ],
+      "topic": "place",
+      "source": [
+        "GESTFIPS"
+      ],
+      "note": "Coded with federal (FIPS) state codes. State samples run from 650 to 5,787 people, so estimates for small states are imprecise.",
+      "storage": "u8",
+      "validN": 72590
+    }
+  ],
+  "columns": [
+    {
+      "name": "voted",
+      "storage": "u8",
+      "offset": 0,
+      "byteLength": 72590
+    },
+    {
+      "name": "voted_census",
+      "storage": "u8",
+      "offset": 72590,
+      "byteLength": 72590
+    },
+    {
+      "name": "vote_answer",
+      "storage": "u8",
+      "offset": 145180,
+      "byteLength": 72590
+    },
+    {
+      "name": "vote_method",
+      "storage": "u8",
+      "offset": 217770,
+      "byteLength": 72590
+    },
+    {
+      "name": "voted_by_mail",
+      "storage": "u8",
+      "offset": 290360,
+      "byteLength": 72590
+    },
+    {
+      "name": "voted_early",
+      "storage": "u8",
+      "offset": 362950,
+      "byteLength": 72590
+    },
+    {
+      "name": "why_not_voted",
+      "storage": "u8",
+      "offset": 435540,
+      "byteLength": 72590
+    },
+    {
+      "name": "self_report",
+      "storage": "u8",
+      "offset": 508130,
+      "byteLength": 72590
+    },
+    {
+      "name": "registered",
+      "storage": "u8",
+      "offset": 580720,
+      "byteLength": 72590
+    },
+    {
+      "name": "registered_census",
+      "storage": "u8",
+      "offset": 653310,
+      "byteLength": 72590
+    },
+    {
+      "name": "how_registered",
+      "storage": "u8",
+      "offset": 725900,
+      "byteLength": 72590
+    },
+    {
+      "name": "why_not_registered",
+      "storage": "u8",
+      "offset": 798490,
+      "byteLength": 72590
+    },
+    {
+      "name": "age",
+      "storage": "u8",
+      "offset": 871080,
+      "byteLength": 72590
+    },
+    {
+      "name": "age4",
+      "storage": "u8",
+      "offset": 943670,
+      "byteLength": 72590
+    },
+    {
+      "name": "age7",
+      "storage": "u8",
+      "offset": 1016260,
+      "byteLength": 72590
+    },
+    {
+      "name": "sex",
+      "storage": "u8",
+      "offset": 1088850,
+      "byteLength": 72590
+    },
+    {
+      "name": "race",
+      "storage": "u8",
+      "offset": 1161440,
+      "byteLength": 72590
+    },
+    {
+      "name": "naturalized",
+      "storage": "u8",
+      "offset": 1234030,
+      "byteLength": 72590
+    },
+    {
+      "name": "veteran",
+      "storage": "u8",
+      "offset": 1306620,
+      "byteLength": 72590
+    },
+    {
+      "name": "disability",
+      "storage": "u8",
+      "offset": 1379210,
+      "byteLength": 72590
+    },
+    {
+      "name": "educ",
+      "storage": "u8",
+      "offset": 1451800,
+      "byteLength": 72590
+    },
+    {
+      "name": "college",
+      "storage": "u8",
+      "offset": 1524390,
+      "byteLength": 72590
+    },
+    {
+      "name": "educ_years",
+      "storage": "f32",
+      "offset": 1596980,
+      "byteLength": 290360
+    },
+    {
+      "name": "enrolled",
+      "storage": "u8",
+      "offset": 1887340,
+      "byteLength": 72590
+    },
+    {
+      "name": "income",
+      "storage": "u8",
+      "offset": 1959930,
+      "byteLength": 72590
+    },
+    {
+      "name": "income_k",
+      "storage": "f32",
+      "offset": 2032520,
+      "byteLength": 290360
+    },
+    {
+      "name": "employment",
+      "storage": "u8",
+      "offset": 2322880,
+      "byteLength": 72590
+    },
+    {
+      "name": "work_class",
+      "storage": "u8",
+      "offset": 2395470,
+      "byteLength": 72590
+    },
+    {
+      "name": "hours",
+      "storage": "u8",
+      "offset": 2468060,
+      "byteLength": 72590
+    },
+    {
+      "name": "marital",
+      "storage": "u8",
+      "offset": 2540650,
+      "byteLength": 72590
+    },
+    {
+      "name": "married",
+      "storage": "u8",
+      "offset": 2613240,
+      "byteLength": 72590
+    },
+    {
+      "name": "children",
+      "storage": "u8",
+      "offset": 2685830,
+      "byteLength": 72590
+    },
+    {
+      "name": "parent",
+      "storage": "u8",
+      "offset": 2758420,
+      "byteLength": 72590
+    },
+    {
+      "name": "household_size",
+      "storage": "u8",
+      "offset": 2831010,
+      "byteLength": 72590
+    },
+    {
+      "name": "own_home",
+      "storage": "u8",
+      "offset": 2903600,
+      "byteLength": 72590
+    },
+    {
+      "name": "residence",
+      "storage": "u8",
+      "offset": 2976190,
+      "byteLength": 72590
+    },
+    {
+      "name": "metro",
+      "storage": "u8",
+      "offset": 3048780,
+      "byteLength": 72590
+    },
+    {
+      "name": "region",
+      "storage": "u8",
+      "offset": 3121370,
+      "byteLength": 72590
+    },
+    {
+      "name": "division",
+      "storage": "u8",
+      "offset": 3193960,
+      "byteLength": 72590
+    },
+    {
+      "name": "state",
+      "storage": "u8",
+      "offset": 3266550,
+      "byteLength": 72590
+    },
+    {
+      "name": "weight",
+      "storage": "f64",
+      "offset": 3339140,
+      "byteLength": 580720
+    }
+  ],
+  "binByteLength": 3919860,
+  "binSha256": "ffd78cd3f88ea547d986d3884f3640fa79ec861d88718080a5850b36e82f66ef"
+}

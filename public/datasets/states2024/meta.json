@@ -1,0 +1,682 @@
+{
+  "formatVersion": 1,
+  "id": "states2024",
+  "title": "The 50 states and DC in the 2024 election",
+  "shortTitle": "States 2024",
+  "description": "One row for each state and the District of Columbia: official 2024 presidential results, turnout and voting methods from the Census Bureau's voting survey, and population, income and education. Rows are places, not people, so relationships here describe states and may not hold for individuals. Every state counts equally, whatever its size.",
+  "citation": "Federal Election Commission, \"Official 2024 Presidential General Election Results,\" January 16, 2025. U.S. Census Bureau, Current Population Survey, November 2024: Voting and Registration Supplement. U.S. Census Bureau, American Community Survey 1-Year Estimates, 2024. U.S. Census Bureau, State Population Estimates, Vintage 2024.",
+  "sourceUrl": "https://www.fec.gov/resources/cms-content/documents/2024presgeresults.pdf",
+  "sourceVersion": "FEC results dated January 16, 2025; CPS nov24pub.csv; ACS 2024 1-year; population estimates Vintage 2024",
+  "license": "Compiled from U.S. government publications. 17 U.S.C. 105(a): \"Copyright protection under this title is not available for any work of the United States Government\". The Census Bureau's catalog entries for the CPS voting supplement and the 2024 ACS detailed tables list the license https://creativecommons.org/publicdomain/zero/1.0/.",
+  "n": 51,
+  "rowLabels": [
+    "Alabama",
+    "Alaska",
+    "Arizona",
+    "Arkansas",
+    "California",
+    "Colorado",
+    "Connecticut",
+    "Delaware",
+    "District of Columbia",
+    "Florida",
+    "Georgia",
+    "Hawaii",
+    "Idaho",
+    "Illinois",
+    "Indiana",
+    "Iowa",
+    "Kansas",
+    "Kentucky",
+    "Louisiana",
+    "Maine",
+    "Maryland",
+    "Massachusetts",
+    "Michigan",
+    "Minnesota",
+    "Mississippi",
+    "Missouri",
+    "Montana",
+    "Nebraska",
+    "Nevada",
+    "New Hampshire",
+    "New Jersey",
+    "New Mexico",
+    "New York",
+    "North Carolina",
+    "North Dakota",
+    "Ohio",
+    "Oklahoma",
+    "Oregon",
+    "Pennsylvania",
+    "Rhode Island",
+    "South Carolina",
+    "South Dakota",
+    "Tennessee",
+    "Texas",
+    "Utah",
+    "Vermont",
+    "Virginia",
+    "Washington",
+    "West Virginia",
+    "Wisconsin",
+    "Wyoming"
+  ],
+  "topics": [
+    {
+      "id": "results",
+      "label": "Election results"
+    },
+    {
+      "id": "turnout",
+      "label": "Turnout and voting methods"
+    },
+    {
+      "id": "people",
+      "label": "Population"
+    },
+    {
+      "id": "economy",
+      "label": "Income, education and housing"
+    },
+    {
+      "id": "geography",
+      "label": "Geography"
+    }
+  ],
+  "weights": [],
+  "variables": [
+    {
+      "name": "trump_pct",
+      "label": "Vote for Trump (%)",
+      "level": "interval",
+      "topic": "results",
+      "source": [
+        "FEC, Official 2024 Presidential General Election Results (2024presgeresults.pdf)"
+      ],
+      "note": "Share of all votes cast for president in the state, including minor candidates and write-ins. Rounded to 2 decimals.",
+      "unit": "percent",
+      "min": 6.47,
+      "max": 71.6,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "harris_pct",
+      "label": "Vote for Harris (%)",
+      "level": "interval",
+      "topic": "results",
+      "source": [
+        "FEC, Official 2024 Presidential General Election Results (2024presgeresults.pdf)"
+      ],
+      "note": "Share of all votes cast for president in the state, including minor candidates and write-ins. Rounded to 2 decimals.",
+      "unit": "percent",
+      "min": 25.84,
+      "max": 90.28,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "other_pct",
+      "label": "Vote for all other candidates (%)",
+      "level": "interval",
+      "topic": "results",
+      "source": [
+        "FEC, Official 2024 Presidential General Election Results (2024presgeresults.pdf)"
+      ],
+      "note": "Everything not cast for Trump or Harris: minor candidates, scattered write-ins and Nevada's \"None of these candidates\". Rounded to 2 decimals.",
+      "unit": "percent",
+      "min": 0.76,
+      "max": 4.05,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "margin",
+      "label": "Trump margin over Harris (percentage points)",
+      "level": "interval",
+      "topic": "results",
+      "source": [
+        "FEC, Official 2024 Presidential General Election Results (2024presgeresults.pdf)"
+      ],
+      "note": "Trump's percent minus Harris's percent. Positive where Trump led, negative where Harris led. Rounded after subtracting, so it can differ by 0.01 from the two rounded percents.",
+      "unit": "percentage points",
+      "min": -83.81,
+      "max": 45.76,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "winner",
+      "label": "Candidate who won the state",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Harris",
+          "tone": "dem"
+        },
+        {
+          "code": 2,
+          "label": "Trump",
+          "tone": "rep"
+        }
+      ],
+      "topic": "results",
+      "source": [
+        "FEC, Official 2024 Presidential General Election Results (2024presgeresults.pdf)"
+      ],
+      "note": "Winner of the statewide popular vote.",
+      "storage": "u8",
+      "validN": 51
+    },
+    {
+      "name": "total_votes",
+      "label": "Votes cast for president (millions)",
+      "level": "interval",
+      "topic": "results",
+      "source": [
+        "FEC, Official 2024 Presidential General Election Results (2024presgeresults.pdf)"
+      ],
+      "unit": "million votes",
+      "min": 0.269048,
+      "max": 15.865475,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "electoral_votes",
+      "label": "Electoral votes",
+      "level": "interval",
+      "topic": "results",
+      "source": [
+        "FEC, Official 2024 Presidential General Election Results (2024presgeresults.pdf)"
+      ],
+      "note": "Number the state casts. Two states split theirs: Maine (1 Trump, 3 Harris) and Nebraska (4 Trump, 1 Harris). All others gave every electoral vote to the statewide winner.",
+      "unit": "electoral votes",
+      "min": 3,
+      "max": 54,
+      "storage": "u8",
+      "validN": 51
+    },
+    {
+      "name": "turnout",
+      "label": "Turnout (% of adult citizens who voted)",
+      "level": "interval",
+      "topic": "turnout",
+      "source": [
+        "cps2024: voted_census (PES1)"
+      ],
+      "note": "A survey estimate with sampling error, not an official count. Weighted percent of adult citizens, with people who gave no answer counted as not voting, the Census Bureau's convention. The smallest state sample is 650 (Rhode Island). The Bureau's published 90% margins of error run from 1.6 to 5.6 points.",
+      "unit": "percent",
+      "min": 52.78,
+      "max": 79.54,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "registration",
+      "label": "Registered to vote (% of adult citizens)",
+      "level": "interval",
+      "topic": "turnout",
+      "source": [
+        "cps2024: registered_census (PES1, PES2)"
+      ],
+      "note": "A survey estimate with sampling error, not an official count. Weighted percent of adult citizens, with people who gave no answer counted as not registered, the Census Bureau's convention. The smallest state sample is 650 (Rhode Island). The Bureau's published 90% margins of error run from 1.5 to 5.2 points.",
+      "unit": "percent",
+      "min": 64.74,
+      "max": 85.09,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "mail_pct",
+      "label": "Voted by mail (% of voters)",
+      "level": "interval",
+      "topic": "turnout",
+      "source": [
+        "cps2024: voted_by_mail (PES5)"
+      ],
+      "note": "A survey estimate with sampling error, not an official count. Weighted percent of voters who answered. The smallest state sample of voters is 445 (Maine).",
+      "unit": "percent",
+      "min": 1.21,
+      "max": 96.75,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "early_pct",
+      "label": "Voted before Election Day (% of voters)",
+      "level": "interval",
+      "topic": "turnout",
+      "source": [
+        "cps2024: voted_early (PES6)"
+      ],
+      "note": "A survey estimate with sampling error, not an official count. Counts early in-person and early mail votes. Weighted percent of voters who answered. The smallest state sample of voters is 445 (Maine).",
+      "unit": "percent",
+      "min": 7.2,
+      "max": 92.81,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "population",
+      "label": "Population, 2024 (millions)",
+      "level": "interval",
+      "topic": "people",
+      "source": [
+        "Census Bureau, Vintage 2024 population estimates (NST-EST2024-ALLDATA.csv)"
+      ],
+      "note": "Resident population on July 1, 2024 (POPESTIMATE2024).",
+      "unit": "million people",
+      "min": 0.587618,
+      "max": 39.431263,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "pop_growth",
+      "label": "Population growth, 2020-2024 (%)",
+      "level": "interval",
+      "topic": "people",
+      "source": [
+        "Census Bureau, Vintage 2024 population estimates (NST-EST2024-ALLDATA.csv)"
+      ],
+      "note": "Percent change from the April 1, 2020 estimates base (ESTIMATESBASE2020) to July 1, 2024.",
+      "unit": "percent",
+      "min": -1.67,
+      "max": 8.83,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "median_age",
+      "label": "Median age (years)",
+      "level": "interval",
+      "topic": "people",
+      "source": [
+        "Census Bureau, American Community Survey 2024 1-year estimates, table B01002 (Median Age by Sex)"
+      ],
+      "note": "All residents, including children. An American Community Survey estimate with sampling error.",
+      "unit": "years",
+      "min": 32.5,
+      "max": 44.9,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "white_pct",
+      "label": "White, not Hispanic (%)",
+      "level": "interval",
+      "topic": "people",
+      "source": [
+        "Census Bureau, American Community Survey 2024 1-year estimates, table B03002 (Hispanic or Latino Origin by Race)"
+      ],
+      "note": "Percent of all residents, including children and noncitizens. An American Community Survey estimate with sampling error.",
+      "unit": "percent",
+      "min": 20.72,
+      "max": 89.33,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "black_pct",
+      "label": "Black, not Hispanic (%)",
+      "level": "interval",
+      "topic": "people",
+      "source": [
+        "Census Bureau, American Community Survey 2024 1-year estimates, table B03002 (Hispanic or Latino Origin by Race)"
+      ],
+      "note": "Percent of all residents, including children and noncitizens. An American Community Survey estimate with sampling error.",
+      "unit": "percent",
+      "min": 0.3,
+      "max": 40.7,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "hispanic_pct",
+      "label": "Hispanic, any race (%)",
+      "level": "interval",
+      "topic": "people",
+      "source": [
+        "Census Bureau, American Community Survey 2024 1-year estimates, table B03002 (Hispanic or Latino Origin by Race)"
+      ],
+      "note": "Percent of all residents, including children and noncitizens. An American Community Survey estimate with sampling error.",
+      "unit": "percent",
+      "min": 2.32,
+      "max": 49.11,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "foreign_born",
+      "label": "Foreign-born (%)",
+      "level": "interval",
+      "topic": "people",
+      "source": [
+        "Census Bureau, American Community Survey 2024 1-year estimates, table B05002 (Place of Birth by Nativity and Citizenship Status)"
+      ],
+      "note": "Percent of all residents, citizens or not. An American Community Survey estimate with sampling error.",
+      "unit": "percent",
+      "min": 2.1,
+      "max": 27.65,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "med_income",
+      "label": "Median household income (thousands of dollars)",
+      "level": "interval",
+      "topic": "economy",
+      "source": [
+        "Census Bureau, American Community Survey 2024 1-year estimates, table B19013 (Median Household Income in the Past 12 Months)"
+      ],
+      "note": "In 2024 dollars. An American Community Survey estimate with sampling error.",
+      "unit": "thousand dollars",
+      "min": 59.127,
+      "max": 109.707,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "poverty",
+      "label": "People in poverty (%)",
+      "level": "interval",
+      "topic": "economy",
+      "source": [
+        "Census Bureau, American Community Survey 2024 1-year estimates, table B17001 (Poverty Status in the Past 12 Months by Sex by Age)"
+      ],
+      "note": "Percent of people for whom poverty status is determined. An American Community Survey estimate with sampling error.",
+      "unit": "percent",
+      "min": 7.2,
+      "max": 18.69,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "college_pct",
+      "label": "Bachelor's degree or more (% of people 25+)",
+      "level": "interval",
+      "topic": "economy",
+      "source": [
+        "Census Bureau, American Community Survey 2024 1-year estimates, table B15003 (Educational Attainment for the Population 25 Years and Over)"
+      ],
+      "note": "Bachelor's, master's, professional and doctorate degrees. An American Community Survey estimate with sampling error.",
+      "unit": "percent",
+      "min": 24.38,
+      "max": 65.46,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "homeowner_pct",
+      "label": "Owner-occupied homes (% of occupied homes)",
+      "level": "interval",
+      "topic": "economy",
+      "source": [
+        "Census Bureau, American Community Survey 2024 1-year estimates, table B25003 (Tenure)"
+      ],
+      "note": "An American Community Survey estimate with sampling error.",
+      "unit": "percent",
+      "min": 40.9,
+      "max": 75.51,
+      "storage": "f64",
+      "validN": 51
+    },
+    {
+      "name": "region",
+      "label": "Census region",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "Northeast"
+        },
+        {
+          "code": 2,
+          "label": "Midwest"
+        },
+        {
+          "code": 3,
+          "label": "South"
+        },
+        {
+          "code": 4,
+          "label": "West"
+        }
+      ],
+      "topic": "geography",
+      "source": [
+        "Census Bureau regions and divisions (REGION and DIVISION in NST-EST2024-ALLDATA.csv)"
+      ],
+      "storage": "u8",
+      "validN": 51
+    },
+    {
+      "name": "division",
+      "label": "Census division",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 1,
+          "label": "New England"
+        },
+        {
+          "code": 2,
+          "label": "Middle Atlantic"
+        },
+        {
+          "code": 3,
+          "label": "East North Central"
+        },
+        {
+          "code": 4,
+          "label": "West North Central"
+        },
+        {
+          "code": 5,
+          "label": "South Atlantic"
+        },
+        {
+          "code": 6,
+          "label": "East South Central"
+        },
+        {
+          "code": 7,
+          "label": "West South Central"
+        },
+        {
+          "code": 8,
+          "label": "Mountain"
+        },
+        {
+          "code": 9,
+          "label": "Pacific"
+        }
+      ],
+      "topic": "geography",
+      "source": [
+        "Census Bureau regions and divisions (REGION and DIVISION in NST-EST2024-ALLDATA.csv)"
+      ],
+      "storage": "u8",
+      "validN": 51
+    },
+    {
+      "name": "south",
+      "label": "In the South",
+      "level": "nominal",
+      "values": [
+        {
+          "code": 0,
+          "label": "No"
+        },
+        {
+          "code": 1,
+          "label": "Yes"
+        }
+      ],
+      "topic": "geography",
+      "source": [
+        "Census Bureau regions and divisions (REGION and DIVISION in NST-EST2024-ALLDATA.csv)"
+      ],
+      "note": "The Census Bureau's South region, 17 of the 51 rows. It is wider than many political definitions: it includes Delaware, the District of Columbia, Maryland and West Virginia.",
+      "storage": "u8",
+      "validN": 51
+    }
+  ],
+  "columns": [
+    {
+      "name": "trump_pct",
+      "storage": "f64",
+      "offset": 0,
+      "byteLength": 408
+    },
+    {
+      "name": "harris_pct",
+      "storage": "f64",
+      "offset": 408,
+      "byteLength": 408
+    },
+    {
+      "name": "other_pct",
+      "storage": "f64",
+      "offset": 816,
+      "byteLength": 408
+    },
+    {
+      "name": "margin",
+      "storage": "f64",
+      "offset": 1224,
+      "byteLength": 408
+    },
+    {
+      "name": "winner",
+      "storage": "u8",
+      "offset": 1632,
+      "byteLength": 51
+    },
+    {
+      "name": "total_votes",
+      "storage": "f64",
+      "offset": 1683,
+      "byteLength": 408
+    },
+    {
+      "name": "electoral_votes",
+      "storage": "u8",
+      "offset": 2091,
+      "byteLength": 51
+    },
+    {
+      "name": "turnout",
+      "storage": "f64",
+      "offset": 2142,
+      "byteLength": 408
+    },
+    {
+      "name": "registration",
+      "storage": "f64",
+      "offset": 2550,
+      "byteLength": 408
+    },
+    {
+      "name": "mail_pct",
+      "storage": "f64",
+      "offset": 2958,
+      "byteLength": 408
+    },
+    {
+      "name": "early_pct",
+      "storage": "f64",
+      "offset": 3366,
+      "byteLength": 408
+    },
+    {
+      "name": "population",
+      "storage": "f64",
+      "offset": 3774,
+      "byteLength": 408
+    },
+    {
+      "name": "pop_growth",
+      "storage": "f64",
+      "offset": 4182,
+      "byteLength": 408
+    },
+    {
+      "name": "median_age",
+      "storage": "f64",
+      "offset": 4590,
+      "byteLength": 408
+    },
+    {
+      "name": "white_pct",
+      "storage": "f64",
+      "offset": 4998,
+      "byteLength": 408
+    },
+    {
+      "name": "black_pct",
+      "storage": "f64",
+      "offset": 5406,
+      "byteLength": 408
+    },
+    {
+      "name": "hispanic_pct",
+      "storage": "f64",
+      "offset": 5814,
+      "byteLength": 408
+    },
+    {
+      "name": "foreign_born",
+      "storage": "f64",
+      "offset": 6222,
+      "byteLength": 408
+    },
+    {
+      "name": "med_income",
+      "storage": "f64",
+      "offset": 6630,
+      "byteLength": 408
+    },
+    {
+      "name": "poverty",
+      "storage": "f64",
+      "offset": 7038,
+      "byteLength": 408
+    },
+    {
+      "name": "college_pct",
+      "storage": "f64",
+      "offset": 7446,
+      "byteLength": 408
+    },
+    {
+      "name": "homeowner_pct",
+      "storage": "f64",
+      "offset": 7854,
+      "byteLength": 408
+    },
+    {
+      "name": "region",
+      "storage": "u8",
+      "offset": 8262,
+      "byteLength": 51
+    },
+    {
+      "name": "division",
+      "storage": "u8",
+      "offset": 8313,
+      "byteLength": 51
+    },
+    {
+      "name": "south",
+      "storage": "u8",
+      "offset": 8364,
+      "byteLength": 51
+    }
+  ],
+  "binByteLength": 8415,
+  "binSha256": "1f1c6a3ccbe986b68d532b324bbe61b78d402103ff1656baded399fdfa657262"
+}
