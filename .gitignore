@@ -40,7 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local databases and per-agent build folders
+# local databases, test output and downloaded source data
 /.data/
 /.next-*/
 /test-results/

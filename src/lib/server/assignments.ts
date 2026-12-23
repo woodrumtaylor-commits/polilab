@@ -35,6 +35,9 @@ async function insertAssignment(
     courseId: course.id,
     status: "draft",
     position: (last?.position ?? -1) + 1,
+    maxAttempts: DEFAULT_SETTINGS.maxAttempts,
+    lockAfterDue: DEFAULT_SETTINGS.lockAfterDue,
+    revealAnswers: DEFAULT_SETTINGS.revealAnswers,
     createdAt: now,
     updatedAt: now,
     ...values,
@@ -87,11 +90,15 @@ export async function createBlankAssignment(
   );
 }
 
+/**
+ * What a new assignment starts with. Three attempts with answers shown after the due date means students always
+ * get to see the explanations: after the due date, or, when there is none, once their attempts are used.
+ */
 const DEFAULT_SETTINGS: AssignmentSettings = {
   title: "Untitled assignment",
   description: "",
   dueAt: null,
-  maxAttempts: null,
+  maxAttempts: 3,
   lockAfterDue: false,
   revealAnswers: "after_due",
 };

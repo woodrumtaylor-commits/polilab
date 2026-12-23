@@ -1,10 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * End-to-end tests. They build nothing themselves: `npm run test:e2e` starts a production server
- * on a throwaway database (see scripts/e2e-server.sh) and drives it with Chromium.
+ * End-to-end tests. `npm run test:e2e` builds the app, serves it on a throwaway seeded database
+ * (see scripts/e2e-server.sh) and drives it with Chromium.
  */
-const PORT = Number(process.env.E2E_PORT ?? 3200);
+const PORT = Number(process.env.E2E_PORT ?? 3210);
 
 export default defineConfig({
   testDir: "tests/e2e",

@@ -7,13 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "db:generate": "drizzle-kit generate",
     "db:seed": "tsx scripts/seed.ts",
-    "fixture:build": "tsx scripts/make-fixture.ts"
+    "fixture:build": "tsx scripts/make-fixture.ts",
+    "labs:build": "tsx scripts/build-labs.ts",
+    "data:csv": "tsx scripts/build-dataset-csv.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
@@ -41,5 +43,8 @@
     "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

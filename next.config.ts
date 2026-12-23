@@ -1,11 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // NEXT_DIST_DIR lets several dev servers run side by side, each with its own build folder.
-  distDir: process.env.NEXT_DIST_DIR || ".next",
-  // SQL migrations are read from disk at runtime, so they must ship with the server bundle.
+  // Files read from disk at runtime must ship with the server bundle.
   outputFileTracingIncludes: {
+    // SQL migrations, applied the first time the database is opened.
     "/**": ["./drizzle/**/*"],
+    // The lab preview shows variable labels next to the answer keys.
+    "/instructor/labs/[labId]": ["./public/datasets/*/meta.json", "./public/datasets/*/data.bin.gz"],
   },
   turbopack: {
     rules: {
