@@ -166,7 +166,7 @@ export function ResultsScreen({
         )}
       </Card>
 
-      <ReviewQuestions content={view.content} datasetId={view.datasetId} answers={shown.answers} attempt={shown} />
+      <ReviewQuestions content={view.content} datasetId={view.datasetId} answers={shown.answers} attempt={shown} showReadings={view.showReadings} />
 
       <div className="mt-6 flex flex-wrap gap-3">
         {workButton}
@@ -196,7 +196,7 @@ export function ClosedScreen({ view }: { view: StudentAssignmentView }) {
       <div className="mt-6">
         <AssignmentIntro description={view.description} />
       </div>
-      <ReviewQuestions content={view.content} datasetId={view.datasetId} answers={view.draft?.answers ?? {}} />
+      <ReviewQuestions content={view.content} datasetId={view.datasetId} answers={view.draft?.answers ?? {}} showReadings={view.showReadings} />
     </PageContainer>
   );
 }
@@ -216,11 +216,13 @@ function ReviewQuestions({
   datasetId,
   answers,
   attempt,
+  showReadings,
 }: {
   content: AssignmentContent;
   datasetId: string;
   answers: Answers;
   attempt?: StudentAttemptView;
+  showReadings: boolean;
 }) {
   const data = useDataset(datasetId);
   const numbers = new Map(numberQuestions(content).map(({ number, question }) => [question.id, number]));
@@ -239,6 +241,7 @@ function ReviewQuestions({
               revealed={attempt?.revealed?.[question.id]}
               datasetId={datasetId}
               dataset={data.status === "ready" ? data.dataset : null}
+              showReadings={showReadings}
             />
           ))}
         </section>

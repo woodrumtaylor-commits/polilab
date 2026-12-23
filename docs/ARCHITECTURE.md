@@ -99,6 +99,8 @@ tests/r-parity/           R scripts + stored reference values
   appear according to `revealAnswers` (`after_due`, `after_submit`, or `never`).
 - Text questions are graded by the instructor; everything else is graded automatically on submit.
 - Late submissions are accepted and flagged unless `lockAfterDue` is on.
+- Readings: an assignment's `showReadings` decides whether students see the plain-English reading while they
+  work on it and on their results page. It is off for a new assignment. `/explore` always shows the reading.
 
 ## Running a second copy
 

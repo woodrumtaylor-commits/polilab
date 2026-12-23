@@ -52,6 +52,7 @@ export function QuestionResultCard({
   revealed,
   datasetId,
   dataset,
+  showReadings,
 }: {
   question: Question;
   number: number;
@@ -61,6 +62,8 @@ export function QuestionResultCard({
   revealed?: RevealedAnswer;
   datasetId: string;
   dataset: Dataset | null;
+  /** The assignment's setting: whether an attached analysis is shown with its plain-English reading. */
+  showReadings: boolean;
 }) {
   const outcome = outcomeOf(result, answer);
   return (
@@ -79,7 +82,7 @@ export function QuestionResultCard({
       }
     >
       <div className="space-y-3">
-        <GivenAnswer question={question} answer={answer} revealed={revealed} datasetId={datasetId} dataset={dataset} />
+        <GivenAnswer question={question} answer={answer} revealed={revealed} datasetId={datasetId} dataset={dataset} showReadings={showReadings} />
         {result?.feedback && outcome !== "blank" ? <p className="text-sm font-medium text-slate-900">{result.feedback}</p> : null}
         {result?.comment ? (
           <div className="rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-slate-900">
@@ -110,12 +113,14 @@ function GivenAnswer({
   revealed,
   datasetId,
   dataset,
+  showReadings,
 }: {
   question: Question;
   answer: Answer | undefined;
   revealed?: RevealedAnswer;
   datasetId: string;
   dataset: Dataset | null;
+  showReadings: boolean;
 }) {
   if (question.type === "choice") {
     return (
@@ -141,7 +146,7 @@ function GivenAnswer({
       </Labelled>
     );
   }
-  if (answer.type === "analysis" && answer.spec) return <AttachedAnalysis spec={answer.spec} datasetId={datasetId} dataset={dataset} />;
+  if (answer.type === "analysis" && answer.spec) return <AttachedAnalysis spec={answer.spec} datasetId={datasetId} dataset={dataset} showReadings={showReadings} />;
   return null;
 }
 
@@ -178,7 +183,7 @@ function ChoiceReview({ question, chosen, right }: { question: ChoiceQuestion; c
   );
 }
 
-function AttachedAnalysis({ spec, datasetId, dataset }: { spec: AnalysisSpec; datasetId: string; dataset: Dataset | null }) {
+function AttachedAnalysis({ spec, datasetId, dataset, showReadings }: { spec: AnalysisSpec; datasetId: string; dataset: Dataset | null; showReadings: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <Labelled label="The analysis you attached">
@@ -189,7 +194,7 @@ function AttachedAnalysis({ spec, datasetId, dataset }: { spec: AnalysisSpec; da
       </Button>
       {open ? (
         <div className="mt-3">
-          <AnalysisView datasetId={datasetId} spec={spec} />
+          <AnalysisView datasetId={datasetId} spec={spec} showReading={showReadings} />
         </div>
       ) : null}
     </Labelled>

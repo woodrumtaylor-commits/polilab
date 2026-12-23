@@ -153,6 +153,11 @@ export interface AssignmentSettings {
   /** Refuse new submissions after the due date. When false, late work is accepted and flagged. */
   lockAfterDue: boolean;
   revealAnswers: RevealPolicy;
+  /**
+   * Show the plain-English reading of each result ("What this shows") while students work on the assignment.
+   * Off for new assignments: the reading can answer a question that asks for an interpretation.
+   */
+  showReadings: boolean;
 }
 
 /* --------------------------------------------------------- lab templates */
@@ -173,6 +178,8 @@ export interface LabTemplate {
   dataset: string;
   /** Default description shown at the top of the assignment. Markdown. */
   description: string;
+  /** Set when the lab's own text sends students to the reading: an assignment made from it starts with readings shown. */
+  showReadings?: boolean;
   content: AssignmentContent;
   keys: AnswerKeys;
 }

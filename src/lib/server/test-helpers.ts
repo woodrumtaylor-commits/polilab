@@ -38,6 +38,7 @@ export const settings = (overrides: Partial<AssignmentSettings> = {}): Assignmen
   maxAttempts: null,
   lockAfterDue: false,
   revealAnswers: "after_due",
+  showReadings: false,
   ...overrides,
 });
 

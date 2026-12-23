@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useTransition, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
-import type { AssignmentSettings, RevealPolicy } from "@/lib/assignments/types";
+import type { AssignmentContent, AssignmentSettings, RevealPolicy } from "@/lib/assignments/types";
 import { DATASETS, datasetSummary } from "@/lib/data/registry";
 import { setAssignmentDatasetAction, updateAssignmentSettingsAction } from "@/lib/server/actions/assignments";
 import { Alert, Badge, Button, Card, cn, FieldError, Input, Label, Select, Spinner } from "@/components/ui";
@@ -12,7 +12,18 @@ import { describe, LabeledField } from "../field";
 import { plural } from "../format";
 import { LocalTime } from "../local-time";
 import { MarkdownField } from "../markdown-field";
-import { afterDueSentence, attemptsSentence, fromLocalInputs, revealSentence, revealSummary, revealWarning, toLocalInputs } from "./settings";
+import {
+  afterDueSentence,
+  attemptsSentence,
+  fromLocalInputs,
+  mentionsReading,
+  readingsSentence,
+  readingsSummary,
+  revealSentence,
+  revealSummary,
+  revealWarning,
+  toLocalInputs,
+} from "./settings";
 
 interface Form {
   title: string;
@@ -24,6 +35,7 @@ interface Form {
   attempts: string;
   lockAfterDue: boolean;
   revealAnswers: RevealPolicy;
+  showReadings: boolean;
 }
 
 function toForm(settings: AssignmentSettings): Form {
@@ -36,6 +48,7 @@ function toForm(settings: AssignmentSettings): Form {
     attempts: String(settings.maxAttempts ?? 3),
     lockAfterDue: settings.lockAfterDue,
     revealAnswers: settings.revealAnswers,
+    showReadings: settings.showReadings,
   };
 }
 
@@ -57,6 +70,7 @@ function check(form: Form): { settings: AssignmentSettings; issues: Issues } {
       maxAttempts: form.limited ? attempts : null,
       lockAfterDue: form.lockAfterDue,
       revealAnswers: form.revealAnswers,
+      showReadings: form.showReadings,
     },
   };
 }
@@ -67,10 +81,11 @@ const REVEAL: { value: RevealPolicy; label: string }[] = [
   { value: "never", label: "Never" },
 ];
 
-/** Title, due date, attempts and answer release. Folded to a one-line summary until opened. */
+/** Title, due date, attempts, answer release and readings. Folded to a one-line summary until opened. */
 export function SettingsCard({
   assignmentId,
   settings,
+  content,
   datasetId,
   canChangeDataset,
   analysisKeys,
@@ -79,6 +94,8 @@ export function SettingsCard({
 }: {
   assignmentId: string;
   settings: AssignmentSettings;
+  /** The saved questions: their text may send students to the reading. */
+  content: AssignmentContent;
   datasetId: string;
   canChangeDataset: boolean;
   /** Saved answer keys for analysis questions, and in total: they are written for this dataset. */
@@ -100,6 +117,7 @@ export function SettingsCard({
   const issues = showIssues ? found : {};
   const rules = { ...next, maxAttempts: form.limited ? next.maxAttempts || 1 : null, hasDue: form.hasDue };
   const warning = revealWarning(rules);
+  const readingNeeded = !form.showReadings && mentionsReading(form.description, content);
 
   function set(change: Partial<Form>) {
     setForm({ ...form, ...change });
@@ -147,6 +165,8 @@ export function SettingsCard({
               {" · "}
               {settings.dueAt ? (settings.lockAfterDue ? "no late work" : "late work accepted") + " · " : ""}
               {revealSummary({ ...settings, hasDue: settings.dueAt !== null })}
+              {" · "}
+              {readingsSummary(settings.showReadings)}
               {" · "}
               {datasetSummary(datasetId)?.shortTitle ?? datasetId}
             </span>
@@ -275,6 +295,28 @@ export function SettingsCard({
                   ))}
                 </div>
                 {warning ? <p className="mt-2 max-w-3xl rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">{warning}</p> : null}
+              </fieldset>
+
+              <fieldset>
+                <legend className="text-sm font-medium text-slate-700">Plain-English readings</legend>
+                <label className="mt-2 flex items-start gap-2.5 text-sm text-slate-800">
+                  <input
+                    type="checkbox"
+                    aria-describedby="setting-readings-help"
+                    checked={form.showReadings}
+                    onChange={(event) => set({ showReadings: event.target.checked })}
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-brand-600"
+                  />
+                  Show students the “What this shows” reading of each result
+                </label>
+                <p id="setting-readings-help" className="mt-1 max-w-3xl pl-6.5 text-xs leading-relaxed text-slate-500">
+                  {readingsSentence(form.showReadings)}
+                </p>
+                {readingNeeded ? (
+                  <p className="mt-2 max-w-3xl rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
+                    This assignment’s text sends students to “What this shows”. With the reading hidden they cannot follow it: show the reading, or reword those instructions.
+                  </p>
+                ) : null}
               </fieldset>
 
               <div className="flex flex-wrap items-center gap-3 border-t border-slate-200 pt-4">

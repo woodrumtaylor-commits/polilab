@@ -5,7 +5,7 @@ import { Markdown } from "@/components/ui";
 /** The plain-English interpretation of a result. */
 export function Reading({ reading, compact }: { reading: Interpretation; compact?: boolean }) {
   return (
-    <div className="space-y-3">
+    <div data-reading className="space-y-3">
       <p className={compact ? "text-base font-semibold leading-snug text-slate-900" : "max-w-3xl text-lg font-semibold leading-snug tracking-tight text-slate-900"}>{reading.headline}</p>
       {!compact && reading.details.length > 0 ? (
         <div className="max-w-3xl space-y-2">

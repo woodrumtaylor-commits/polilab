@@ -13,17 +13,21 @@ import { ResultTables } from "./tables";
 import { useAnalysis } from "./use-analysis";
 import { useDataset } from "./use-dataset";
 
-/** Read-only view of one analysis: headline and table. Used wherever an attached analysis is shown. */
-export function AnalysisView({ datasetId, spec }: { datasetId: string; spec: AnalysisSpec }) {
+/**
+ * Read-only view of one analysis: headline and table. Used wherever an attached analysis is shown.
+ * `showReading` is false for a student whose assignment hides the plain-English reading: only the table is shown.
+ */
+export function AnalysisView({ datasetId, spec, showReading = true }: { datasetId: string; spec: AnalysisSpec; showReading?: boolean }) {
   const state = useDataset(datasetId);
   if (state.status === "loading") return <DatasetLoading datasetId={datasetId} compact />;
   if (state.status === "error") return <DatasetFailed datasetId={datasetId} message={state.message} retry={state.retry} />;
-  return <ReadyView dataset={state.dataset} spec={spec} />;
+  return <LoadedAnalysisView dataset={state.dataset} spec={spec} showReading={showReading} />;
 }
 
-function ReadyView({ dataset, spec }: { dataset: Dataset; spec: AnalysisSpec }) {
+/** The same once the dataset is in memory. */
+export function LoadedAnalysisView({ dataset, spec, showReading }: { dataset: Dataset; spec: AnalysisSpec; showReading: boolean }) {
   const { outcome } = useAnalysis(dataset, spec);
-  const reading = useMemo(() => (outcome?.result ? interpret(outcome.result, dataset) : null), [outcome, dataset]);
+  const reading = useMemo(() => (showReading && outcome?.result ? interpret(outcome.result, dataset) : null), [showReading, outcome, dataset]);
   if (!outcome) return null;
   return (
     <div className="@container min-w-0 rounded-xl border border-slate-200 bg-white px-4 py-4">

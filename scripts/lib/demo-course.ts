@@ -169,6 +169,8 @@ export async function buildDemoCourse(db: DB, now = Date.now()): Promise<DemoCou
       maxAttempts: 3,
       lockAfterDue: false,
       revealAnswers: "after_due",
+      // As an instructor would get it from the library: hidden, except in a lab whose text sends students to the reading.
+      showReadings: template.showReadings ?? false,
     };
     await updateAssignmentSettings(db, instructor, id, settings, createdAt);
     await publishAssignment(db, instructor, id, createdAt);

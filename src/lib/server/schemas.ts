@@ -225,6 +225,7 @@ export const settingsSchema: z.ZodType<AssignmentSettings> = z.object({
   maxAttempts: z.int("Enter a whole number of attempts.").min(1, "Allow at least one attempt.").max(100, "Allow at most 100 attempts.").nullable(),
   lockAfterDue: z.boolean(),
   revealAnswers: z.enum(["after_due", "after_submit", "never"]),
+  showReadings: z.boolean(),
 });
 
 /* ---------------------------------------------------------------- answers */

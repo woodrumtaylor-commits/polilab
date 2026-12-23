@@ -105,6 +105,8 @@ export const assignments = sqliteTable(
     maxAttempts: integer("max_attempts"),
     lockAfterDue: integer("lock_after_due", { mode: "boolean" }).notNull().default(false),
     revealAnswers: text("reveal_answers").$type<RevealPolicy>().notNull().default("after_due"),
+    /** Whether students see the plain-English reading of each result while they work on this assignment. */
+    showReadings: integer("show_readings", { mode: "boolean" }).notNull().default(false),
     /** Order within the course. */
     position: integer("position").notNull().default(0),
     createdAt: createdAt(),

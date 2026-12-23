@@ -16,7 +16,7 @@ export default async function PreviewAssignmentPage({ params }: { params: Promis
   const { courseId, assignmentId } = await params;
   const assignment = await orNotFound(getAssignmentForEditing(await getDb(), user, assignmentId));
   if (assignment.course.id !== courseId) notFound();
-  const { title, description } = assignment.settings;
+  const { title, description, showReadings } = assignment.settings;
   const content = studentContent(assignment.content);
   const editor = `/instructor/courses/${courseId}/assignments/${assignmentId}`;
   return (
@@ -33,7 +33,7 @@ export default async function PreviewAssignmentPage({ params }: { params: Promis
         </ButtonLink>
       </div>
       {content.sections.some((section) => section.questions.length > 0) ? (
-        <AssignmentPreview title={title} description={description} datasetId={assignment.datasetId} content={content} />
+        <AssignmentPreview title={title} description={description} datasetId={assignment.datasetId} content={content} showReadings={showReadings} />
       ) : (
         <EmptyState title="Nothing to preview yet">Add and save a question in the editor, then come back.</EmptyState>
       )}

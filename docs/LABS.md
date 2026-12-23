@@ -74,6 +74,7 @@ Graded by hand: explaining a model to an election official.
 - **Causes.** The labs describe relationships and do not claim causes. Several wrong options and rubric notes are about this.
 - **Partial credit.** A crosstab with rows and columns swapped earns half credit. A percentage entered as a proportion earns no credit, but the student is told what to check.
 - **Rounding.** An answer earns credit if it matches the screen, rounded as the question asks. When a question asks for a difference between two percentages, both the exact difference and the difference between the rounded figures are accepted.
+- **Readings.** An assignment made from a lab starts with the plain-English reading hidden, so students interpret each result themselves. Every number the labs ask for is in a table. The exception is lab 3: its margin-of-error questions read the figure from "What this shows", so it starts with the reading shown. You can change this in each assignment's settings.
 - **Reusing a lab.** The answers are the same for every class and every term.
 
 ## For developers: answer keys
@@ -87,6 +88,8 @@ npx tsx scripts/build-labs.ts
 ```
 
 Add `--print` to see every lab with its key, for proofreading. Review the differences in the generated file before you commit it. Assignments that were already copied into courses keep their old keys.
+
+**Labs and the reading.** A definition that sends students to "What this shows" sets `showReadings: true`, and assignments made from it start with the reading shown. The tests hold every other lab to figures that are in a table, and fail if a lab's text mentions "What this shows" without the setting, or sets it without needing it.
 
 **When the build fails.** Definitions state what must be true for a question to have one clear answer, such as "turnout rises by at least 2 points with each age group". If new data break such a condition, the build stops and names the lab and the condition. Rewrite the question; do not just loosen the condition.
 

@@ -32,6 +32,8 @@ export interface WorkbenchProps {
   outro?: ReactNode;
   /** Remembers the open analysis across reloads in this tab. Leave out to forget it. */
   storageKey?: string;
+  /** The assignment's setting: whether the workspace shows the plain-English reading of each result. */
+  showReadings: boolean;
   /** Must give the workbench a height: its two panes scroll on their own. */
   className?: string;
   ref?: Ref<WorkbenchHandle>;
@@ -59,6 +61,7 @@ export function Workbench({
   intro,
   outro,
   storageKey,
+  showReadings,
   className,
   ref,
 }: WorkbenchProps) {
@@ -228,7 +231,16 @@ export function Workbench({
             onWiden={() => setSplit(split < EVEN ? EVEN : NARROW)}
           />
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-3 pb-10 @4xl/bench:pr-6 @4xl/bench:pl-1">
-            <Workspace key={loaded.key} compact examples={false} datasetId={datasetId} initialSpec={loaded.spec} onSpecChange={onSpecChange} attach={attach} />
+            <Workspace
+              key={loaded.key}
+              compact
+              examples={false}
+              datasetId={datasetId}
+              initialSpec={loaded.spec}
+              onSpecChange={onSpecChange}
+              attach={attach}
+              showReading={showReadings}
+            />
           </div>
         </section>
       </div>

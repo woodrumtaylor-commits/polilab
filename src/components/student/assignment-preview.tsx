@@ -14,13 +14,15 @@ export interface AssignmentPreviewProps {
   datasetId: string;
   /** Student-safe content: no answer keys. */
   content: AssignmentContent;
+  /** The assignment's setting, so the preview shows the workspace as students will get it. */
+  showReadings: boolean;
 }
 
 /**
  * What a student sees when doing an assignment, for an instructor to try out: the questions beside the
  * workspace, with every input working, but nothing is saved, submitted or graded.
  */
-export function AssignmentPreview({ title, description, datasetId, content }: AssignmentPreviewProps) {
+export function AssignmentPreview({ title, description, datasetId, content, showReadings }: AssignmentPreviewProps) {
   const [answers, setAnswers] = useState<Answers>({});
   const [round, setRound] = useState(0);
   return (
@@ -46,6 +48,7 @@ export function AssignmentPreview({ title, description, datasetId, content }: As
         content={content}
         datasetId={datasetId}
         answers={answers}
+        showReadings={showReadings}
         onAnswer={(id, answer) => setAnswers((current) => ({ ...current, [id]: answer }))}
         intro={<AssignmentIntro description={description} />}
         outro={

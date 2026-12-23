@@ -78,9 +78,19 @@ describe("answers", () => {
 describe("other input", () => {
   it("validates settings", () => {
     expect(parse(settingsSchema, settings({ dueAt: "2027-02-01T23:59:00-05:00" })).dueAt).toBe("2027-02-01T23:59:00-05:00");
-    for (const bad of [{ dueAt: "tomorrow" }, { dueAt: "2027-02-01" }, { maxAttempts: 0 }, { maxAttempts: 1.5 }, { title: " " }, { revealAnswers: "always" }]) {
+    for (const bad of [
+      { dueAt: "tomorrow" },
+      { dueAt: "2027-02-01" },
+      { maxAttempts: 0 },
+      { maxAttempts: 1.5 },
+      { title: " " },
+      { revealAnswers: "always" },
+      { showReadings: "yes" },
+      { showReadings: undefined },
+    ]) {
       expect(() => parse(settingsSchema, { ...settings(), ...bad })).toThrow();
     }
+    expect(parse(settingsSchema, settings({ showReadings: true })).showReadings).toBe(true);
   });
   it("validates analysis specs", () => {
     const spec = { kind: "regression", dataset: "mini", weighted: true, model: "ols", outcome: "therm", predictors: [{ variable: "age", as: "numeric" }] };

@@ -669,6 +669,7 @@ export const LIBRARY: LabTemplate[] = [
     ],
     "estimatedMinutes": 50,
     "description": "Surveys talk to a sample in order to learn about a population. This lab looks at three things that stand between the two: who ends up in the sample, chance, and how the question is counted.",
+    "showReadings": true,
     "dataset": "cps2024",
     "content": {
       "sections": [
@@ -722,7 +723,7 @@ export const LIBRARY: LabTemplate[] = [
         {
           "id": "precision",
           "title": "Margins of error",
-          "body": "Another sample would have given a slightly different result, just by chance. The **margin of error** says how large that chance error is likely to be. The estimate minus and plus the margin of error gives the **95% confidence interval**: a range of plausible values for the population. If we could repeat the survey many times and make an interval each time, about 95% of the intervals would contain the true value.\n\nFor a percentage, you can find both under **What this shows**, for the largest category. You can also hover over a bar in the chart.\n\nPoliLab treats the survey as a simple weighted sample. In fact, the Census Bureau samples clusters of nearby homes and interviews whole households, so people in the sample are more alike than a simple sample would be. For the national turnout rate, the Bureau's own margin of error is about one and a half times as large as the one you will see here. Take PoliLab's intervals as a little too narrow.",
+          "body": "Another sample would have given a slightly different result, just by chance. The **margin of error** says how large that chance error is likely to be. The estimate minus and plus the margin of error gives the **95% confidence interval**: a range of plausible values for the population. If we could repeat the survey many times and make an interval each time, about 95% of the intervals would contain the true value.\n\nFor a percentage, you can find both under **What this shows**, for the largest category. Pointing at a bar in the chart also shows its interval.\n\nPoliLab treats the survey as a simple weighted sample. In fact, the Census Bureau samples clusters of nearby homes and interviews whole households, so people in the sample are more alike than a simple sample would be. For the national turnout rate, the Bureau's own margin of error is about one and a half times as large as the one you will see here. Take PoliLab's intervals as a little too narrow.",
           "questions": [
             {
               "type": "analysis",

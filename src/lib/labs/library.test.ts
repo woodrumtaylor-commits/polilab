@@ -45,13 +45,13 @@ function modelAnswers(lab: LabTemplate): Answers {
   return Object.fromEntries(questionsOf(lab.content).map((question) => [question.id, modelAnswer(lab, question)]));
 }
 
-/** Everything a student can read on the results panel for an analysis. */
-function screenText(id: string, spec: AnalysisSpec): string {
+/** Everything a student can read on the results panel for an analysis: the tables, and the reading where the lab shows it. */
+function screenText(id: string, spec: AnalysisSpec, withReading: boolean): string {
   const data = dataset(id);
   const result = runAnalysis(data, spec);
   const tables = (["column", "row"] as const).map((percent) => renderToStaticMarkup(createElement(ResultTables, { result, dataset: data, percent, showCounts: false })));
   const { headline, details } = interpret(result, data);
-  return ` ${[...tables, headline, ...details].join(" ").replace(/<[^>]+>/g, " ").replace(/\*+/g, " ").replace(/&lt;/g, "<")} `;
+  return ` ${[...tables, ...(withReading ? [headline, ...details] : [])].join(" ").replace(/<[^>]+>/g, " ").replace(/\*+/g, " ").replace(/&lt;/g, "<")} `;
 }
 
 /** The figure as a whole number, not as part of a longer one (15.3 inside 115.34). */
@@ -73,6 +73,8 @@ describe("the generated library", () => {
       expect(lab).not.toHaveProperty("content");
       expect(getLabTemplate(lab.id)?.keys).toBeDefined();
     }
+    // One lab reads a margin of error off the reading; the others work with it hidden.
+    expect(list.filter((lab) => lab.showReadings).map((lab) => lab.id)).toEqual(["lab-03-samples-and-weights"]);
   });
 
   // Assignments copied from the library keep these ids. Add to this list; do not rename.
@@ -150,17 +152,24 @@ describe.each(cases)("$name", ({ lab }) => {
     }
   });
 
+  // A new assignment hides the reading, so a figure may come from it only in a lab that turns it on.
   it("asks only for figures that are on the student's screen", () => {
+    const withReading = lab.showReadings === true;
     const screens = new Map<string, string>();
     for (const question of questions) {
       const check = checkFor(lab, question);
       if (check?.type !== "numeric") continue;
       for (const { text: figure, spec } of check.reading.shown) {
         const id = JSON.stringify(spec);
-        if (!screens.has(id)) screens.set(id, screenText(lab.dataset, spec));
-        expect(contains(screens.get(id)!, figure), `${question.id}: ${figure} is not shown for ${id}`).toBe(true);
+        if (!screens.has(id)) screens.set(id, screenText(lab.dataset, spec, withReading));
+        expect(contains(screens.get(id)!, figure), `${question.id}: ${figure} is not shown for ${id}${withReading ? "" : " with the reading hidden"}`).toBe(true);
       }
     }
+  });
+
+  it("shows the reading exactly when its text sends students there", () => {
+    const text = [lab.description, ...lab.content.sections.flatMap((section) => [section.body ?? "", ...section.questions.flatMap((question) => [question.prompt, question.hint ?? ""])])];
+    expect(lab.showReadings === true).toBe(text.some((part) => /what this shows/i.test(part)));
   });
 
   it("accepts the figure on the screen, and nothing a full step away from it", () => {

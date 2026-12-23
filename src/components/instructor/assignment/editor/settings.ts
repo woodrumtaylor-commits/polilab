@@ -1,4 +1,4 @@
-import type { AssignmentSettings } from "@/lib/assignments/types";
+import type { AssignmentContent, AssignmentSettings } from "@/lib/assignments/types";
 
 /* The rules behind these sentences are canRevealAnswers and submitBlock in lib/assignments/grade.ts. */
 
@@ -49,6 +49,26 @@ export function afterDueSentence({ lockAfterDue, revealAnswers, hasDue }: Rules)
 export function attemptsSentence(maxAttempts: number | null): string {
   if (maxAttempts === null) return "unlimited attempts";
   return maxAttempts === 1 ? "1 attempt" : `${maxAttempts} attempts`;
+}
+
+/* --------------------------------------------------------------- readings */
+
+/** What the reading setting means for students, for these exact settings. */
+export function readingsSentence(showReadings: boolean): string {
+  return showReadings
+    ? "Every result comes with a written summary of what it shows. That helps in a first lab or for practice, but it can answer a question that asks students to interpret a result."
+    : "Students get the chart, the table and the statistics, and say what a result shows in their own words. This applies inside the assignment only: the Explore data page still shows the reading to anyone.";
+}
+
+/** The same in a few words, for the folded settings. */
+export function readingsSummary(showReadings: boolean): string {
+  return showReadings ? "readings shown" : "readings hidden";
+}
+
+/** Whether the assignment's own text sends students to the reading, which they cannot follow while it is hidden. */
+export function mentionsReading(description: string, content: AssignmentContent): boolean {
+  const texts = content.sections.flatMap((section) => [section.body ?? "", ...section.questions.flatMap((question) => [question.prompt, question.hint ?? ""])]);
+  return [description, ...texts].some((text) => /what this shows/i.test(text));
 }
 
 /* ------------------------------------------------------------------ dates */

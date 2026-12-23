@@ -39,6 +39,7 @@ test("an instructor assigns a lab, a student completes it, and the grade reaches
   await expect(instructor.getByText("Answer key · instructors only").first()).toBeVisible();
   await instructor.getByRole("button", { name: "Add to course" }).click();
   await expect(instructor).toHaveURL(/\/assignments\/[0-9a-f-]+$/);
+  const editorUrl = instructor.url();
   await instructor.goto(courseUrl);
   await expect(instructor.getByText("Students cannot see this yet")).toBeVisible();
   await instructor.getByRole("button", { name: `Publish ${LAB}` }).click();
@@ -65,6 +66,10 @@ test("an instructor assigns a lab, a student completes it, and the grade reaches
   const voted = workspace.getByRole("table").getByRole("row", { name: /^Voted \d/ });
   await expect(voted).toContainText("61.9%");
   await expect(voted).toContainText("84.9%");
+  // A new assignment hides the plain-English reading: the student gets the chart, the table and a note.
+  await expect(workspace.getByText("Saying what this shows is your job here.")).toBeVisible();
+  await expect(workspace.getByRole("heading", { name: "What this shows" })).toHaveCount(0);
+  await expect(student.locator("[data-reading]")).toHaveCount(0);
   await workspace.getByRole("button", { name: "Attach to question 2" }).click();
   await expect(question(student, 2).getByText(/^Attached\./)).toBeVisible();
 
@@ -88,12 +93,18 @@ test("an instructor assigns a lab, a student completes it, and the grade reaches
   await expect(student.getByText(/One written answer is waiting for your instructor/)).toBeVisible();
   await expect(question(student, 2)).toContainText("Correct");
   await expect(question(student, 2)).toContainText("3 / 3 points");
+  // The attached analysis comes back as its table, still without the reading.
+  await question(student, 2).getByRole("button", { name: "Show this analysis" }).click();
+  await expect(question(student, 2).getByRole("table")).toBeVisible();
+  await expect(student.locator("[data-reading]")).toHaveCount(0);
 
   // The instructor sees the submission and grades the written answer.
   await instructor.goto(courseUrl);
   await instructor.getByRole("link", { name: "1 to grade" }).click();
   await expect(instructor.getByRole("row", { name: /Sam Student/ })).toContainText("8 / 26");
   await instructor.getByRole("link", { name: "Grade Sam Student" }).click();
+  // The instructor reads the same analysis with its reading.
+  await expect(instructor.locator("[data-reading]")).toHaveCount(1);
   await instructor.getByLabel("Score out of 4").fill("3");
   await instructor.getByLabel("Comment for the student (optional)").fill("Good. Quote two percentages next time.");
   await instructor.getByRole("button", { name: /^Save and / }).click();
@@ -105,6 +116,22 @@ test("an instructor assigns a lab, a student completes it, and the grade reaches
   await student.reload();
   await expect(student.getByText("11 / 26 points")).toBeVisible();
   await expect(student.getByText("Good. Quote two percentages next time.")).toBeVisible();
+
+  // The instructor turns the reading on, and the student gets it: on the results page and in the workspace.
+  await instructor.goto(editorUrl);
+  await instructor.getByRole("button", { name: /^Settings/ }).click();
+  await expect(instructor.getByRole("button", { name: /^Settings/ })).toContainText("readings hidden");
+  await instructor.getByRole("checkbox", { name: /^Show students the “What this shows” reading/ }).check();
+  await instructor.getByRole("button", { name: "Save settings" }).click();
+  await expect(instructor.getByText("Settings saved.")).toBeVisible();
+  await expect(instructor.getByRole("button", { name: /^Settings/ })).toContainText("readings shown");
+  await student.reload();
+  await question(student, 2).getByRole("button", { name: "Show this analysis" }).click();
+  await expect(student.locator("[data-reading]")).toHaveCount(1);
+  await student.getByRole("button", { name: "Try again" }).first().click();
+  await student.getByRole("button", { name: "View the analysis attached to question 2" }).click();
+  await expect(student.getByRole("region", { name: "Workspace" }).getByRole("heading", { name: "What this shows" })).toBeVisible();
+  await expect(student.getByText("Saying what this shows is your job here.")).toHaveCount(0);
 
   // A student cannot open the instructor's pages.
   await student.goto(courseUrl);

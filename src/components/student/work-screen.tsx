@@ -145,6 +145,7 @@ export function WorkScreen({
         epoch={draft.epoch}
         previous={previous?.questions}
         storageKey={`polilab:workspace:${userId}:${view.id}`}
+        showReadings={view.showReadings}
         ref={bench}
         onAnswer={(id, answer) => saver.change(id, answer)}
         onUnreadable={(id, bad) =>

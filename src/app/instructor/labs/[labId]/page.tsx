@@ -63,6 +63,13 @@ export default async function LabPage({ params }: { params: Promise<{ labId: str
                 </Badge>
               ))}
             </div>
+            <p className="text-sm text-slate-600">
+              <span className="font-medium text-slate-900">Plain-English readings:</span>{" "}
+              {lab.showReadings
+                ? "shown when you add this lab, because its instructions send students to “What this shows”."
+                : "hidden when you add this lab, so students say what each result shows themselves."}{" "}
+              You can change this in the assignment’s settings.
+            </p>
           </CardBody>
         </Card>
         <LabQuestions lab={lab} dataset={loadLabels(lab.dataset)} />

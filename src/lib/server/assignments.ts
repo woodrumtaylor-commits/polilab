@@ -19,13 +19,14 @@ export function settingsOf(assignment: Assignment): AssignmentSettings {
     maxAttempts: assignment.maxAttempts,
     lockAfterDue: assignment.lockAfterDue,
     revealAnswers: assignment.revealAnswers,
+    showReadings: assignment.showReadings,
   };
 }
 
 async function insertAssignment(
   db: DB,
   course: Course,
-  values: Pick<Assignment, "templateId" | "datasetId" | "title" | "description" | "content" | "keys">,
+  values: Pick<Assignment, "templateId" | "datasetId" | "title" | "description" | "content" | "keys"> & Partial<Pick<Assignment, "showReadings">>,
   now: Date,
 ): Promise<{ id: string }> {
   const [last] = await db.select({ position: max(assignments.position) }).from(assignments).where(eq(assignments.courseId, course.id));
@@ -38,6 +39,7 @@ async function insertAssignment(
     maxAttempts: DEFAULT_SETTINGS.maxAttempts,
     lockAfterDue: DEFAULT_SETTINGS.lockAfterDue,
     revealAnswers: DEFAULT_SETTINGS.revealAnswers,
+    showReadings: DEFAULT_SETTINGS.showReadings,
     createdAt: now,
     updatedAt: now,
     ...values,
@@ -61,7 +63,16 @@ export async function createAssignmentFromTemplate(
   return insertAssignment(
     db,
     course,
-    { templateId: template.id, datasetId, title: template.title, description: template.description, content, keys },
+    {
+      templateId: template.id,
+      datasetId,
+      title: template.title,
+      description: template.description,
+      content,
+      keys,
+      // A lab whose text sends students to the reading starts with it shown.
+      showReadings: template.showReadings ?? DEFAULT_SETTINGS.showReadings,
+    },
     now,
   );
 }
@@ -93,6 +104,7 @@ export async function createBlankAssignment(
 /**
  * What a new assignment starts with. Three attempts with answers shown after the due date means students always
  * get to see the explanations: after the due date, or, when there is none, once their attempts are used.
+ * The plain-English reading starts hidden, so that saying what a result shows stays the student's work.
  */
 const DEFAULT_SETTINGS: AssignmentSettings = {
   title: "Untitled assignment",
@@ -101,6 +113,7 @@ const DEFAULT_SETTINGS: AssignmentSettings = {
   maxAttempts: 3,
   lockAfterDue: false,
   revealAnswers: "after_due",
+  showReadings: false,
 };
 
 /**

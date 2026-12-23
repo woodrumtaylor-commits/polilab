@@ -15,6 +15,13 @@
       "when": 1797983000793,
       "tag": "0001_sleepy_ikaris",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798045081279,
+      "tag": "0002_public_taskmaster",
+      "breakpoints": true
     }
   ]
 }

@@ -135,6 +135,7 @@ export function StatusCard({
           </li>
           <li>{attemptsSentence(settings.maxAttempts).replace(/^u/, "U")}, the best one counts</li>
           <li>{revealSentence({ ...settings, hasDue: settings.dueAt !== null })}</li>
+          <li>{settings.showReadings ? "Students see the plain-English reading of each result" : "The plain-English reading of each result is hidden from students"}</li>
         </ul>
       </ConfirmDialog>
 

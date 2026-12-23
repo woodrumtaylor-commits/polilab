@@ -37,6 +37,7 @@ export function AssignmentEditor({ assignment }: { assignment: AssignmentForEdit
       <SettingsCard
         assignmentId={id}
         settings={settings}
+        content={content}
         datasetId={datasetId}
         canChangeDataset={canChangeDataset}
         analysisKeys={savedKeys.filter((key) => key.type === "analysis").length}

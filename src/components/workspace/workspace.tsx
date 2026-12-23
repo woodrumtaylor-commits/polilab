@@ -33,6 +33,8 @@ export interface WorkspaceProps {
   examples?: boolean;
   /** Embedded in a narrow column (about 720px): the variable browser becomes a slide-over. */
   compact?: boolean;
+  /** Show the plain-English reading of each result. Defaults to on; an assignment can turn it off. */
+  showReading?: boolean;
 }
 
 /** The analysis workspace: pick variables from the codebook and read the results. */
@@ -51,7 +53,16 @@ const ICONS: Record<AnalysisKind, LucideIcon> = {
   regression: TrendingUp,
 };
 
-function ReadyWorkspace({ dataset, initialSpec, syncUrl = false, onSpecChange, attach, examples, compact = false }: WorkspaceProps & { dataset: Dataset }) {
+function ReadyWorkspace({
+  dataset,
+  initialSpec,
+  syncUrl = false,
+  onSpecChange,
+  attach,
+  examples,
+  compact = false,
+  showReading = true,
+}: WorkspaceProps & { dataset: Dataset }) {
   // Only ever rendered in the browser (after the dataset has loaded), so reading the URL here is safe.
   const [start] = useState(() => {
     const fromUrl = syncUrl ? queryToDraft(window.location.search, dataset) : null;
@@ -147,7 +158,7 @@ function ReadyWorkspace({ dataset, initialSpec, syncUrl = false, onSpecChange, a
             </Alert>
           ) : null}
           {result && attach ? <AttachBar label={attach.label} prompt={attach.prompt} done={attach.done} changed={attach.changed} onAttach={() => attach.onAttach(result.spec)} specKey={specKey} /> : null}
-          {result ? <Results key={result.kind} result={result} dataset={dataset} stale={stale} share={share} /> : null}
+          {result ? <Results key={result.kind} result={result} dataset={dataset} stale={stale} share={share} showReading={showReading} /> : null}
           {!spec ? <NextStep dataset={dataset} draft={draft} onExample={(examples ?? !attach) ? update : undefined} /> : null}
         </div>
       </div>

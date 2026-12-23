@@ -19,7 +19,7 @@ import {
   updateQuestion,
   type Payload,
 } from "./draft";
-import { afterDueSentence, fromLocalInputs, revealSentence, toLocalInputs } from "./settings";
+import { afterDueSentence, fromLocalInputs, mentionsReading, readingsSentence, readingsSummary, revealSentence, toLocalInputs } from "./settings";
 
 const full: Payload = {
   content: {
@@ -127,7 +127,7 @@ describe("settings", () => {
       for (const maxAttempts of [null, 1, 3])
         for (const dueAt of [null, due])
           for (const lockAfterDue of [true, false]) {
-            const rules: AssignmentSettings = { title: "", description: "", dueAt, maxAttempts, lockAfterDue, revealAnswers };
+            const rules: AssignmentSettings = { title: "", description: "", dueAt, maxAttempts, lockAfterDue, revealAnswers, showReadings: false };
             const said = { ...rules, hasDue: dueAt !== null };
             const sentence = revealSentence(said);
             const ever = canRevealAnswers(rules, maxAttempts ?? 50, after);
@@ -139,5 +139,21 @@ describe("settings", () => {
               if (maxAttempts === 3) expect(text.includes("cannot try again")).toBe(submitBlock(rules, 1, after) === "answers_released");
             }
           }
+  });
+
+  it("notices text that sends students to the reading", () => {
+    const [first, second] = full.content.sections;
+    expect(mentionsReading("", full.content)).toBe(false);
+    expect(mentionsReading("Start under **What this shows**.", full.content)).toBe(true);
+    expect(mentionsReading("", { sections: [{ ...first, body: "Look under what this shows." }, second] })).toBe(true);
+    expect(mentionsReading("", { sections: [first, { ...second, questions: [{ ...second.questions[0], prompt: "Read What this shows, then run it." }] }] })).toBe(true);
+    expect(mentionsReading("", { sections: [first, { ...second, questions: [{ ...second.questions[1], hint: "It is in What this shows." }] }] })).toBe(true);
+  });
+
+  it("says plainly what hiding the reading does and does not do", () => {
+    expect(readingsSummary(true)).toBe("readings shown");
+    expect(readingsSummary(false)).toBe("readings hidden");
+    expect(readingsSentence(false)).toMatch(/Explore data page still shows/);
+    expect(readingsSentence(true)).toMatch(/can answer a question/);
   });
 });

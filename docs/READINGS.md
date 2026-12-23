@@ -91,6 +91,24 @@ Each caution appears only when it applies (`cautions.ts`):
   set of categories treated as a number, or a logistic model with no sensible estimate.
 - **Weights.** Whether the results describe the population (weights on) or the people interviewed (weights off).
 
+## Hiding the reading in an assignment
+
+Each assignment has a setting, "Show students the “What this shows” reading of each result". It is off for a new
+assignment, so that interpreting a result is the student's work, and an instructor can turn it on for a first lab
+or for practice.
+
+With the setting off, a student working on the assignment sees the chart, the table, "Technical details" (the
+test, its p-value, cases used and warnings about the calculation) and the R code. The headline, the paragraphs
+under it and the "Keep in mind" list are left out, in the workspace and on the student's results page. The
+instructor still sees the reading when grading.
+
+Two limits to know about:
+
+- The Explore data page is public and always shows the reading, so the setting is a nudge, not a lock.
+- A percentage's margin of error is stated only in the reading. Lab 3 asks for one, so an assignment made from it
+  starts with the reading shown. The editor warns when an assignment's text mentions "What this shows" while the
+  reading is hidden.
+
 ## Changing the wording
 
 The rules are plain TypeScript. After a change, run

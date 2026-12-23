@@ -105,6 +105,25 @@ describe("doing an assignment", () => {
     expect((await openAssignment(never.db, never.ann, never.labId, later(9))).attempts[0].revealed).toBeNull();
   });
 
+  it("hides the reading in a new assignment, shows it in a lab that needs it, and follows the instructor after that", async () => {
+    const { db, alice, ann, courseA } = await world();
+    const shown = async (id: string) => (await getAssignmentForEditing(db, alice, id)).settings.showReadings;
+    const { id: blank } = await createBlankAssignment(db, alice, courseA.id);
+    const { id: copy } = await createAssignmentFromTemplate(db, alice, courseA.id, sampleLab.id);
+    const { id: margins } = await createAssignmentFromTemplate(db, alice, courseA.id, "lab-03-samples-and-weights");
+    expect([await shown(blank), await shown(copy), await shown(margins)]).toEqual([false, false, true]);
+
+    await publishAssignment(db, alice, copy);
+    expect((await openAssignment(db, ann, copy)).showReadings).toBe(false);
+    expect((await updateAssignmentSettings(db, alice, copy, settings({ showReadings: true }))).showReadings).toBe(true);
+    expect((await openAssignment(db, ann, copy)).showReadings).toBe(true);
+    // Every other setting is saved along with it, and saving them again leaves it alone.
+    await updateAssignmentSettings(db, alice, copy, settings({ showReadings: true, maxAttempts: 2 }));
+    expect((await getAssignmentForEditing(db, alice, copy)).settings).toMatchObject({ showReadings: true, maxAttempts: 2 });
+    await updateAssignmentSettings(db, alice, copy, settings());
+    expect((await openAssignment(db, ann, copy)).showReadings).toBe(false);
+  });
+
   it("lists what is due soonest first and leaves out finished work", async () => {
     const { db, alice, ann, courseA, labId } = await world({ dueAt: later(5).toISOString() });
     const { id: sooner } = await createAssignmentFromTemplate(db, alice, courseA.id, sampleLab.id);

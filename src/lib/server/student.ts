@@ -143,6 +143,8 @@ export interface StudentAssignmentView {
   maxAttempts: number | null;
   lockAfterDue: boolean;
   revealAnswers: RevealPolicy;
+  /** Whether the workspace shows the plain-English reading of each result in this assignment. */
+  showReadings: boolean;
   maxScore: number;
   content: AssignmentContent;
   /** Number of the attempt being worked on. Send it back with saveDraft and submitAttempt. */
@@ -193,6 +195,7 @@ function buildView(assignment: Assignment, course: Course, submitted: Submission
     maxAttempts: assignment.maxAttempts,
     lockAfterDue: assignment.lockAfterDue,
     revealAnswers: assignment.revealAnswers,
+    showReadings: assignment.showReadings,
     maxScore: maxScoreOf(assignment.content),
     content: studentContent(assignment.content),
     currentAttempt: draft?.attempt ?? nextAttempt(submitted),

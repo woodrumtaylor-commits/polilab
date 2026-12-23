@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState, type ReactNode } from "react";
-import { Check, ChevronDown, Copy, ImageDown } from "lucide-react";
+import { Check, ChevronDown, Copy, EyeOff, ImageDown } from "lucide-react";
 import type { Dataset } from "@/lib/data/dataset";
 import { rowUnit } from "@/lib/data/unit";
 import { interpret } from "@/lib/interpret";
@@ -26,8 +26,21 @@ import { Reading } from "./reading";
 import { ResultTables, type PercentMode } from "./tables";
 import { TechnicalDetails } from "./technical-details";
 
-export function Results({ result, dataset, stale, share }: { result: AnalysisResult; dataset: Dataset; stale: boolean; share?: ReactNode }) {
-  const reading = useMemo(() => interpret(result, dataset), [result, dataset]);
+export function Results({
+  result,
+  dataset,
+  stale,
+  share,
+  showReading = true,
+}: {
+  result: AnalysisResult;
+  dataset: Dataset;
+  stale: boolean;
+  share?: ReactNode;
+  /** False in an assignment whose instructor hides the plain-English reading: the chart, the table and the statistics stay. */
+  showReading?: boolean;
+}) {
+  const reading = useMemo(() => (showReading ? interpret(result, dataset) : null), [showReading, result, dataset]);
   const [chartMode, setChartMode] = useState<CrosstabChartMode>("stacked");
   const [percent, setPercent] = useState<PercentMode>("column");
   const [showCounts, setShowCounts] = useState(false);
@@ -50,9 +63,13 @@ export function Results({ result, dataset, stale, share }: { result: AnalysisRes
 
   return (
     <div className={cn("space-y-4 transition-opacity", stale && "opacity-60")} aria-busy={stale}>
-      <Section title="What this shows" actions={share} live>
-        <Reading reading={reading} />
-      </Section>
+      {reading ? (
+        <Section title="What this shows" actions={share} live>
+          <Reading reading={reading} />
+        </Section>
+      ) : (
+        <ReadingHidden title={text.title} actions={share} />
+      )}
 
       <Section
         title={text.title}
@@ -117,6 +134,28 @@ export function Results({ result, dataset, stale, share }: { result: AnalysisRes
         <RCode spec={result.spec} dataset={dataset} />
       </Fold>
     </div>
+  );
+}
+
+/** Stands where the reading would be, so a student knows it was left out on purpose and what to do instead. */
+function ReadingHidden({ title, actions }: { title: string; actions?: ReactNode }) {
+  return (
+    <Card className="min-w-0 px-4 py-3.5 @2xl:px-6">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        <p className="flex min-w-0 max-w-2xl flex-1 basis-64 items-start gap-2.5 text-sm leading-snug text-slate-700">
+          <EyeOff className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+          <span>
+            <strong className="font-semibold text-slate-900">Saying what this shows is your job here.</strong> The “What this shows” summary is turned off for
+            this assignment. Read the chart and the table, and put the result in your own words.
+          </span>
+        </p>
+        {actions ? <div className="flex flex-wrap items-center gap-2.5">{actions}</div> : null}
+      </div>
+      {/* Without the reading nothing else tells a screen reader that the result has changed. */}
+      <p className="sr-only" aria-live="polite">
+        Showing {title}.
+      </p>
+    </Card>
   );
 }
 

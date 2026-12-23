@@ -22,6 +22,7 @@ function summarize(template: LabTemplate): LabTemplateSummary {
     estimatedMinutes: template.estimatedMinutes,
     dataset: template.dataset,
     description: template.description,
+    showReadings: template.showReadings,
     questionCount: questions.length,
     totalPoints: questions.reduce((sum, question) => sum + question.points, 0),
   };

@@ -144,7 +144,8 @@ Keep question ids when editing a question: answers and scores are stored under t
 `blocked` is null when the student can submit, otherwise a sentence saying why not.
 
 `StudentAssignmentView` is safe to pass to a client component: `datasetId, content` (no keys), `currentAttempt, draft`
-(saved answers or null), `attempts` (submitted ones, oldest first), `bestAttempt, blocked` and the settings. Each
+(saved answers or null), `attempts` (submitted ones, oldest first), `bestAttempt, blocked` and the settings,
+`showReadings` among them. Each
 attempt has `score, maxScore, pendingManual, late, answers, questions[id]` (`score, correct, feedback, comment`) and
 `revealed[id]`, the correct answers, which is null while they may not be shown.
 
@@ -188,6 +189,20 @@ straight into `<form action>`. The forms are in `src/components/account`.
 - After the due date, a student who has been shown the answers cannot submit again. A student who has not submitted yet
   still can (flagged late) unless `lockAfterDue` is on. Mention this next to the settings.
 - Drafts are not submitted automatically at the due date.
+
+## The reading setting (`showReadings`)
+
+`AssignmentSettings.showReadings` says whether students see the plain-English reading of a result inside the
+assignment. A new assignment starts with `false`. A lab template may carry `showReadings: true`, and an assignment
+made from it starts with the reading shown (lab 3, which reads a margin of error off it).
+
+- Pass `view.showReadings` to the workspace (`<Workspace showReading>`) and to `<AnalysisView showReading>` on the
+  student's results page. The instructor's own pages always show the reading, and the instructor's preview follows the
+  setting.
+- With `false`, the workspace leaves out the whole "What this shows" block (headline, paragraphs and "Keep in mind")
+  and puts a short note in its place. The chart, the table, "Technical details" and the R code are unchanged.
+- It is a display rule, not a secret: the reading is computed in the browser from public data, and `/explore` shows
+  it to anyone.
 
 ## Environment
 

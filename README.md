@@ -50,6 +50,8 @@ needs no account.
   answers.
 - An editor to change a lab or write an assignment from blank. Changing an answer key regrades submitted work.
 - Due dates, attempt limits, late work, and control over when students see correct answers.
+- A switch on each assignment for the plain-English reading. It starts off, so that saying what a result shows
+  is the student's work; the chart, the table and the statistics stay.
 - Per-question results for the class, a gradebook, and CSV export.
 
 ## The data
@@ -171,8 +173,9 @@ This prototype has not been through a security or accessibility review. In parti
 - **Student records are education records.** Hosting, retention and access need to meet your institution's
   rules (in the U.S., FERPA) before real names and grades go in.
 - **No learning-management-system integration.** Grades leave through the CSV export.
-- **The reading is shown during assignments**, so it can give away a question that asks for an interpretation.
-  An option to hide it for an assignment is not built.
+- **Hiding the reading is a nudge, not a lock.** A new assignment hides the plain-English reading from
+  students, and the instructor can show it in the assignment's settings. The Explore data page is public and
+  still shows the reading for any analysis, so a student who goes looking can find it there.
 - The readings and the tables round a few statistics differently, for example Cramér's V as .038 and 0.04.
   The labs accept either.
 - The product name, the landing page's wording and its pricing section are placeholders. The name is set in
