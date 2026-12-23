@@ -365,11 +365,15 @@ export interface Coefficient {
   oddsRatioHigh?: number;
 }
 
-/** Logit only: how the predicted probability changes as one predictor moves, others held at their means. */
+/**
+ * Logit only: how the predicted probability changes as one predictor moves, the other predictors held at their
+ * (weighted) means. A numeric predictor moves from its lowest to its highest observed value. A category of a
+ * categorical predictor is compared with that predictor's reference category (all of its other categories at 0).
+ */
 export interface PredictedChange {
   term: string;
   label: string;
-  /** Numeric predictors: from the lowest to the highest observed value. Dummies: from 0 to 1. */
+  /** Numeric predictors: the lowest and highest observed values. Categories: 0 (the reference category) and 1. */
   from: number;
   to: number;
   fromLabel: string;

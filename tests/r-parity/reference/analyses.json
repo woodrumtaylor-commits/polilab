@@ -8788,7 +8788,7 @@
      }
     ]
    },
-   "script": "# Logistic regression: Voted in the election on Age (unweighted)\n# Data: Mini synthetic election survey (test fixture)\n\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Keep the cases with an answer on every variable used here.\nd <- subset(d, !is.na(turnout) & !is.na(age))\n\n# Logistic regression\nmodel <- glm(turnout ~ age, data = d, family = binomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint.default(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the percent of cases predicted correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\npercent_correct <- 100 * mean((fitted(model) > 0.5) == (d$turnout == 1))\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colMeans(X)\nprobability <- function(term, value) {\n  x <- replace(at_means, term, value)\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(colnames(X)[-1], function(term) {\n  c(from = probability(term, min(X[, term])), to = probability(term, max(X[, term])))\n}))\nchanges\n",
+   "script": "# Logistic regression: Voted in the election on Age (unweighted)\n# Data: Mini synthetic election survey (test fixture)\n\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Keep the cases with an answer on every variable used here.\nd <- subset(d, !is.na(turnout) & !is.na(age))\n\n# Logistic regression\nmodel <- glm(turnout ~ age, data = d, family = binomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint.default(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the percent of cases predicted correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\npercent_correct <- 100 * mean((fitted(model) > 0.5) == (d$turnout == 1))\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colMeans(X)\nterm_of <- attr(X, \"assign\")  # which predictor each column of X belongs to\nis_category <- c(FALSE, attr(terms(model), \"term.labels\") %in% names(model$xlevels))[term_of + 1]\nprobability <- function(column, value) {\n  x <- at_means\n  if (is_category[column]) x[term_of == term_of[column]] <- 0  # a category is compared with the reference category\n  x[column] <- value\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(2:ncol(X), function(column) {\n  c(from = probability(column, min(X[, column])), to = probability(column, max(X[, column])))\n}))\nrownames(changes) <- colnames(X)[-1]\nchanges\n",
    "values": {
     "dfResidual": 1276,
     "sample": {
@@ -8847,7 +8847,7 @@
      }
     ]
    },
-   "script": "# Logistic regression: Voted in the election on Age (weighted)\n# Data: Mini synthetic election survey (test fixture)\n\nlibrary(survey)  # run install.packages(\"survey\") once if you do not have it\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Keep everyone with a survey weight. The one used here is weight_post: Post-election weight.\nd <- subset(d, weight_post > 0)\n\n# Describe the survey design: one weight per respondent.\ndesign <- svydesign(ids = ~1, weights = ~weight_post, data = d)\n\n# Keep the cases with an answer on every variable used here. Subsetting the design (not the\n# data) keeps the standard errors right.\ncases <- subset(design, !is.na(turnout) & !is.na(age))\n\n# Logistic regression\nmodel <- svyglm(turnout ~ age, design = cases, family = quasibinomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the (weighted) percent of cases predicted\n# correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\nw <- weights(cases)\ncorrect <- (fitted(model) > 0.5) == (cases$variables$turnout == 1)\npercent_correct <- 100 * weighted.mean(correct, w)\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colSums(X * w) / sum(w)\nprobability <- function(term, value) {\n  x <- replace(at_means, term, value)\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(colnames(X)[-1], function(term) {\n  c(from = probability(term, min(X[, term])), to = probability(term, max(X[, term])))\n}))\nchanges\n",
+   "script": "# Logistic regression: Voted in the election on Age (weighted)\n# Data: Mini synthetic election survey (test fixture)\n\nlibrary(survey)  # run install.packages(\"survey\") once if you do not have it\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Keep everyone with a survey weight. The one used here is weight_post: Post-election weight.\nd <- subset(d, weight_post > 0)\n\n# Describe the survey design: one weight per respondent.\ndesign <- svydesign(ids = ~1, weights = ~weight_post, data = d)\n\n# Keep the cases with an answer on every variable used here. Subsetting the design (not the\n# data) keeps the standard errors right.\ncases <- subset(design, !is.na(turnout) & !is.na(age))\n\n# Logistic regression\nmodel <- svyglm(turnout ~ age, design = cases, family = quasibinomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the (weighted) percent of cases predicted\n# correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\nw <- weights(cases)\ncorrect <- (fitted(model) > 0.5) == (cases$variables$turnout == 1)\npercent_correct <- 100 * weighted.mean(correct, w)\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colSums(X * w) / sum(w)\nterm_of <- attr(X, \"assign\")  # which predictor each column of X belongs to\nis_category <- c(FALSE, attr(terms(model), \"term.labels\") %in% names(model$xlevels))[term_of + 1]\nprobability <- function(column, value) {\n  x <- at_means\n  if (is_category[column]) x[term_of == term_of[column]] <- 0  # a category is compared with the reference category\n  x[column] <- value\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(2:ncol(X), function(column) {\n  c(from = probability(column, min(X[, column])), to = probability(column, max(X[, column])))\n}))\nrownames(changes) <- colnames(X)[-1]\nchanges\n",
    "values": {
     "dfResidual": 1276,
     "sample": {
@@ -8920,7 +8920,7 @@
      }
     ]
    },
-   "script": "# Logistic regression: Presidential vote (two-party) on Party identification, Ideology\n# (5-point), Age, Gender (unweighted)\n# Data: Mini synthetic election survey (test fixture)\n\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$party_f <- factor(d$party,\n  levels = c(1, 2, 3),\n  labels = c(\"Democrat\", \"Republican\", \"Independent\"))\nd$party_f <- relevel(d$party_f, ref = \"Independent\")\nd$gender_f <- factor(d$gender,\n  levels = c(1, 2),\n  labels = c(\"Man\", \"Woman\"))\nd$gender_f <- relevel(d$gender_f, ref = \"Woman\")\n\n# Keep the cases with an answer on every variable used here.\nd <- subset(d, !is.na(vote_rep) & !is.na(party) & !is.na(ideo5) & !is.na(age) & !is.na(gender))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- glm(vote_rep ~ party_f + ideo5 + age + gender_f, data = d, family = binomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint.default(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the percent of cases predicted correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\npercent_correct <- 100 * mean((fitted(model) > 0.5) == (d$vote_rep == 1))\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colMeans(X)\nprobability <- function(term, value) {\n  x <- replace(at_means, term, value)\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(colnames(X)[-1], function(term) {\n  c(from = probability(term, min(X[, term])), to = probability(term, max(X[, term])))\n}))\nchanges\n",
+   "script": "# Logistic regression: Presidential vote (two-party) on Party identification, Ideology\n# (5-point), Age, Gender (unweighted)\n# Data: Mini synthetic election survey (test fixture)\n\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$party_f <- factor(d$party,\n  levels = c(1, 2, 3),\n  labels = c(\"Democrat\", \"Republican\", \"Independent\"))\nd$party_f <- relevel(d$party_f, ref = \"Independent\")\nd$gender_f <- factor(d$gender,\n  levels = c(1, 2),\n  labels = c(\"Man\", \"Woman\"))\nd$gender_f <- relevel(d$gender_f, ref = \"Woman\")\n\n# Keep the cases with an answer on every variable used here.\nd <- subset(d, !is.na(vote_rep) & !is.na(party) & !is.na(ideo5) & !is.na(age) & !is.na(gender))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- glm(vote_rep ~ party_f + ideo5 + age + gender_f, data = d, family = binomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint.default(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the percent of cases predicted correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\npercent_correct <- 100 * mean((fitted(model) > 0.5) == (d$vote_rep == 1))\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colMeans(X)\nterm_of <- attr(X, \"assign\")  # which predictor each column of X belongs to\nis_category <- c(FALSE, attr(terms(model), \"term.labels\") %in% names(model$xlevels))[term_of + 1]\nprobability <- function(column, value) {\n  x <- at_means\n  if (is_category[column]) x[term_of == term_of[column]] <- 0  # a category is compared with the reference category\n  x[column] <- value\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(2:ncol(X), function(column) {\n  c(from = probability(column, min(X[, column])), to = probability(column, max(X[, column])))\n}))\nrownames(changes) <- colnames(X)[-1]\nchanges\n",
    "values": {
     "dfResidual": 751,
     "sample": {
@@ -9003,12 +9003,12 @@
     },
     "predictedChanges": [
      {
-      "probabilityFrom": 0.5867454152917397,
-      "probabilityTo": 0.3269440088537231
+      "probabilityFrom": 0.5099363416655518,
+      "probabilityTo": 0.26253849272864144
      },
      {
-      "probabilityFrom": 0.3956641728559696,
-      "probabilityTo": 0.6283293205510804
+      "probabilityFrom": 0.5099363416655518,
+      "probabilityTo": 0.7287660598069909
      },
      {
       "probabilityFrom": 0.18241490559479323,
@@ -9053,7 +9053,7 @@
      }
     ]
    },
-   "script": "# Logistic regression: Presidential vote (two-party) on Party identification, Ideology\n# (5-point), Age, Gender (weighted)\n# Data: Mini synthetic election survey (test fixture)\n\nlibrary(survey)  # run install.packages(\"survey\") once if you do not have it\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Keep everyone with a survey weight. The one used here is weight_post: Post-election weight.\nd <- subset(d, weight_post > 0)\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$party_f <- factor(d$party,\n  levels = c(1, 2, 3),\n  labels = c(\"Democrat\", \"Republican\", \"Independent\"))\nd$party_f <- relevel(d$party_f, ref = \"Independent\")\nd$gender_f <- factor(d$gender,\n  levels = c(1, 2),\n  labels = c(\"Man\", \"Woman\"))\nd$gender_f <- relevel(d$gender_f, ref = \"Woman\")\n\n# Describe the survey design: one weight per respondent.\ndesign <- svydesign(ids = ~1, weights = ~weight_post, data = d)\n\n# Keep the cases with an answer on every variable used here. Subsetting the design (not the\n# data) keeps the standard errors right.\ncases <- subset(design, !is.na(vote_rep) & !is.na(party) & !is.na(ideo5) & !is.na(age) &\n  !is.na(gender))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- svyglm(vote_rep ~ party_f + ideo5 + age +\n  gender_f, design = cases, family = quasibinomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the (weighted) percent of cases predicted\n# correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\nw <- weights(cases)\ncorrect <- (fitted(model) > 0.5) == (cases$variables$vote_rep == 1)\npercent_correct <- 100 * weighted.mean(correct, w)\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colSums(X * w) / sum(w)\nprobability <- function(term, value) {\n  x <- replace(at_means, term, value)\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(colnames(X)[-1], function(term) {\n  c(from = probability(term, min(X[, term])), to = probability(term, max(X[, term])))\n}))\nchanges\n",
+   "script": "# Logistic regression: Presidential vote (two-party) on Party identification, Ideology\n# (5-point), Age, Gender (weighted)\n# Data: Mini synthetic election survey (test fixture)\n\nlibrary(survey)  # run install.packages(\"survey\") once if you do not have it\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Keep everyone with a survey weight. The one used here is weight_post: Post-election weight.\nd <- subset(d, weight_post > 0)\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$party_f <- factor(d$party,\n  levels = c(1, 2, 3),\n  labels = c(\"Democrat\", \"Republican\", \"Independent\"))\nd$party_f <- relevel(d$party_f, ref = \"Independent\")\nd$gender_f <- factor(d$gender,\n  levels = c(1, 2),\n  labels = c(\"Man\", \"Woman\"))\nd$gender_f <- relevel(d$gender_f, ref = \"Woman\")\n\n# Describe the survey design: one weight per respondent.\ndesign <- svydesign(ids = ~1, weights = ~weight_post, data = d)\n\n# Keep the cases with an answer on every variable used here. Subsetting the design (not the\n# data) keeps the standard errors right.\ncases <- subset(design, !is.na(vote_rep) & !is.na(party) & !is.na(ideo5) & !is.na(age) &\n  !is.na(gender))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- svyglm(vote_rep ~ party_f + ideo5 + age +\n  gender_f, design = cases, family = quasibinomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the (weighted) percent of cases predicted\n# correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\nw <- weights(cases)\ncorrect <- (fitted(model) > 0.5) == (cases$variables$vote_rep == 1)\npercent_correct <- 100 * weighted.mean(correct, w)\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colSums(X * w) / sum(w)\nterm_of <- attr(X, \"assign\")  # which predictor each column of X belongs to\nis_category <- c(FALSE, attr(terms(model), \"term.labels\") %in% names(model$xlevels))[term_of + 1]\nprobability <- function(column, value) {\n  x <- at_means\n  if (is_category[column]) x[term_of == term_of[column]] <- 0  # a category is compared with the reference category\n  x[column] <- value\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(2:ncol(X), function(column) {\n  c(from = probability(column, min(X[, column])), to = probability(column, max(X[, column])))\n}))\nrownames(changes) <- colnames(X)[-1]\nchanges\n",
    "values": {
     "dfResidual": 751,
     "sample": {
@@ -9136,12 +9136,12 @@
     },
     "predictedChanges": [
      {
-      "probabilityFrom": 0.5797080413533319,
-      "probabilityTo": 0.32321864404411255
+      "probabilityFrom": 0.49612932496200834,
+      "probabilityTo": 0.2542490782844662
      },
      {
-      "probabilityFrom": 0.3832138435318349,
-      "probabilityTo": 0.629733053499606
+      "probabilityFrom": 0.49612932496200834,
+      "probabilityTo": 0.7293876473999478
      },
      {
       "probabilityFrom": 0.16379885462953941,
@@ -9184,7 +9184,7 @@
      }
     ]
    },
-   "script": "# Logistic regression: Presidential approval on Education, Gun control measures supported\n# (0-5), Census region (unweighted)\n# Data: Mini synthetic election survey (test fixture)\n\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$educ_f <- factor(d$educ,\n  levels = c(1, 2, 3, 4),\n  labels = c(\"High school or less\", \"Some college\", \"Bachelor's degree\", \"Postgraduate\"))\nd$region_f <- factor(d$region,\n  levels = c(1, 2, 3, 4),\n  labels = c(\"Northeast\", \"Midwest\", \"South\", \"West\"))\n\n# The outcome to predict: 1 = Somewhat approve or Strongly approve, 0 = any other answer\nd$approve_event <- ifelse(is.na(d$approve), NA, as.numeric(d$approve %in% c(3, 4)))\n\n# Keep the cases with an answer on every variable used here.\nd <- subset(d, !is.na(approve) & !is.na(educ) & !is.na(guns_index) & !is.na(region))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- glm(approve_event ~ educ_f + guns_index + region_f, data = d, family = binomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint.default(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the percent of cases predicted correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\npercent_correct <- 100 * mean((fitted(model) > 0.5) == (d$approve_event == 1))\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colMeans(X)\nprobability <- function(term, value) {\n  x <- replace(at_means, term, value)\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(colnames(X)[-1], function(term) {\n  c(from = probability(term, min(X[, term])), to = probability(term, max(X[, term])))\n}))\nchanges\n",
+   "script": "# Logistic regression: Presidential approval on Education, Gun control measures supported\n# (0-5), Census region (unweighted)\n# Data: Mini synthetic election survey (test fixture)\n\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$educ_f <- factor(d$educ,\n  levels = c(1, 2, 3, 4),\n  labels = c(\"High school or less\", \"Some college\", \"Bachelor's degree\", \"Postgraduate\"))\nd$region_f <- factor(d$region,\n  levels = c(1, 2, 3, 4),\n  labels = c(\"Northeast\", \"Midwest\", \"South\", \"West\"))\n\n# The outcome to predict: 1 = Somewhat approve or Strongly approve, 0 = any other answer\nd$approve_event <- ifelse(is.na(d$approve), NA, as.numeric(d$approve %in% c(3, 4)))\n\n# Keep the cases with an answer on every variable used here.\nd <- subset(d, !is.na(approve) & !is.na(educ) & !is.na(guns_index) & !is.na(region))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- glm(approve_event ~ educ_f + guns_index + region_f, data = d, family = binomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint.default(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the percent of cases predicted correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\npercent_correct <- 100 * mean((fitted(model) > 0.5) == (d$approve_event == 1))\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colMeans(X)\nterm_of <- attr(X, \"assign\")  # which predictor each column of X belongs to\nis_category <- c(FALSE, attr(terms(model), \"term.labels\") %in% names(model$xlevels))[term_of + 1]\nprobability <- function(column, value) {\n  x <- at_means\n  if (is_category[column]) x[term_of == term_of[column]] <- 0  # a category is compared with the reference category\n  x[column] <- value\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(2:ncol(X), function(column) {\n  c(from = probability(column, min(X[, column])), to = probability(column, max(X[, column])))\n}))\nrownames(changes) <- colnames(X)[-1]\nchanges\n",
    "values": {
     "dfResidual": 1329,
     "sample": {
@@ -9289,32 +9289,32 @@
     },
     "predictedChanges": [
      {
-      "probabilityFrom": 0.5282646476806732,
-      "probabilityTo": 0.5317588253246017
+      "probabilityFrom": 0.5094997526182798,
+      "probabilityTo": 0.5130047887584973
      },
      {
-      "probabilityFrom": 0.519134482675602,
-      "probabilityTo": 0.5572671075918288
+      "probabilityFrom": 0.5094997526182798,
+      "probabilityTo": 0.5477307861985187
      },
      {
-      "probabilityFrom": 0.5206597456435635,
-      "probabilityTo": 0.5763738435118859
+      "probabilityFrom": 0.5094997526182798,
+      "probabilityTo": 0.5654283242106749
      },
      {
       "probabilityFrom": 0.053991452352565576,
       "probabilityTo": 0.9230334773884192
      },
      {
-      "probabilityFrom": 0.5031245752219218,
-      "probabilityTo": 0.6153955559720639
+      "probabilityFrom": 0.4353365500679803,
+      "probabilityTo": 0.5492004997637635
      },
      {
-      "probabilityFrom": 0.4887382195142394,
-      "probabilityTo": 0.6058001707256662
+      "probabilityFrom": 0.4353365500679803,
+      "probabilityTo": 0.55345406387379
      },
      {
-      "probabilityFrom": 0.5017207065886323,
-      "probabilityTo": 0.6155679857380023
+      "probabilityFrom": 0.4353365500679803,
+      "probabilityTo": 0.5507706957749102
      }
     ]
    }
@@ -9345,7 +9345,7 @@
      }
     ]
    },
-   "script": "# Logistic regression: Presidential approval on Education, Gun control measures supported\n# (0-5), Census region (weighted)\n# Data: Mini synthetic election survey (test fixture)\n\nlibrary(survey)  # run install.packages(\"survey\") once if you do not have it\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Keep everyone with a survey weight. The one used here is weight_pre: Pre-election weight.\nd <- subset(d, weight_pre > 0)\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$educ_f <- factor(d$educ,\n  levels = c(1, 2, 3, 4),\n  labels = c(\"High school or less\", \"Some college\", \"Bachelor's degree\", \"Postgraduate\"))\nd$region_f <- factor(d$region,\n  levels = c(1, 2, 3, 4),\n  labels = c(\"Northeast\", \"Midwest\", \"South\", \"West\"))\n\n# The outcome to predict: 1 = Somewhat approve or Strongly approve, 0 = any other answer\nd$approve_event <- ifelse(is.na(d$approve), NA, as.numeric(d$approve %in% c(3, 4)))\n\n# Describe the survey design: one weight per respondent.\ndesign <- svydesign(ids = ~1, weights = ~weight_pre, data = d)\n\n# Keep the cases with an answer on every variable used here. Subsetting the design (not the\n# data) keeps the standard errors right.\ncases <- subset(design, !is.na(approve) & !is.na(educ) & !is.na(guns_index) & !is.na(region))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- svyglm(approve_event ~ educ_f + guns_index +\n  region_f, design = cases, family = quasibinomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the (weighted) percent of cases predicted\n# correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\nw <- weights(cases)\ncorrect <- (fitted(model) > 0.5) == (cases$variables$approve_event == 1)\npercent_correct <- 100 * weighted.mean(correct, w)\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colSums(X * w) / sum(w)\nprobability <- function(term, value) {\n  x <- replace(at_means, term, value)\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(colnames(X)[-1], function(term) {\n  c(from = probability(term, min(X[, term])), to = probability(term, max(X[, term])))\n}))\nchanges\n",
+   "script": "# Logistic regression: Presidential approval on Education, Gun control measures supported\n# (0-5), Census region (weighted)\n# Data: Mini synthetic election survey (test fixture)\n\nlibrary(survey)  # run install.packages(\"survey\") once if you do not have it\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Keep everyone with a survey weight. The one used here is weight_pre: Pre-election weight.\nd <- subset(d, weight_pre > 0)\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$educ_f <- factor(d$educ,\n  levels = c(1, 2, 3, 4),\n  labels = c(\"High school or less\", \"Some college\", \"Bachelor's degree\", \"Postgraduate\"))\nd$region_f <- factor(d$region,\n  levels = c(1, 2, 3, 4),\n  labels = c(\"Northeast\", \"Midwest\", \"South\", \"West\"))\n\n# The outcome to predict: 1 = Somewhat approve or Strongly approve, 0 = any other answer\nd$approve_event <- ifelse(is.na(d$approve), NA, as.numeric(d$approve %in% c(3, 4)))\n\n# Describe the survey design: one weight per respondent.\ndesign <- svydesign(ids = ~1, weights = ~weight_pre, data = d)\n\n# Keep the cases with an answer on every variable used here. Subsetting the design (not the\n# data) keeps the standard errors right.\ncases <- subset(design, !is.na(approve) & !is.na(educ) & !is.na(guns_index) & !is.na(region))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- svyglm(approve_event ~ educ_f + guns_index +\n  region_f, design = cases, family = quasibinomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the (weighted) percent of cases predicted\n# correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\nw <- weights(cases)\ncorrect <- (fitted(model) > 0.5) == (cases$variables$approve_event == 1)\npercent_correct <- 100 * weighted.mean(correct, w)\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colSums(X * w) / sum(w)\nterm_of <- attr(X, \"assign\")  # which predictor each column of X belongs to\nis_category <- c(FALSE, attr(terms(model), \"term.labels\") %in% names(model$xlevels))[term_of + 1]\nprobability <- function(column, value) {\n  x <- at_means\n  if (is_category[column]) x[term_of == term_of[column]] <- 0  # a category is compared with the reference category\n  x[column] <- value\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(2:ncol(X), function(column) {\n  c(from = probability(column, min(X[, column])), to = probability(column, max(X[, column])))\n}))\nrownames(changes) <- colnames(X)[-1]\nchanges\n",
    "values": {
     "dfResidual": 1329,
     "sample": {
@@ -9450,32 +9450,32 @@
     },
     "predictedChanges": [
      {
-      "probabilityFrom": 0.5108159821197454,
-      "probabilityTo": 0.5292499690556579
+      "probabilityFrom": 0.49040562682378086,
+      "probabilityTo": 0.5088692534539903
      },
      {
-      "probabilityFrom": 0.501926231659773,
-      "probabilityTo": 0.5572080597698358
+      "probabilityFrom": 0.49040562682378086,
+      "probabilityTo": 0.5458090633758828
      },
      {
-      "probabilityFrom": 0.5090256507464808,
-      "probabilityTo": 0.5570272347024242
+      "probabilityFrom": 0.49040562682378086,
+      "probabilityTo": 0.5385774550957962
      },
      {
       "probabilityFrom": 0.05048637250424051,
       "probabilityTo": 0.9206692859956686
      },
      {
-      "probabilityFrom": 0.4968245821870998,
-      "probabilityTo": 0.5805999343700105
+      "probabilityFrom": 0.4536955085237726,
+      "probabilityTo": 0.537973808680266
      },
      {
-      "probabilityFrom": 0.49375625591440797,
-      "probabilityTo": 0.5580861115750231
+      "probabilityFrom": 0.4536955085237726,
+      "probabilityTo": 0.5181480982677357
      },
      {
-      "probabilityFrom": 0.4943483105239914,
-      "probabilityTo": 0.5813352187189843
+      "probabilityFrom": 0.4536955085237726,
+      "probabilityTo": 0.5411851027178597
      }
     ]
    }
@@ -9502,7 +9502,7 @@
      }
     ]
    },
-   "script": "# Logistic regression: Party identification on Ideology (5-point), Age (unweighted)\n# Data: Mini synthetic election survey (test fixture)\n\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$ideo5_f <- factor(d$ideo5,\n  levels = c(1, 2, 3, 4, 5),\n  labels = c(\"Very liberal\", \"Liberal\", \"Moderate\", \"Conservative\", \"Very conservative\"))\nd$ideo5_f <- relevel(d$ideo5_f, ref = \"Moderate\")\n\n# The outcome to predict: 1 = Republican, 0 = any other answer\nd$party_event <- ifelse(is.na(d$party), NA, as.numeric(d$party %in% 2))\n\n# Keep the cases with an answer on every variable used here.\nd <- subset(d, !is.na(party) & !is.na(ideo5) & !is.na(age))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- glm(party_event ~ ideo5_f + age, data = d, family = binomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint.default(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the percent of cases predicted correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\npercent_correct <- 100 * mean((fitted(model) > 0.5) == (d$party_event == 1))\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colMeans(X)\nprobability <- function(term, value) {\n  x <- replace(at_means, term, value)\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(colnames(X)[-1], function(term) {\n  c(from = probability(term, min(X[, term])), to = probability(term, max(X[, term])))\n}))\nchanges\n",
+   "script": "# Logistic regression: Party identification on Ideology (5-point), Age (unweighted)\n# Data: Mini synthetic election survey (test fixture)\n\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$ideo5_f <- factor(d$ideo5,\n  levels = c(1, 2, 3, 4, 5),\n  labels = c(\"Very liberal\", \"Liberal\", \"Moderate\", \"Conservative\", \"Very conservative\"))\nd$ideo5_f <- relevel(d$ideo5_f, ref = \"Moderate\")\n\n# The outcome to predict: 1 = Republican, 0 = any other answer\nd$party_event <- ifelse(is.na(d$party), NA, as.numeric(d$party %in% 2))\n\n# Keep the cases with an answer on every variable used here.\nd <- subset(d, !is.na(party) & !is.na(ideo5) & !is.na(age))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- glm(party_event ~ ideo5_f + age, data = d, family = binomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint.default(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the percent of cases predicted correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\npercent_correct <- 100 * mean((fitted(model) > 0.5) == (d$party_event == 1))\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colMeans(X)\nterm_of <- attr(X, \"assign\")  # which predictor each column of X belongs to\nis_category <- c(FALSE, attr(terms(model), \"term.labels\") %in% names(model$xlevels))[term_of + 1]\nprobability <- function(column, value) {\n  x <- at_means\n  if (is_category[column]) x[term_of == term_of[column]] <- 0  # a category is compared with the reference category\n  x[column] <- value\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(2:ncol(X), function(column) {\n  c(from = probability(column, min(X[, column])), to = probability(column, max(X[, column])))\n}))\nrownames(changes) <- colnames(X)[-1]\nchanges\n",
    "values": {
     "dfResidual": 1431,
     "sample": {
@@ -9585,20 +9585,20 @@
     },
     "predictedChanges": [
      {
-      "probabilityFrom": 0.2966228483481062,
-      "probabilityTo": 1.2577212936162613e-8
+      "probabilityFrom": 0.2308956027630233,
+      "probabilityTo": 8.953615469898767e-9
      },
      {
-      "probabilityFrom": 0.07006216760943461,
-      "probabilityTo": 0.01767061196210498
+      "probabilityFrom": 0.2308956027630233,
+      "probabilityTo": 0.06688523097317017
      },
      {
-      "probabilityFrom": 0.037179681103746406,
-      "probabilityTo": 0.14424188913456273
+      "probabilityFrom": 0.2308956027630233,
+      "probabilityTo": 0.5671781596780359
      },
      {
-      "probabilityFrom": 0.033940887795448606,
-      "probabilityTo": 0.5754193439132923
+      "probabilityFrom": 0.2308956027630233,
+      "probabilityTo": 0.9205132198082238
      },
      {
       "probabilityFrom": 0.03340454909273112,
@@ -9629,7 +9629,7 @@
      }
     ]
    },
-   "script": "# Logistic regression: Party identification on Ideology (5-point), Age (weighted)\n# Data: Mini synthetic election survey (test fixture)\n\nlibrary(survey)  # run install.packages(\"survey\") once if you do not have it\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Keep everyone with a survey weight. The one used here is weight_pre: Pre-election weight.\nd <- subset(d, weight_pre > 0)\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$ideo5_f <- factor(d$ideo5,\n  levels = c(1, 2, 3, 4, 5),\n  labels = c(\"Very liberal\", \"Liberal\", \"Moderate\", \"Conservative\", \"Very conservative\"))\nd$ideo5_f <- relevel(d$ideo5_f, ref = \"Moderate\")\n\n# The outcome to predict: 1 = Republican, 0 = any other answer\nd$party_event <- ifelse(is.na(d$party), NA, as.numeric(d$party %in% 2))\n\n# Describe the survey design: one weight per respondent.\ndesign <- svydesign(ids = ~1, weights = ~weight_pre, data = d)\n\n# Keep the cases with an answer on every variable used here. Subsetting the design (not the\n# data) keeps the standard errors right.\ncases <- subset(design, !is.na(party) & !is.na(ideo5) & !is.na(age))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- svyglm(party_event ~ ideo5_f + age, design = cases, family = quasibinomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the (weighted) percent of cases predicted\n# correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\nw <- weights(cases)\ncorrect <- (fitted(model) > 0.5) == (cases$variables$party_event == 1)\npercent_correct <- 100 * weighted.mean(correct, w)\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colSums(X * w) / sum(w)\nprobability <- function(term, value) {\n  x <- replace(at_means, term, value)\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(colnames(X)[-1], function(term) {\n  c(from = probability(term, min(X[, term])), to = probability(term, max(X[, term])))\n}))\nchanges\n",
+   "script": "# Logistic regression: Party identification on Ideology (5-point), Age (weighted)\n# Data: Mini synthetic election survey (test fixture)\n\nlibrary(survey)  # run install.packages(\"survey\") once if you do not have it\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Keep everyone with a survey weight. The one used here is weight_pre: Pre-election weight.\nd <- subset(d, weight_pre > 0)\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$ideo5_f <- factor(d$ideo5,\n  levels = c(1, 2, 3, 4, 5),\n  labels = c(\"Very liberal\", \"Liberal\", \"Moderate\", \"Conservative\", \"Very conservative\"))\nd$ideo5_f <- relevel(d$ideo5_f, ref = \"Moderate\")\n\n# The outcome to predict: 1 = Republican, 0 = any other answer\nd$party_event <- ifelse(is.na(d$party), NA, as.numeric(d$party %in% 2))\n\n# Describe the survey design: one weight per respondent.\ndesign <- svydesign(ids = ~1, weights = ~weight_pre, data = d)\n\n# Keep the cases with an answer on every variable used here. Subsetting the design (not the\n# data) keeps the standard errors right.\ncases <- subset(design, !is.na(party) & !is.na(ideo5) & !is.na(age))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- svyglm(party_event ~ ideo5_f + age, design = cases, family = quasibinomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the (weighted) percent of cases predicted\n# correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\nw <- weights(cases)\ncorrect <- (fitted(model) > 0.5) == (cases$variables$party_event == 1)\npercent_correct <- 100 * weighted.mean(correct, w)\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colSums(X * w) / sum(w)\nterm_of <- attr(X, \"assign\")  # which predictor each column of X belongs to\nis_category <- c(FALSE, attr(terms(model), \"term.labels\") %in% names(model$xlevels))[term_of + 1]\nprobability <- function(column, value) {\n  x <- at_means\n  if (is_category[column]) x[term_of == term_of[column]] <- 0  # a category is compared with the reference category\n  x[column] <- value\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(2:ncol(X), function(column) {\n  c(from = probability(column, min(X[, column])), to = probability(column, max(X[, column])))\n}))\nrownames(changes) <- colnames(X)[-1]\nchanges\n",
    "values": {
     "dfResidual": 1431,
     "sample": {
@@ -9712,20 +9712,20 @@
     },
     "predictedChanges": [
      {
-      "probabilityFrom": 0.30448087015040204,
-      "probabilityTo": 1.227528654381771e-8
+      "probabilityFrom": 0.23044077525165865,
+      "probabilityTo": 8.396494096827067e-9
      },
      {
-      "probabilityFrom": 0.07241328250413209,
-      "probabilityTo": 0.018828457741681986
+      "probabilityFrom": 0.23044077525165865,
+      "probabilityTo": 0.06856109484750754
      },
      {
-      "probabilityFrom": 0.03839899582764819,
-      "probabilityTo": 0.156098736972869
+      "probabilityFrom": 0.23044077525165865,
+      "probabilityTo": 0.5810773315815195
      },
      {
-      "probabilityFrom": 0.03506428989342616,
-      "probabilityTo": 0.5675924633585681
+      "probabilityFrom": 0.23044077525165865,
+      "probabilityTo": 0.9153738601875895
      },
      {
       "probabilityFrom": 0.03702249029253501,
@@ -9752,7 +9752,7 @@
      }
     ]
    },
-   "script": "# Logistic regression: Voted in the election on Education (unweighted)\n# Data: Mini synthetic election survey (test fixture)\n\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$educ_f <- factor(d$educ,\n  levels = c(1, 2, 3, 4),\n  labels = c(\"High school or less\", \"Some college\", \"Bachelor's degree\", \"Postgraduate\"))\nd$educ_f <- relevel(d$educ_f, ref = \"Postgraduate\")\n\n# The outcome to predict: 1 = Did not vote, 0 = any other answer\nd$turnout_event <- ifelse(is.na(d$turnout), NA, as.numeric(d$turnout %in% 0))\n\n# Keep the cases with an answer on every variable used here.\nd <- subset(d, !is.na(turnout) & !is.na(educ))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- glm(turnout_event ~ educ_f, data = d, family = binomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint.default(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the percent of cases predicted correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\npercent_correct <- 100 * mean((fitted(model) > 0.5) == (d$turnout_event == 1))\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colMeans(X)\nprobability <- function(term, value) {\n  x <- replace(at_means, term, value)\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(colnames(X)[-1], function(term) {\n  c(from = probability(term, min(X[, term])), to = probability(term, max(X[, term])))\n}))\nchanges\n",
+   "script": "# Logistic regression: Voted in the election on Education (unweighted)\n# Data: Mini synthetic election survey (test fixture)\n\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$educ_f <- factor(d$educ,\n  levels = c(1, 2, 3, 4),\n  labels = c(\"High school or less\", \"Some college\", \"Bachelor's degree\", \"Postgraduate\"))\nd$educ_f <- relevel(d$educ_f, ref = \"Postgraduate\")\n\n# The outcome to predict: 1 = Did not vote, 0 = any other answer\nd$turnout_event <- ifelse(is.na(d$turnout), NA, as.numeric(d$turnout %in% 0))\n\n# Keep the cases with an answer on every variable used here.\nd <- subset(d, !is.na(turnout) & !is.na(educ))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- glm(turnout_event ~ educ_f, data = d, family = binomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint.default(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the percent of cases predicted correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\npercent_correct <- 100 * mean((fitted(model) > 0.5) == (d$turnout_event == 1))\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colMeans(X)\nterm_of <- attr(X, \"assign\")  # which predictor each column of X belongs to\nis_category <- c(FALSE, attr(terms(model), \"term.labels\") %in% names(model$xlevels))[term_of + 1]\nprobability <- function(column, value) {\n  x <- at_means\n  if (is_category[column]) x[term_of == term_of[column]] <- 0  # a category is compared with the reference category\n  x[column] <- value\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(2:ncol(X), function(column) {\n  c(from = probability(column, min(X[, column])), to = probability(column, max(X[, column])))\n}))\nrownames(changes) <- colnames(X)[-1]\nchanges\n",
    "values": {
     "dfResidual": 1243,
     "sample": {
@@ -9813,16 +9813,16 @@
     },
     "predictedChanges": [
      {
-      "probabilityFrom": 0.31077900905105466,
-      "probabilityTo": 0.5523535594413784
+      "probabilityFrom": 0.2604166666672408,
+      "probabilityTo": 0.4907161803713521
      },
      {
-      "probabilityFrom": 0.3483535187152943,
-      "probabilityTo": 0.4668395480205361
+      "probabilityFrom": 0.2604166666672408,
+      "probabilityTo": 0.36578171091445816
      },
      {
-      "probabilityFrom": 0.3531278070045991,
-      "probabilityTo": 0.452891956878388
+      "probabilityFrom": 0.2604166666672408,
+      "probabilityTo": 0.3480825958702207
      }
     ]
    }
@@ -9845,7 +9845,7 @@
      }
     ]
    },
-   "script": "# Logistic regression: Voted in the election on Education (weighted)\n# Data: Mini synthetic election survey (test fixture)\n\nlibrary(survey)  # run install.packages(\"survey\") once if you do not have it\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Keep everyone with a survey weight. The one used here is weight_post: Post-election weight.\nd <- subset(d, weight_post > 0)\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$educ_f <- factor(d$educ,\n  levels = c(1, 2, 3, 4),\n  labels = c(\"High school or less\", \"Some college\", \"Bachelor's degree\", \"Postgraduate\"))\nd$educ_f <- relevel(d$educ_f, ref = \"Postgraduate\")\n\n# The outcome to predict: 1 = Did not vote, 0 = any other answer\nd$turnout_event <- ifelse(is.na(d$turnout), NA, as.numeric(d$turnout %in% 0))\n\n# Describe the survey design: one weight per respondent.\ndesign <- svydesign(ids = ~1, weights = ~weight_post, data = d)\n\n# Keep the cases with an answer on every variable used here. Subsetting the design (not the\n# data) keeps the standard errors right.\ncases <- subset(design, !is.na(turnout) & !is.na(educ))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- svyglm(turnout_event ~ educ_f, design = cases, family = quasibinomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the (weighted) percent of cases predicted\n# correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\nw <- weights(cases)\ncorrect <- (fitted(model) > 0.5) == (cases$variables$turnout_event == 1)\npercent_correct <- 100 * weighted.mean(correct, w)\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colSums(X * w) / sum(w)\nprobability <- function(term, value) {\n  x <- replace(at_means, term, value)\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(colnames(X)[-1], function(term) {\n  c(from = probability(term, min(X[, term])), to = probability(term, max(X[, term])))\n}))\nchanges\n",
+   "script": "# Logistic regression: Voted in the election on Education (weighted)\n# Data: Mini synthetic election survey (test fixture)\n\nlibrary(survey)  # run install.packages(\"survey\") once if you do not have it\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Keep everyone with a survey weight. The one used here is weight_post: Post-election weight.\nd <- subset(d, weight_post > 0)\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$educ_f <- factor(d$educ,\n  levels = c(1, 2, 3, 4),\n  labels = c(\"High school or less\", \"Some college\", \"Bachelor's degree\", \"Postgraduate\"))\nd$educ_f <- relevel(d$educ_f, ref = \"Postgraduate\")\n\n# The outcome to predict: 1 = Did not vote, 0 = any other answer\nd$turnout_event <- ifelse(is.na(d$turnout), NA, as.numeric(d$turnout %in% 0))\n\n# Describe the survey design: one weight per respondent.\ndesign <- svydesign(ids = ~1, weights = ~weight_post, data = d)\n\n# Keep the cases with an answer on every variable used here. Subsetting the design (not the\n# data) keeps the standard errors right.\ncases <- subset(design, !is.na(turnout) & !is.na(educ))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- svyglm(turnout_event ~ educ_f, design = cases, family = quasibinomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the (weighted) percent of cases predicted\n# correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\nw <- weights(cases)\ncorrect <- (fitted(model) > 0.5) == (cases$variables$turnout_event == 1)\npercent_correct <- 100 * weighted.mean(correct, w)\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colSums(X * w) / sum(w)\nterm_of <- attr(X, \"assign\")  # which predictor each column of X belongs to\nis_category <- c(FALSE, attr(terms(model), \"term.labels\") %in% names(model$xlevels))[term_of + 1]\nprobability <- function(column, value) {\n  x <- at_means\n  if (is_category[column]) x[term_of == term_of[column]] <- 0  # a category is compared with the reference category\n  x[column] <- value\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(2:ncol(X), function(column) {\n  c(from = probability(column, min(X[, column])), to = probability(column, max(X[, column])))\n}))\nrownames(changes) <- colnames(X)[-1]\nchanges\n",
    "values": {
     "dfResidual": 1243,
     "sample": {
@@ -9906,16 +9906,16 @@
     },
     "predictedChanges": [
      {
-      "probabilityFrom": 0.30681533870190747,
-      "probabilityTo": 0.5384439413111278
+      "probabilityFrom": 0.25552904278083993,
+      "probabilityTo": 0.47496905993332295
      },
      {
-      "probabilityFrom": 0.358085899680812,
-      "probabilityTo": 0.47961319838397154
+      "probabilityFrom": 0.25552904278083993,
+      "probabilityTo": 0.3618719343705431
      },
      {
-      "probabilityFrom": 0.35467522284092684,
-      "probabilityTo": 0.48073651539646167
+      "probabilityFrom": 0.25552904278083993,
+      "probabilityTo": 0.3663567183510177
      }
     ]
    }
@@ -9952,7 +9952,7 @@
      }
     ]
    },
-   "script": "# Logistic regression: Presidential vote (two-party) on Feeling thermometer: Republican\n# candidate, Gender [2 filters] (unweighted)\n# Data: Mini synthetic election survey (test fixture)\n\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$gender_f <- factor(d$gender,\n  levels = c(1, 2),\n  labels = c(\"Man\", \"Woman\"))\n\n# Keep cases where Census region is \"Northeast\" or \"Midwest\" or \"West\", and Age is at least 25,\n# and drop missing answers.\nd <- subset(d, region %in% c(1, 2, 4) & age >= 25 & !is.na(vote_rep) & !is.na(therm) &\n  !is.na(gender))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- glm(vote_rep ~ therm + gender_f, data = d, family = binomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint.default(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the percent of cases predicted correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\npercent_correct <- 100 * mean((fitted(model) > 0.5) == (d$vote_rep == 1))\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colMeans(X)\nprobability <- function(term, value) {\n  x <- replace(at_means, term, value)\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(colnames(X)[-1], function(term) {\n  c(from = probability(term, min(X[, term])), to = probability(term, max(X[, term])))\n}))\nchanges\n",
+   "script": "# Logistic regression: Presidential vote (two-party) on Feeling thermometer: Republican\n# candidate, Gender [2 filters] (unweighted)\n# Data: Mini synthetic election survey (test fixture)\n\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$gender_f <- factor(d$gender,\n  levels = c(1, 2),\n  labels = c(\"Man\", \"Woman\"))\n\n# Keep cases where Census region is \"Northeast\" or \"Midwest\" or \"West\", and Age is at least 25,\n# and drop missing answers.\nd <- subset(d, region %in% c(1, 2, 4) & age >= 25 & !is.na(vote_rep) & !is.na(therm) &\n  !is.na(gender))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- glm(vote_rep ~ therm + gender_f, data = d, family = binomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint.default(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the percent of cases predicted correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\npercent_correct <- 100 * mean((fitted(model) > 0.5) == (d$vote_rep == 1))\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colMeans(X)\nterm_of <- attr(X, \"assign\")  # which predictor each column of X belongs to\nis_category <- c(FALSE, attr(terms(model), \"term.labels\") %in% names(model$xlevels))[term_of + 1]\nprobability <- function(column, value) {\n  x <- at_means\n  if (is_category[column]) x[term_of == term_of[column]] <- 0  # a category is compared with the reference category\n  x[column] <- value\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(2:ncol(X), function(column) {\n  c(from = probability(column, min(X[, column])), to = probability(column, max(X[, column])))\n}))\nrownames(changes) <- colnames(X)[-1]\nchanges\n",
    "values": {
     "dfResidual": 463,
     "sample": {
@@ -10044,7 +10044,7 @@
      }
     ]
    },
-   "script": "# Logistic regression: Presidential vote (two-party) on Feeling thermometer: Republican\n# candidate, Gender [2 filters] (weighted)\n# Data: Mini synthetic election survey (test fixture)\n\nlibrary(survey)  # run install.packages(\"survey\") once if you do not have it\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Keep everyone with a survey weight. The one used here is weight_post: Post-election weight.\nd <- subset(d, weight_post > 0)\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$gender_f <- factor(d$gender,\n  levels = c(1, 2),\n  labels = c(\"Man\", \"Woman\"))\n\n# Describe the survey design: one weight per respondent.\ndesign <- svydesign(ids = ~1, weights = ~weight_post, data = d)\n\n# Keep cases where Census region is \"Northeast\" or \"Midwest\" or \"West\", and Age is at least 25,\n# and drop missing answers. Subsetting the design (not the data) keeps the standard errors\n# right.\ncases <- subset(design, region %in% c(1, 2, 4) & age >= 25 & !is.na(vote_rep) & !is.na(therm) &\n  !is.na(gender))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- svyglm(vote_rep ~ therm + gender_f, design = cases, family = quasibinomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the (weighted) percent of cases predicted\n# correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\nw <- weights(cases)\ncorrect <- (fitted(model) > 0.5) == (cases$variables$vote_rep == 1)\npercent_correct <- 100 * weighted.mean(correct, w)\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colSums(X * w) / sum(w)\nprobability <- function(term, value) {\n  x <- replace(at_means, term, value)\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(colnames(X)[-1], function(term) {\n  c(from = probability(term, min(X[, term])), to = probability(term, max(X[, term])))\n}))\nchanges\n",
+   "script": "# Logistic regression: Presidential vote (two-party) on Feeling thermometer: Republican\n# candidate, Gender [2 filters] (weighted)\n# Data: Mini synthetic election survey (test fixture)\n\nlibrary(survey)  # run install.packages(\"survey\") once if you do not have it\n# Read the data (the file must be in R's working directory). Answers are stored as number\n# codes.\nd <- read.csv(\"mini.csv\")\n\n# Keep everyone with a survey weight. The one used here is weight_post: Post-election weight.\nd <- subset(d, weight_post > 0)\n\n# Turn the number codes into labelled categories (the _f stands for factor).\nd$gender_f <- factor(d$gender,\n  levels = c(1, 2),\n  labels = c(\"Man\", \"Woman\"))\n\n# Describe the survey design: one weight per respondent.\ndesign <- svydesign(ids = ~1, weights = ~weight_post, data = d)\n\n# Keep cases where Census region is \"Northeast\" or \"Midwest\" or \"West\", and Age is at least 25,\n# and drop missing answers. Subsetting the design (not the data) keeps the standard errors\n# right.\ncases <- subset(design, region %in% c(1, 2, 4) & age >= 25 & !is.na(vote_rep) & !is.na(therm) &\n  !is.na(gender))\n\n# Logistic regression. Each category is compared with the reference (left-out) category.\nmodel <- svyglm(vote_rep ~ therm + gender_f, design = cases, family = quasibinomial)\nsummary(model)\n\n# 95% confidence intervals, then odds ratios (above 1: more likely, below 1: less likely)\ninterval <- confint(model)\ninterval\nexp(cbind(odds_ratio = coef(model), interval))\n\n# Model fit: McFadden's pseudo R-squared and the (weighted) percent of cases predicted\n# correctly\npseudo_r2 <- 1 - model$deviance / model$null.deviance\nw <- weights(cases)\ncorrect <- (fitted(model) > 0.5) == (cases$variables$vote_rep == 1)\npercent_correct <- 100 * weighted.mean(correct, w)\nc(pseudo_r2 = pseudo_r2, percent_correct = percent_correct)\n\n# Predicted probabilities: move one predictor from its lowest to its highest value, holding the\n# others at their means\nX <- model.matrix(model)\nat_means <- colSums(X * w) / sum(w)\nterm_of <- attr(X, \"assign\")  # which predictor each column of X belongs to\nis_category <- c(FALSE, attr(terms(model), \"term.labels\") %in% names(model$xlevels))[term_of + 1]\nprobability <- function(column, value) {\n  x <- at_means\n  if (is_category[column]) x[term_of == term_of[column]] <- 0  # a category is compared with the reference category\n  x[column] <- value\n  plogis(sum(x * coef(model)))\n}\nchanges <- t(sapply(2:ncol(X), function(column) {\n  c(from = probability(column, min(X[, column])), to = probability(column, max(X[, column])))\n}))\nrownames(changes) <- colnames(X)[-1]\nchanges\n",
    "values": {
     "dfResidual": 463,
     "sample": {

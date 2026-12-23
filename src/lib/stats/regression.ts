@@ -641,21 +641,38 @@ function predictedChanges(dataset: Dataset, design: Design, gamma: Float64Array,
   const means = totals.map((total) => total / totals[0]);
   let atMeans = 0;
   for (let j = 0; j < gamma.length; j++) atMeans += gamma[j] * means[j];
+  const standardized = (k: number, x: number) => (x - design.columns[k].mean) / design.columns[k].sd;
+  const probability = (eta: number) => 1 / (1 + Math.exp(-eta));
 
   return design.columns.slice(1).map((column, index): PredictedChange => {
     const j = index + 1;
-    const probabilityAt = (x: number) => {
-      const z = (x - column.mean) / column.sd;
-      return 1 / (1 + Math.exp(-(atMeans + gamma[j] * (z - means[j]))));
-    };
     const variable = dataset.variable(column.variable!);
+    if (column.category) {
+      // A category is compared with its predictor's reference category: every dummy of the same predictor is 0
+      // for the reference, and only this one is 1 for the category. Other predictors stay at their means.
+      let atReference = atMeans;
+      design.columns.forEach((other, k) => {
+        if (k > 0 && other.predictor === column.predictor) atReference += gamma[k] * (standardized(k, 0) - means[k]);
+      });
+      return {
+        term: column.term,
+        label: column.label,
+        from: 0,
+        to: 1,
+        fromLabel: column.reference ? column.reference.label : `Not ${column.category.label}`,
+        toLabel: column.category.label,
+        probabilityFrom: probability(atReference),
+        probabilityTo: probability(atReference + gamma[j] * (standardized(j, 1) - standardized(j, 0))),
+      };
+    }
+    const probabilityAt = (x: number) => probability(atMeans + gamma[j] * (standardized(j, x) - means[j]));
     return {
       term: column.term,
       label: column.label,
       from: column.min,
       to: column.max,
-      fromLabel: column.category ? `Not ${column.category.label}` : valueLabel(variable, column.min),
-      toLabel: column.category ? column.category.label : valueLabel(variable, column.max),
+      fromLabel: valueLabel(variable, column.min),
+      toLabel: valueLabel(variable, column.max),
       probabilityFrom: probabilityAt(column.min),
       probabilityTo: probabilityAt(column.max),
     };
