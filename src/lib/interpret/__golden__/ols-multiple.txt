@@ -1,0 +1,19 @@
+Regression: Feeling thermometer: Republican candidate on Party identification, Age, Gender, Education (weighted)
+
+HEADLINE
+Holding the other predictors constant, average "Feeling thermometer: Republican candidate" is 41.0 degrees higher for Republicans than for Democrats.
+
+DETAILS
+Each coefficient is a predicted difference in *Feeling thermometer: Republican candidate* between people who differ on one predictor but are alike on the others. That is what **holding the other variables constant** means. Compared with Democrats, the reference category, average *Feeling thermometer: Republican candidate* is 41.0 degrees higher for Republicans and 19.5 degrees higher for Independents. Average *Feeling thermometer: Republican candidate* is 3.2 degrees higher for women than for men.
+
+Each coefficient has its own test. The clearest result is for Republicans compared with Democrats. If the population really had no difference in average *Feeling thermometer: Republican candidate* between these two groups with the other predictors held constant, a coefficient at least this far from 0 would turn up by chance less than 1 time in 1,000 (**p < .001**). Chance alone is therefore a poor explanation, and the result is called statistically significant.
+
+The estimates for *Age* and *Education* cannot be told apart from 0. That is a lack of clear evidence for these differences, not proof that there is none.
+
+**R-squared** is **.48**: together, the predictors account for about 48% of the variation in *Feeling thermometer: Republican candidate*. The rest reflects things that are not in the model. The intercept, 28.0 degrees, is the prediction when every numeric predictor is 0 and every category predictor is at its reference category. No one here has a 0 on *Age*, so it has no real-life meaning on its own.
+
+CAUTIONS
+- *Education* is a set of ordered categories that is being treated as a number. That assumes that every step from one category to the next is the same size, which may not be true.
+- **A regression does not prove a cause.** It holds constant only the predictors you put in. Something left out, such as *Census region*, could account for some or all of these patterns.
+- 222 of 1,500 people (15%) are left out because they have no post-election weight. Typically these are people who did not take that part of the survey.
+- Results are weighted so that the sample better represents the population the survey is about. Counts (n) are the actual numbers of people who took part.

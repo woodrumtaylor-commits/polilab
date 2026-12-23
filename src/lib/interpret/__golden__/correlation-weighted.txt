@@ -1,0 +1,16 @@
+Correlation: Age and Feeling thermometer: Republican candidate (weighted)
+
+HEADLINE
+People with higher values of Age tend to have higher values of "Feeling thermometer: Republican candidate", a weak relationship (r = .13).
+
+DETAILS
+The correlation, **r**, runs from −1 to 1. The sign gives the direction, and the distance from 0 gives the strength. Here r is **.13**: the direction is positive, and by common rules of thumb this is a weak relationship. Squaring it gives r-squared, .018: a straight line based on *Age* accounts for about 2% of the variation in *Feeling thermometer: Republican candidate*.
+
+The best-fitting line puts the relationship in real units: for each additional year of *Age*, average *Feeling thermometer: Republican candidate* is 0.20 degrees higher. For 10 more years of *Age*, that adds up to 2.0 degrees.
+
+If the population really had no straight-line relationship between *Age* and *Feeling thermometer: Republican candidate*, a correlation at least this far from 0 would turn up by chance less than 1 time in 1,000 (**p < .001**). Chance alone is therefore a poor explanation, and the result is called statistically significant.
+
+CAUTIONS
+- **Correlation is not causation.** People with higher values of *Age* may also differ in other ways, such as *Education*, that could account for some or all of this pattern.
+- 222 of 1,500 people (15%) are left out because they have no post-election weight. Typically these are people who did not take that part of the survey.
+- Results are weighted so that the sample better represents the population the survey is about. Counts (n) are the actual numbers of people who took part.

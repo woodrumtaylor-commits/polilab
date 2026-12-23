@@ -1,0 +1,14 @@
+Regression: Age on Census region (unweighted)
+
+HEADLINE
+There is no clear evidence that Age differs across the categories of Census region.
+
+DETAILS
+Each coefficient is a predicted difference in *Age* compared with the reference category, people in the Northeast. The clearest estimate is that average *Age* is 0.82 years lower for people in the West than for people in the Northeast, but a difference like that could be due to chance.
+
+An F-test asks whether the categories, taken together, differ by more than chance would produce. If the population really had no relationship between *Census region* and *Age*, differences at least this large would turn up by chance about 52 times in 100 (**p = .52**). That is not rare, so chance is a plausible explanation, and the result is not statistically significant. This does not prove that there is no relationship. It means that this survey does not give clear evidence of one.
+
+**R-squared** is **.001**: the predictor accounts for less than 1% of the variation in *Age*. The rest reflects things that are not in the model. The intercept, 47.7 years, is the average for people in the Northeast.
+
+CAUTIONS
+- Survey weights are off, so these numbers describe the people who took the survey. Turn weights on to describe the population.

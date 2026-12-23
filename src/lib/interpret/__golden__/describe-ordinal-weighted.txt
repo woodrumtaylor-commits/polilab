@@ -1,0 +1,14 @@
+Describe: Ideology (5-point) (weighted)
+
+HEADLINE
+The most common category of Ideology is "Moderate", with 31% of people, followed by "Liberal" with 25%.
+
+DETAILS
+The table sorts 1,437 people into five categories, and the percentages add up to 100%. "Moderate" is a **plurality**: the largest group, but not more than half. The smallest category is "Very conservative", with 12%.
+
+The categories have an order, so there is a middle: if everyone were lined up from the lowest category to the highest, the person halfway along would be in **"Moderate"**. That is the **median** category.
+
+A survey reaches only a sample, so each percentage is an estimate. For "Moderate", the estimate is 30.7%, and the **margin of error** is about 2.7 percentage points either way. That gives a 95% confidence interval, a range of plausible values for the population, of 28.0% to 33.4%.
+
+CAUTIONS
+- Results are weighted so that the sample better represents the population the survey is about. Counts (n) are the actual numbers of people who took part.

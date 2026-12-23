@@ -1,0 +1,17 @@
+Crosstab: Presidential approval by Party identification (weighted)
+
+HEADLINE
+Republicans were far more likely than Democrats to answer "Strongly disapprove" on Presidential approval: 47% compared with 3%, a gap of 44 percentage points.
+
+DETAILS
+The percentages add up to 100% within each category of *Party identification*, so compare them across those categories, one answer at a time. Take "Strongly disapprove": **47%** of Republicans compared with **3%** of Democrats, a gap of 44 percentage points. For "Strongly approve" the gap runs the other way: 44% of Democrats compared with 2% of Republicans.
+
+In between come Independents (11%).
+
+A chi-square test, in a version adjusted for the survey weights (Rao–Scott), asks whether chance could produce the pattern in the whole table, not just the two groups above. If the population really had no relationship between *Party identification* and *Presidential approval*, differences at least this large would turn up by chance less than 1 time in 1,000 (**p < .001**). Chance alone is therefore a poor explanation, and the result is called statistically significant.
+
+Cramér's V measures how strong the relationship is, from 0 (none) to 1 (perfect). Here it is **.47**, which by common rules of thumb is a strong relationship.
+
+CAUTIONS
+- **A difference between groups is not proof of a cause.** The groups may also differ in other ways, such as *Education*, that could account for some or all of the gap.
+- Results are weighted so that the sample better represents the population the survey is about. Counts (n) are the actual numbers of people who took part.

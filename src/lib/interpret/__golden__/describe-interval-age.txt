@@ -1,0 +1,14 @@
+Describe: Age (weighted)
+
+HEADLINE
+Average Age is 47.8 years, and the median is 47 years.
+
+DETAILS
+The **mean** (average) is 47.8 years. The **median** is 47 years: at least half of people are at or below it, and at least half are at or above it. The distribution is roughly balanced around its center, not strongly lopsided.
+
+The **standard deviation**, 16.6 years, is roughly how far a typical person is from the average. With everyone lined up in order, the middle half run from 36 to 59 years. The full range is 18 to 90 years.
+
+A survey reaches only a sample, so the average is an estimate. Its **margin of error** is about 0.9 years either way: the 95% confidence interval, a range of plausible values for the population average, runs from 46.9 to 48.8 years.
+
+CAUTIONS
+- Results are weighted so that the sample better represents the population the survey is about. Counts (n) are the actual numbers of people who took part.

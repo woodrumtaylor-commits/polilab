@@ -1,0 +1,16 @@
+Describe: Gun control measures supported (0-5) (unweighted)
+
+HEADLINE
+Average "Gun control measures supported" is 2.78, and the median is 3.
+
+DETAILS
+The **mean** (average) is 2.78 on a scale from 0 to 5. The **median** is 3: at least half of people are at or below it, and at least half are at or above it. The distribution is roughly balanced around its center, not strongly lopsided.
+
+The **standard deviation**, 1.42 points, is roughly how far a typical person is from the average. With everyone lined up in order, the middle half run from 2 to 4. The full range is 0 to 5.
+
+The single most common value is 3, with 25% of people.
+
+A survey reaches only a sample, so the average is an estimate. Its **margin of error** is about 0.07 points either way: the 95% confidence interval, a range of plausible values for the population average, runs from 2.70 to 2.85.
+
+CAUTIONS
+- Survey weights are off, so these numbers describe the people who took the survey. Turn weights on to describe the population.

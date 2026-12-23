@@ -1,0 +1,21 @@
+Logistic regression: Voted in the election on Age, Education, Gender (weighted)
+
+HEADLINE
+Holding the other predictors at their averages, the predicted probability that a person voted rises from 39% to 86% as Age goes from its lowest value (18) to its highest (90).
+
+DETAILS
+This model predicts who voted. Its results are **odds ratios**. The odds are the chance that something happens divided by the chance that it does not, so a 75% chance is odds of 3 to 1. An odds ratio above 1 means higher odds, below 1 means lower odds, and 1 means no difference.
+
+These comparisons hold the other predictors constant. For each additional year of *Age*, the odds are 3.2% higher (odds ratio 1.032). Compared with people in the "High school or less" group, the reference category, the odds are 2.9 times as high for people in the "Postgraduate" group (odds ratio 2.85), 68% higher for people in the "Some college" group (odds ratio 1.68), and 68% higher for people in the "Bachelor's degree" group (odds ratio 1.68).
+
+Probabilities are easier to picture than odds. Holding the other predictors at their averages, the predicted probability that a person voted rises from **39%** to **86%** as *Age* goes from its lowest value (18) to its highest (90), a difference of 47 percentage points. It is **76%** for people in the "Postgraduate" group and **52%** for people in the "High school or less" group, a difference of 24 percentage points.
+
+Each coefficient has its own test. The clearest result is for *Age*. If the population really had no relationship between *Age* and this outcome with the other predictors held constant, a coefficient at least this far from 0 would turn up by chance less than 1 time in 1,000 (**p < .001**). Chance alone is therefore a poor explanation, and the result is called statistically significant. The estimate for *Gender* cannot be told apart from 0. That is a lack of clear evidence for a difference, not proof that there is none.
+
+If the model predicts whichever outcome it finds more likely, it is right for **62%** of people. Guessing the more common outcome for everyone would be right 61% of the time, so the predictors add 1 percentage point. McFadden's pseudo R-squared is .061. It runs from 0 upward and higher is better, but it is not a percentage of variation explained.
+
+CAUTIONS
+- Odds are not probabilities. Odds that are twice as high do not mean that something is twice as likely, so use the predicted probabilities when you describe the size of an effect.
+- **A regression does not prove a cause.** It holds constant only the predictors you put in. Something left out, such as *Ideology*, could account for some or all of these patterns.
+- 222 of 1,500 people (15%) are left out because they have no post-election weight. Typically these are people who did not take that part of the survey.
+- Results are weighted so that the sample better represents the population the survey is about. Counts (n) are the actual numbers of people who took part.

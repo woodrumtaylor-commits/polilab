@@ -1,0 +1,18 @@
+Crosstab: Gender by Party identification (unweighted)
+
+HEADLINE
+Republicans were more likely than Democrats to be men: 56.8% compared with 43.4%, a gap of 13.4 percentage points.
+
+DETAILS
+The percentages add up to 100% within each category of *Party identification*, so compare them across those categories, one answer at a time. Take "Man": **56.8%** of Republicans compared with **43.4%** of Democrats, a gap of 13.4 percentage points.
+
+In between come Independents (53%).
+
+A chi-square test asks whether chance could produce the pattern in the whole table, not just the two groups above. If the population really had no relationship between *Party identification* and *Gender*, differences at least this large would turn up by chance less than 1 time in 1,000 (**p < .001**). Chance alone is therefore a poor explanation, and the result is called statistically significant.
+
+Cramér's V measures how strong the relationship is, from 0 (none) to 1 (perfect). Here it is **.12**, which by common rules of thumb is a weak relationship.
+
+CAUTIONS
+- The usual setup puts the explanation (the independent variable) in the columns and the outcome in the rows. This table treats *Party identification* as the explanation for *Gender*. If you meant the reverse, swap the two variables.
+- **A difference between groups is not proof of a cause.** The groups may also differ in other ways, such as *Education*, that could account for some or all of the gap.
+- Survey weights are off, so these numbers describe the people who took the survey. Turn weights on to describe the population.

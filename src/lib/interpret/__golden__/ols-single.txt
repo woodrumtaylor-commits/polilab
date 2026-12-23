@@ -1,0 +1,16 @@
+Regression: Feeling thermometer: Republican candidate on Age (unweighted)
+
+HEADLINE
+For each additional year of Age, average "Feeling thermometer: Republican candidate" is 0.21 degrees higher.
+
+DETAILS
+Each coefficient is a predicted difference in *Feeling thermometer: Republican candidate* for a one-unit difference in the predictor. For each additional year of *Age*, average *Feeling thermometer: Republican candidate* is 0.21 degrees higher.
+
+The coefficient for *Age* is for a single unit. For 10 more years of *Age*, it adds up to 2.1 degrees. If the population really had no relationship between *Age* and *Feeling thermometer: Republican candidate*, a coefficient at least this far from 0 would turn up by chance less than 1 time in 1,000 (**p < .001**). Chance alone is therefore a poor explanation, and the result is called statistically significant.
+
+**R-squared** is **.018**: the predictor accounts for about 2% of the variation in *Feeling thermometer: Republican candidate*. The rest reflects things that are not in the model. The intercept, 39.0 degrees, is the prediction when *Age* is 0. No one here has a 0 on *Age*, so it has no real-life meaning on its own.
+
+CAUTIONS
+- **A regression does not prove a cause.** It holds constant only the predictors you put in. Something left out, such as *Education*, could account for some or all of these patterns.
+- **Missing answers.** 287 of 1,500 people (19%) are left out because they have no answer on at least one of these variables. If they differ from the 1,213 who remain, the results could be misleading. Some questions are asked of only part of the sample, or apply only to some people.
+- Survey weights are off, so these numbers describe the people who took the survey. Turn weights on to describe the population.

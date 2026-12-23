@@ -1,0 +1,15 @@
+Compare means: Gun control measures supported (0-5) by Gender (unweighted)
+
+HEADLINE
+Average "Gun control measures supported" was higher for women (2.94) than for men (2.61), a gap of 0.33 points.
+
+DETAILS
+Each number is the average of *Gun control measures supported* within one group, on a scale from 0 to 5. The average is **2.94** for women and **2.61** for men, a gap of 0.33 points. For scale, the standard deviation (roughly how far a typical value is from the average) is 1.42 points, so the gap is about 0.2 standard deviations.
+
+A t-test asks whether two averages differ by more than chance would produce. If the population really had no difference in average *Gun control measures supported* between the groups, a gap at least this large would turn up by chance less than 1 time in 1,000 (**p < .001**). Chance alone is therefore a poor explanation, and the result is called statistically significant. The 95% confidence interval, a range of plausible values for the true gap, runs from 0.18 to 0.47 points.
+
+Eta-squared is the share of all the variation in *Gun control measures supported* that lies between the groups rather than inside them. Here it is **.013**, or about 1%, which by common rules of thumb is a weak relationship. Most of the variation is among people in the same group.
+
+CAUTIONS
+- **A difference between groups is not proof of a cause.** The groups may also differ in other ways, such as *Education*, that could account for some or all of the gap.
+- Survey weights are off, so these numbers describe the people who took the survey. Turn weights on to describe the population.

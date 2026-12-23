@@ -1,0 +1,18 @@
+Crosstab: Voted in the election by Education (weighted)
+
+HEADLINE
+People in the "Postgraduate" group were much more likely than people in the "High school or less" group to vote: 74.4% compared with 52.5%, a gap of 21.9 percentage points.
+
+DETAILS
+The percentages add up to 100% within each category of *Education*, so compare them across those categories, one answer at a time. Take "Voted": **74.4%** of people in the "Postgraduate" group compared with **52.5%** of people in the "High school or less" group, a gap of 21.9 percentage points.
+
+The share who voted generally rose across *Education*, though not at every step. In order from "High school or less" to "Postgraduate", the figures are 53%, 64%, 63%, and 74%.
+
+A chi-square test, in a version adjusted for the survey weights (Rao–Scott), asks whether chance could produce the pattern in the whole table, not just the two groups above. If the population really had no relationship between *Education* and *Voted in the election*, differences at least this large would turn up by chance less than 1 time in 1,000 (**p < .001**). Chance alone is therefore a poor explanation, and the result is called statistically significant.
+
+Cramér's V measures how strong the relationship is, from 0 (none) to 1 (perfect). Here it is **.15**, which by common rules of thumb is a weak relationship.
+
+CAUTIONS
+- **A difference between groups is not proof of a cause.** The groups may also differ in other ways, such as *Age*, that could account for some or all of the gap.
+- 222 of 1,500 people (15%) are left out because they have no post-election weight. Typically these are people who did not take that part of the survey.
+- Results are weighted so that the sample better represents the population the survey is about. Counts (n) are the actual numbers of people who took part.

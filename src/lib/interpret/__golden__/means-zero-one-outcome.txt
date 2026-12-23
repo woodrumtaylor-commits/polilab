@@ -1,0 +1,18 @@
+Compare means: Voted in the election by Education (weighted)
+
+HEADLINE
+The share who voted was highest for people in the "Postgraduate" group (74.4%) and lowest for people in the "High school or less" group (52.5%), a gap of 21.9 percentage points.
+
+DETAILS
+*Voted in the election* is coded 1 for "Voted" and 0 otherwise, so each group's average is the share who voted. The widest contrast of the four groups is between people in the "Postgraduate" group and people in the "High school or less" group: **74.4%** compared with **52.5%**, a gap of 21.9 percentage points.
+
+The share who voted generally rose across *Education*, though not at every step. In order from "High school or less" to "Postgraduate", the figures are 53%, 64%, 63%, and 74%.
+
+An F-test asks whether the group averages, taken together, differ by more than chance would produce; this version allows for the survey weights. If the population really had no difference in the share who voted between the groups, differences at least this large would turn up by chance less than 1 time in 1,000 (**p < .001**). Chance alone is therefore a poor explanation, and the result is called statistically significant.
+
+Eta-squared is the share of all the variation in *Voted in the election* that lies between the groups rather than inside them. Here it is **.023**, or about 2%, which by common rules of thumb is a weak relationship. Most of the variation is among people in the same group.
+
+CAUTIONS
+- **A difference between groups is not proof of a cause.** The groups may also differ in other ways, such as *Age*, that could account for some or all of the gap.
+- 222 of 1,500 people (15%) are left out because they have no post-election weight. Typically these are people who did not take that part of the survey.
+- Results are weighted so that the sample better represents the population the survey is about. Counts (n) are the actual numbers of people who took part.

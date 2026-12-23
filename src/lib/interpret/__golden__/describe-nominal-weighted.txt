@@ -1,0 +1,12 @@
+Describe: Party identification (weighted)
+
+HEADLINE
+The most common category of Party identification is "Democrat", with 43% of people, followed by "Republican" with 32%.
+
+DETAILS
+The table sorts 1,500 people into three categories, and the percentages add up to 100%. "Democrat" is a **plurality**: the largest group, but not more than half. The remaining category, "Independent", has 25%.
+
+A survey reaches only a sample, so each percentage is an estimate. For "Democrat", the estimate is 43.5%, and the **margin of error** is about 2.8 percentage points either way. That gives a 95% confidence interval, a range of plausible values for the population, of 40.6% to 46.3%.
+
+CAUTIONS
+- Results are weighted so that the sample better represents the population the survey is about. Counts (n) are the actual numbers of people who took part.

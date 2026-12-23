@@ -1,0 +1,23 @@
+Crosstab: Presidential vote (two-party) by Party identification, controlling for Ideology (5-point) (weighted)
+
+HEADLINE
+The gap between Republicans and Democrats in the share who voted for the Republican candidate is 67 percentage points overall, but too few categories of Ideology have enough people in both groups to say whether it holds within them.
+
+DETAILS
+The percentages add up to 100% within each category of *Party identification*, so compare them across those categories, one answer at a time. Take "Republican candidate": **84%** of Republicans compared with **17%** of Democrats, a gap of 67 percentage points.
+
+Holding *Ideology* constant means comparing Republicans with Democrats only among people in the same category of *Ideology*. Within those categories, Republicans are higher by 49 percentage points among moderates. The gap among very liberal people, liberals, conservatives, and very conservative people is set aside, because at least one side of the comparison has fewer than 30 people there.
+
+At least two categories of *Ideology* with 30 or more in each group are needed to judge whether the relationship holds. Combining categories of *Ideology* may help.
+
+A chi-square test, in a version adjusted for the survey weights (Rao–Scott), asks whether chance could produce the pattern in the overall table, before the control. If the population really had no relationship between *Party identification* and *Presidential vote (two-party)*, differences at least this large would turn up by chance less than 1 time in 1,000 (**p < .001**). Chance alone is therefore a poor explanation, and the result is called statistically significant.
+
+Cramér's V measures how strong the relationship is, from 0 (none) to 1 (perfect). Here it is **.58** in the overall table, which by common rules of thumb is a strong relationship.
+
+CAUTIONS
+- Many cells in at least one of the tables have very few people in them, so the chi-square test there may not be reliable. Combining categories would help.
+- **Small groups.** There are fewer than 30 people in "Very liberal: Independent", "Liberal: Republican", "Conservative: Democrat", and "Very conservative: Independent". Numbers for these groups could change a lot with a different sample.
+- **A difference between groups is not proof of a cause.** Holding *Ideology* constant rules out only that one alternative. The groups may still differ in other ways, such as *Education*, that could account for some or all of the gap.
+- **Missing answers.** 521 of 1,278 people (41%) are left out because they have no answer on at least one of these variables. If they differ from the 757 who remain, the results could be misleading. Some questions are asked of only part of the sample, or apply only to some people.
+- 222 of 1,500 people (15%) are left out because they have no post-election weight. Typically these are people who did not take that part of the survey.
+- Results are weighted so that the sample better represents the population the survey is about. Counts (n) are the actual numbers of people who took part.

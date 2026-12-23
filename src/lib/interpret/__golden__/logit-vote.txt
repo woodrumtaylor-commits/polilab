@@ -1,0 +1,21 @@
+Logistic regression: Presidential vote (two-party) on Party identification, Age (unweighted)
+
+HEADLINE
+Holding the other predictors at their averages, the predicted probability that a person voted for the Republican candidate is 83% for Republicans and 19% for Democrats.
+
+DETAILS
+This model predicts who voted for the Republican candidate. Its results are **odds ratios**. The odds are the chance that something happens divided by the chance that it does not, so a 75% chance is odds of 3 to 1. An odds ratio above 1 means higher odds, below 1 means lower odds, and 1 means no difference.
+
+These comparisons hold the other predictors constant. Compared with Independents, the reference category, the odds are 79% lower for Democrats (odds ratio 0.21) and 4.2 times as high for Republicans (odds ratio 4.19). For each additional year of *Age*, the odds are 1.8% higher (odds ratio 1.018).
+
+Probabilities are easier to picture than odds. Holding the other predictors at their averages, the predicted probability that a person voted for the Republican candidate is **83%** for Republicans and **19%** for Democrats, a difference of 64 percentage points. It rises from **34%** to **65%** as *Age* goes from its lowest value (18) to its highest (90), a difference of 31 percentage points.
+
+Each coefficient has its own test. The clearest result is for Democrats compared with Independents. If the population really had no difference in the odds between these two groups with the other predictors held constant, a coefficient at least this far from 0 would turn up by chance less than 1 time in 1,000 (**p < .001**). Chance alone is therefore a poor explanation, and the result is called statistically significant.
+
+If the model predicts whichever outcome it finds more likely, it is right for **77%** of people. Guessing the more common outcome for everyone would be right 52% of the time, so the predictors add 25 percentage points. McFadden's pseudo R-squared is .26. It runs from 0 upward and higher is better, but it is not a percentage of variation explained.
+
+CAUTIONS
+- Odds are not probabilities. Odds that are twice as high do not mean that something is twice as likely, so use the predicted probabilities when you describe the size of an effect.
+- **A regression does not prove a cause.** It holds constant only the predictors you put in. Something left out, such as *Education*, could account for some or all of these patterns.
+- **Missing answers.** 712 of 1,500 people (47%) are left out because they have no answer on at least one of these variables. If they differ from the 788 who remain, the results could be misleading. Some questions are asked of only part of the sample, or apply only to some people.
+- Survey weights are off, so these numbers describe the people who took the survey. Turn weights on to describe the population.

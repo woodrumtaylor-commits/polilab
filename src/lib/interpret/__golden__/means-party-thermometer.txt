@@ -1,0 +1,18 @@
+Compare means: Feeling thermometer: Republican candidate by Party identification (weighted)
+
+HEADLINE
+Average "Feeling thermometer: Republican candidate" was highest for Republicans (72.3 degrees) and lowest for Democrats (31.6 degrees), a gap of 40.7 degrees.
+
+DETAILS
+Each number is the average of *Feeling thermometer: Republican candidate* within one group. The widest contrast of the three groups is between Republicans and Democrats: **72.3 degrees** compared with **31.6 degrees**, a gap of 40.7 degrees. For scale, the standard deviation (roughly how far a typical value is from the average) is 25.5 degrees, so the gap is about 1.6 standard deviations.
+
+In between come Independents (51.2 degrees).
+
+An F-test asks whether the group averages, taken together, differ by more than chance would produce; this version allows for the survey weights. If the population really had no difference in average *Feeling thermometer: Republican candidate* between the groups, differences at least this large would turn up by chance less than 1 time in 1,000 (**p < .001**). Chance alone is therefore a poor explanation, and the result is called statistically significant.
+
+Eta-squared is the share of all the variation in *Feeling thermometer: Republican candidate* that lies between the groups rather than inside them. Here it is **.47**, or about 47%, which by common rules of thumb is a very strong relationship. Most of the variation is among people in the same group.
+
+CAUTIONS
+- **A difference between groups is not proof of a cause.** The groups may also differ in other ways, such as *Education*, that could account for some or all of the gap.
+- 222 of 1,500 people (15%) are left out because they have no post-election weight. Typically these are people who did not take that part of the survey.
+- Results are weighted so that the sample better represents the population the survey is about. Counts (n) are the actual numbers of people who took part.

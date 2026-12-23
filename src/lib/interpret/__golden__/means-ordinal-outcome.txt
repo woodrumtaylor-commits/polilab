@@ -1,0 +1,18 @@
+Compare means: Presidential approval by Party identification (unweighted)
+
+HEADLINE
+Average Presidential approval was highest for Democrats (3.24) and lowest for Republicans (1.72), a gap of 1.52 points.
+
+DETAILS
+Each number is the average of *Presidential approval* within one group, on a scale from 1 ("Strongly disapprove") to 4 ("Strongly approve"). The widest contrast of the three groups is between Democrats and Republicans: **3.24** compared with **1.72**, a gap of 1.52 points. For scale, the standard deviation (roughly how far a typical value is from the average) is 1.04 points, so the gap is about 1.5 standard deviations.
+
+In between come Independents (2.45).
+
+An F-test asks whether the group averages, taken together, differ by more than chance would produce. If the population really had no difference in average *Presidential approval* between the groups, differences at least this large would turn up by chance less than 1 time in 1,000 (**p < .001**). Chance alone is therefore a poor explanation, and the result is called statistically significant.
+
+Eta-squared is the share of all the variation in *Presidential approval* that lies between the groups rather than inside them. Here it is **.40**, or about 40%, which by common rules of thumb is a very strong relationship. Most of the variation is among people in the same group.
+
+CAUTIONS
+- *Presidential approval* is a set of ordered categories that is being treated as a number. That assumes that every step from one category to the next is the same size, which may not be true.
+- **A difference between groups is not proof of a cause.** The groups may also differ in other ways, such as *Education*, that could account for some or all of the gap.
+- Survey weights are off, so these numbers describe the people who took the survey. Turn weights on to describe the population.

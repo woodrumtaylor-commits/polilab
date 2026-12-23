@@ -1,0 +1,16 @@
+Crosstab: Presidential approval by Census region (unweighted)
+
+HEADLINE
+There is no clear evidence that Presidential approval differs by Census region: 36% of people in the Northeast and 27% of people in the Midwest answered "Somewhat disapprove" on Presidential approval, a gap that could be due to chance.
+
+DETAILS
+The percentages add up to 100% within each category of *Census region*, so compare them across those categories, one answer at a time. Take "Somewhat disapprove": **36%** of people in the Northeast compared with **27%** of people in the Midwest, a gap of 9 percentage points.
+
+In between are people in the South (28%) and people in the West (28%).
+
+A chi-square test asks whether chance could produce the pattern in the whole table, not just the two groups above. If the population really had no relationship between *Census region* and *Presidential approval*, differences at least this large would turn up by chance about 41 times in 100 (**p = .41**). That is not rare, so chance is a plausible explanation, and the result is not statistically significant. This does not prove that there is no relationship. It means that this survey does not give clear evidence of one.
+
+Cramér's V measures how strong the relationship is, from 0 (none) to 1 (perfect). Here it is **.046**, which by common rules of thumb is almost no relationship. Because chance could produce a value like this, do not read much into it.
+
+CAUTIONS
+- Survey weights are off, so these numbers describe the people who took the survey. Turn weights on to describe the population.

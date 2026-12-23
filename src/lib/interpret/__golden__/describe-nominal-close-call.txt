@@ -1,0 +1,12 @@
+Describe: Gender (unweighted)
+
+HEADLINE
+"Woman" (50.1%) and "Man" (49.9%) are the most common categories of Gender, too close to say which is larger in the population.
+
+DETAILS
+The table sorts 1,500 people into two categories, and the percentages add up to 100%. "Woman" has a **majority** of this sample (more than half).
+
+A survey reaches only a sample, so each percentage is an estimate. For "Woman", the estimate is 50.1%, and the **margin of error** is about 2.5 percentage points either way. That gives a 95% confidence interval, a range of plausible values for the population, of 47.5% to 52.6%. Its lead over "Man", 0.2 percentage points, is small enough that the order could be different in the population.
+
+CAUTIONS
+- Survey weights are off, so these numbers describe the people who took the survey. Turn weights on to describe the population.

@@ -1,0 +1,16 @@
+Compare means: Age by Census region (weighted)
+
+HEADLINE
+There is no clear evidence that average Age differs by Census region: it ranged from 47.3 years for people in the West to 48.7 years for people in the South, a gap that could be due to chance.
+
+DETAILS
+Each number is the average of *Age* within one group. The widest contrast of the four groups is between people in the South and people in the West: **48.7 years** compared with **47.3 years**, a gap of 1.4 years. For scale, the standard deviation (roughly how far a typical value is from the average) is 16.6 years, so the gap is less than a tenth of a standard deviation.
+
+In between are people in the Northeast (47.4 years) and people in the Midwest (47.5 years).
+
+An F-test asks whether the group averages, taken together, differ by more than chance would produce; this version allows for the survey weights. If the population really had no difference in average *Age* between the groups, differences at least this large would turn up by chance about 68 times in 100 (**p = .68**). That is not rare, so chance is a plausible explanation, and the result is not statistically significant. This does not prove that there is no relationship. It means that this survey does not give clear evidence of one.
+
+Eta-squared is the share of all the variation in *Age* that lies between the groups rather than inside them. Here it is **.001**, or less than 1%, which by common rules of thumb is almost no relationship. Most of the variation is among people in the same group.
+
+CAUTIONS
+- Results are weighted so that the sample better represents the population the survey is about. Counts (n) are the actual numbers of people who took part.

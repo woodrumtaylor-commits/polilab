@@ -1,0 +1,20 @@
+Compare means: Feeling thermometer: Republican candidate by Gender, controlling for Party identification (weighted)
+
+HEADLINE
+The gap between men and women in average "Feeling thermometer: Republican candidate" is not clear overall (2.1 degrees), but when Party identification is held constant women are higher by 3.2 degrees on average.
+
+DETAILS
+Each number is the average of *Feeling thermometer: Republican candidate* within one group. The average is **50.3 degrees** for men and **48.2 degrees** for women, a gap of 2.1 degrees. For scale, the standard deviation (roughly how far a typical value is from the average) is 25.5 degrees, so the gap is less than a tenth of a standard deviation.
+
+Holding *Party identification* constant means comparing men with women only among people in the same category of *Party identification*. Within those categories, women are higher by 4.4 degrees among Democrats, 1.5 degrees among Republicans, and 3.2 degrees among Independents. Averaged across these categories, women are higher by 3.2 degrees, give or take about 2.3 degrees.
+
+So holding *Party identification* constant brings out a relationship that the overall comparison was hiding. This can happen when *Party identification* is related to both variables in ways that offset the gap in the overall table. Researchers say that *Party identification* was suppressing the relationship.
+
+A t-test asks whether two averages differ by more than chance would produce; this version allows for the survey weights. If the population really had no difference in average *Feeling thermometer: Republican candidate* between the groups (before the control), a gap at least this large would turn up by chance about 20 times in 100 (**p = .20**). That is not rare, so chance is a plausible explanation, and the result is not statistically significant. This does not prove that there is no relationship. It means that this survey does not give clear evidence of one.
+
+Eta-squared is the share of all the variation in *Feeling thermometer: Republican candidate* that lies between the groups rather than inside them. Here it is **.002**, or less than 1%, which by common rules of thumb is almost no relationship. Most of the variation is among people in the same group.
+
+CAUTIONS
+- **A difference between groups is not proof of a cause.** Holding *Party identification* constant rules out only that one alternative. The groups may still differ in other ways, such as *Education*, that could account for some or all of the gap.
+- 222 of 1,500 people (15%) are left out because they have no post-election weight. Typically these are people who did not take that part of the survey.
+- Results are weighted so that the sample better represents the population the survey is about. Counts (n) are the actual numbers of people who took part.

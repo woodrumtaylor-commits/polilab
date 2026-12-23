@@ -1,0 +1,16 @@
+Correlation: Ideology (5-point) and Gun control measures supported (0-5) (unweighted)
+
+HEADLINE
+People closer to the "Very conservative" end of Ideology tend to have lower values of "Gun control measures supported", a strong relationship (r = −.67).
+
+DETAILS
+The correlation, **r**, runs from −1 to 1. The sign gives the direction, and the distance from 0 gives the strength. Here r is **−.67**: the direction is negative, and by common rules of thumb this is a strong relationship. Squaring it gives r-squared, .45: a straight line based on *Ideology* accounts for about 45% of the variation in *Gun control measures supported*.
+
+The best-fitting line puts the relationship in real units: for each step up in *Ideology*, average *Gun control measures supported* is 0.81 points lower.
+
+If the population really had no straight-line relationship between *Ideology* and *Gun control measures supported*, a correlation at least this far from 0 would turn up by chance less than 1 time in 1,000 (**p < .001**). Chance alone is therefore a poor explanation, and the result is called statistically significant.
+
+CAUTIONS
+- *Ideology* is a set of ordered categories that is being treated as a number. That assumes that every step from one category to the next is the same size, which may not be true.
+- **Correlation is not causation.** People with higher values of *Ideology* may also differ in other ways, such as *Education*, that could account for some or all of this pattern.
+- Survey weights are off, so these numbers describe the people who took the survey. Turn weights on to describe the population.
