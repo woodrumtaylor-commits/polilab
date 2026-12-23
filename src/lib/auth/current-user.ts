@@ -3,7 +3,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { SESSION_COOKIE } from "@/lib/config";
-import { getDb } from "@/lib/db/client";
+import { getDb, hasUsableDatabase } from "@/lib/db/client";
 import type { Role } from "@/lib/db/schema";
 import { homeFor, localPath } from "./paths";
 import { createSession, deleteSession, getSessionUser, type CurrentUser } from "./session";
@@ -17,10 +17,10 @@ export async function getSessionToken(): Promise<string | null> {
   return (await cookies()).get(SESSION_COOKIE)?.value ?? null;
 }
 
-/** The signed-in user or null. Looked up once per request. */
+/** The signed-in user or null. Looked up once per request. Nobody is signed in while no database is connected. */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const token = await getSessionToken();
-  return token ? getSessionUser(await getDb(), token) : null;
+  return token && hasUsableDatabase() ? getSessionUser(await getDb(), token) : null;
 });
 
 /**

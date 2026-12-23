@@ -37,3 +37,6 @@ Read `docs/ARCHITECTURE.md` first. The rules that matter most:
 - **Tests.** `npm test` (Vitest) for logic, `npm run test:e2e` (Playwright) for flows. `npm run typecheck` must pass.
 - **A second server.** Give it its own port and database, and use a production build (two `next dev` servers
   cannot share `.next`): `npm run build`, then `DATABASE_URL=file:./.data/x.db npx next start -p 3101`.
+- **Hosting.** Vercel builds with `npm run build:hosted` (`vercel.json`). Pages that anyone can open must work
+  with no database connected: check `hasUsableDatabase()` before `getDb()` outside signed-in pages. A layout
+  cannot stop its page from running.

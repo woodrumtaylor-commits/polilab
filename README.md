@@ -138,7 +138,25 @@ Everything is optional for local use. See `.env.example`.
 | `INSTRUCTOR_SIGNUP_CODE` | If set, creating an instructor account requires this code               |
 | `DEMO_MODE`              | `1` shows the demo sign-in buttons. Never set it with real student data |
 
+`TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` are read when the first two are not set. Those are the names the
+Turso integration for Vercel adds to a project.
+
 Database migrations in `drizzle/` are applied automatically the first time the database is opened.
+
+### Hosting on Vercel
+
+1. Import the repository as a Vercel project. `vercel.json` makes it build with `npm run build:hosted`.
+2. Add a Turso database from the Vercel Marketplace and connect it to the project, or set `DATABASE_URL` and
+   `DATABASE_AUTH_TOKEN` yourself. Choose the region nearest to the project's functions.
+3. Deploy again. New settings reach only new deployments.
+
+On a production deployment, `build:hosted` applies the database migrations before the build, so a broken
+migration stops the deployment. With `DEMO_MODE=1` it also deletes and rebuilds the demo course, which keeps
+its due dates current; other accounts are not touched. Demo mode also puts a notice on the sign-in pages and
+asks search engines not to list the site.
+
+Until a database is connected, the public pages work and the sign-in pages say that accounts are not set up
+yet. The local SQLite file cannot be used on Vercel, because the disk there is read-only.
 
 ## Before real students use it
 

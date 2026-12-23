@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from "@/lib/config";
+import { isDemoMode } from "@/lib/server/demo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,6 +18,8 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: { default: `${APP_NAME}: ${APP_TAGLINE}`, template: `%s | ${APP_NAME}` },
   description: APP_DESCRIPTION,
+  // A demonstration site should not turn up in search results.
+  ...(isDemoMode() ? { robots: { index: false, follow: false } } : {}),
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

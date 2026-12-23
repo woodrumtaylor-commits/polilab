@@ -4,13 +4,15 @@ import { ConfirmJoinForm, StudentSignUpForm } from "@/components/account/forms";
 import { JoinCodeForm } from "@/components/account/join-code-form";
 import { Alert, ButtonLink } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
-import { getDb } from "@/lib/db/client";
+import { getDb, hasUsableDatabase } from "@/lib/db/client";
 import { findJoinableCourse } from "@/lib/server/enrollment";
 
 export const metadata: Metadata = { title: "Join a course" };
 
 export default async function JoinCodePage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
+  // The layout explains that accounts are not set up; a layout cannot stop its page from running.
+  if (!hasUsableDatabase()) return null;
   const [course, user] = await Promise.all([findJoinableCourse(await getDb(), decode(code)), getCurrentUser()]);
 
   if (!course) {
