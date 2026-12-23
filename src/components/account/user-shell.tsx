@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { AppShell, type NavItem } from "@/components/app-shell";
 import { Button } from "@/components/ui";
 import type { CurrentUser } from "@/lib/auth/session";
@@ -25,21 +24,13 @@ export function UserShell({ user, children }: { user: CurrentUser; children: Rea
     <AppShell
       home={homeFor(user.role)}
       nav={NAV[user.role]}
+      accountLink={{ href: "/account", label: user.name, description: `Account settings for ${user.name}` }}
       account={
-        <>
-          <Link
-            href="/account"
-            aria-label={`Account settings for ${user.name}`}
-            className="max-w-28 truncate rounded-md px-2 py-1 font-medium text-slate-700 hover:bg-slate-100 sm:max-w-48"
-          >
-            {user.name}
-          </Link>
-          <form action={logoutAction}>
-            <Button type="submit" variant="secondary" size="sm">
-              Sign out
-            </Button>
-          </form>
-        </>
+        <form action={logoutAction}>
+          <Button type="submit" variant="secondary" size="sm">
+            Sign out
+          </Button>
+        </form>
       }
     >
       {children}
