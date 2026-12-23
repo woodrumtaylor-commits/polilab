@@ -119,7 +119,7 @@ export function slotsFor(draft: Draft): SlotDef[] {
       ];
     case "crosstab":
       return [
-        { id: "row", title: "Outcome", term: "dependent variable (rows)", role: "outcome (rows)", hint: "What you want to explain, e.g. vote choice.", need: "categories" },
+        { id: "row", title: "Outcome", term: "dependent variable (rows)", role: "outcome (rows)", hint: "What you want to explain, e.g. whether someone voted.", need: "categories" },
         { id: "col", title: "Groups to compare", term: "independent variable (columns)", role: "groups (columns)", hint: "Who you want to compare, e.g. men and women.", need: "categories" },
         { id: "control", title: "Control variable", term: "optional", role: "control variable", hint: "Repeats the table within each category of this variable.", need: "categories", optional: true },
       ];
