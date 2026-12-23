@@ -26,12 +26,9 @@ export function AssignmentPreview({ title, description, datasetId, content }: As
   return (
     <section aria-label={`Preview of ${title}`} className="flex h-[calc(100dvh-9rem)] min-h-[34rem] flex-col overflow-hidden rounded-xl border border-slate-300 bg-slate-50 shadow-sm">
       <header className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-2.5 sm:px-6">
-        <div className="min-w-0">
-          <h2 className="truncate text-base font-semibold tracking-tight text-slate-900 sm:text-lg" title={title}>
-            {title}
-          </h2>
-          <p className="text-xs text-slate-600">Preview. Try anything: nothing is saved, submitted or graded.</p>
-        </div>
+        <h2 className="min-w-0 truncate text-base font-semibold tracking-tight text-slate-900 sm:text-lg" title={title}>
+          {title}
+        </h2>
         <Button
           size="sm"
           variant="secondary"

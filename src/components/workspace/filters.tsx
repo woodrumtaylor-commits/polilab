@@ -29,12 +29,16 @@ export function Filters({ dataset, filters, onChange }: { dataset: Dataset; filt
   const [editing, setEditing] = useState<Editing>(null);
   const close = () => setEditing(null);
   const edited = editing?.step === "edit" ? editing : null;
+  const unit = rowUnit(dataset.meta);
+  const included = unit.survey
+    ? { title: "Who is included", all: "everyone who answered", some: "only people who match" }
+    : { title: `Which ${unit.many} are included`, all: "all of them", some: "only those that match" };
 
   return (
     <div className="flex flex-wrap items-center gap-2" role="group" aria-labelledby="filters-label">
       <p id="filters-label" className="w-full text-sm font-medium text-slate-800">
-        Who is included
-        {filters.length === 0 ? <span className="ml-1.5 font-normal text-slate-600">everyone who answered</span> : <span className="ml-1.5 font-normal text-slate-600">only people who match</span>}
+        {included.title}
+        <span className="ml-1.5 font-normal text-slate-600">{filters.length === 0 ? included.all : included.some}</span>
       </p>
       {filters.map((filter, index) => {
         const text = describeFilter(filter, dataset);
@@ -63,7 +67,7 @@ export function Filters({ dataset, filters, onChange }: { dataset: Dataset; filt
       <VariablePicker
         open={editing?.step === "pick"}
         title="Filter: choose a variable"
-        hint={rowUnit(dataset.meta).survey ? "A filter keeps only some respondents, for example only voters or only people under 30." : `A filter keeps only some ${rowUnit(dataset.meta).many}, for example only those in one region.`}
+        hint={unit.survey ? "A filter keeps only some respondents, for example only voters or only people under 30." : `A filter keeps only some ${unit.many}, for example only those in one region.`}
         dataset={dataset}
         fit={() => ({ ok: true })}
         noteFor={(variable) => (filters.some((filter) => filter.variable === variable.name) ? "Already filtered: choosing it edits that filter" : undefined)}
@@ -77,7 +81,7 @@ export function Filters({ dataset, filters, onChange }: { dataset: Dataset; filt
         {edited ? (
           <FilterForm
             variable={dataset.variable(edited.variable)}
-            unit={rowUnit(dataset.meta)}
+            unit={unit}
             initial={filters[edited.index]}
             onCancel={close}
             onSave={(filter) => {
@@ -107,7 +111,7 @@ function FilterForm({ variable, unit, initial, onSave, onCancel }: { variable: V
   let problem = "";
   if (byCategory) {
     if (codes.length === 0) problem = "Tick at least one category.";
-    else if (codes.length === values.length) problem = "Every category is ticked, so this filter would keep everyone who answered.";
+    else if (codes.length === values.length) problem = unit.survey ? "Every category is ticked, so this filter would keep everyone who answered." : `Every category is ticked, so this filter would keep all the ${unit.many}.`;
   } else if (low === undefined && high === undefined) problem = "Enter a lowest value, a highest value, or both.";
   else if (Number.isNaN(low) || Number.isNaN(high)) problem = "Enter numbers only.";
   else if (low !== undefined && high !== undefined && low > high) problem = "The lowest value is above the highest value.";

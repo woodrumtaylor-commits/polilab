@@ -18,7 +18,7 @@ export default async function GradebookPage({ params }: { params: Promise<{ cour
   const ready = gradebook.assignments.length > 0 && gradebook.students.length > 0;
 
   return (
-    <PageContainer className="pt-6">
+    <PageContainer wide className="pt-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Gradebook</h1>
         {ready ? (
