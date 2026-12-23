@@ -37,8 +37,8 @@ export function Filters({ dataset, filters, onChange }: { dataset: Dataset; filt
   return (
     <div className="flex flex-wrap items-center gap-2" role="group" aria-labelledby="filters-label">
       <p id="filters-label" className="w-full text-sm font-medium text-slate-800">
-        {included.title}
-        <span className="ml-1.5 font-normal text-slate-600">{filters.length === 0 ? included.all : included.some}</span>
+        {included.title}{" "}
+        <span className="ml-0.5 font-normal text-slate-600">{filters.length === 0 ? included.all : included.some}</span>
       </p>
       {filters.map((filter, index) => {
         const text = describeFilter(filter, dataset);

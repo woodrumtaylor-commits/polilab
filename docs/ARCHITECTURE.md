@@ -90,16 +90,19 @@ tests/r-parity/           R scripts + stored reference values
 - Two roles: `instructor` and `student`. Instructors create courses; students join with a course code.
 - Every server action and query checks who is asking: an instructor only touches their own courses,
   a student only their own enrolments and submissions.
-- Attempts: an assignment allows `maxAttempts` submissions (null = unlimited); the best score counts.
+- Attempts: an assignment allows `maxAttempts` submissions (null = unlimited; a new assignment starts with 3).
+  The best score counts.
   After each submission students see which questions were right. Correct answers and explanations
   appear according to `revealAnswers` (`after_due`, `after_submit`, or `never`).
 - Text questions are graded by the instructor; everything else is graded automatically on submit.
 - Late submissions are accepted and flagged unless `lockAfterDue` is on.
 
-## Running several dev servers side by side
+## Running a second copy
 
-Each needs its own build folder, port and database file:
+A second server needs its own port and database file. Use a production build for it, because two `next dev`
+servers cannot share the `.next` folder:
 
 ```
-NEXT_DIST_DIR=.next-a DATABASE_URL=file:./.data/a.db npx next dev -p 3101
+npm run build
+DATABASE_URL=file:./.data/b.db npx next start -p 3101
 ```

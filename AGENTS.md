@@ -35,5 +35,5 @@ Read `docs/ARCHITECTURE.md` first. The rules that matter most:
   for partisan data (`text-dem`, `bg-rep`, ...) and red also for errors. Light theme only. Write for undergraduates:
   plain words, no jargon without a definition.
 - **Tests.** `npm test` (Vitest) for logic, `npm run test:e2e` (Playwright) for flows. `npm run typecheck` must pass.
-- **Dev servers.** To run more than one at a time, give each its own build folder, port and database:
-  `NEXT_DIST_DIR=.next-x DATABASE_URL=file:./.data/x.db npx next dev -p 3101`.
+- **A second server.** Give it its own port and database, and use a production build (two `next dev` servers
+  cannot share `.next`): `npm run build`, then `DATABASE_URL=file:./.data/x.db npx next start -p 3101`.
