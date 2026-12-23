@@ -1,13 +1,13 @@
 import "server-only";
 import type { LabTemplate, LabTemplateSummary } from "@/lib/assignments/types";
+import { LIBRARY } from "./library.generated";
 import { sampleLab } from "./templates/sample";
 
 /**
  * The built-in lab library. Server-only: templates carry answer keys.
- * Add real labs to LIBRARY in course order; `sampleLab` is a test fixture and stays out of it.
+ * LIBRARY is generated from ./definitions by `npx tsx scripts/build-labs.ts`; see docs/LABS.md.
+ * `sampleLab` is a test fixture and stays out of it.
  */
-const LIBRARY: LabTemplate[] = [];
-
 const ALL: LabTemplate[] = [...LIBRARY, sampleLab];
 
 function summarize(template: LabTemplate): LabTemplateSummary {
