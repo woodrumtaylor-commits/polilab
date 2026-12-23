@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Info } from "lucide-react";
+import { rowUnit } from "@/lib/data/unit";
 import { Modal } from "@/components/ui";
 import { useDataset } from "@/components/workspace/use-dataset";
 
@@ -22,7 +23,7 @@ export function DatasetInfo({ datasetId, name }: { datasetId: string; name: stri
         <span className="min-w-0 truncate">
           <span className="hidden text-slate-500 sm:inline">Data: </span>
           <span className="font-medium">{meta?.shortTitle ?? name}</span>
-          {meta ? <span className="hidden text-slate-500 md:inline"> · {meta.n.toLocaleString("en-US")} respondents</span> : null}
+          {meta ? <span className="hidden text-slate-500 md:inline"> · {meta.n.toLocaleString("en-US")} {rowUnit(meta).many}</span> : null}
         </span>
         {meta ? <Info className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" /> : null}
       </button>
@@ -38,7 +39,7 @@ export function DatasetInfo({ datasetId, name }: { datasetId: string; name: stri
               <p className="mt-1 rounded-lg bg-slate-50 px-3 py-2 leading-relaxed">{meta.citation}</p>
             </div>
             <p className="text-slate-600">
-              {meta.n.toLocaleString("en-US")} respondents, {meta.variables.length} variables. License: {meta.license}.
+              {meta.n.toLocaleString("en-US")} {rowUnit(meta).many}, {meta.variables.length} variables. License: {meta.license}.
               {meta.sourceUrl ? (
                 <>
                   {" "}

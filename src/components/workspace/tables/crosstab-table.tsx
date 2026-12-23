@@ -1,4 +1,6 @@
 import type { CrosstabResult, CrosstabTable } from "@/lib/stats/types";
+import type { RowUnit } from "@/lib/data/unit";
+import { countNote } from "./describe-table";
 import { count, num, pct } from "../format";
 import { chiSquareText } from "../statistics";
 import { Cell, Head, RowHead, StatTable } from "./primitives";
@@ -11,10 +13,10 @@ const MODE_TEXT: Record<PercentMode, string> = {
   total: "percentages of the whole table",
 };
 
-export function CrosstabTables({ result, percent = "column", showCounts = false }: { result: CrosstabResult; percent?: PercentMode; showCounts?: boolean }) {
+export function CrosstabTables({ result, percent = "column", showCounts = false, unit }: { result: CrosstabResult; percent?: PercentMode; showCounts?: boolean; unit?: RowUnit }) {
   const { layers, control, row, col, table } = result;
   const title = `${row.label} by ${col.label}`;
-  const props = { result, percent, showCounts };
+  const props = { result, percent, showCounts, unit };
   if (!layers?.length) return <OneTable {...props} table={table} caption={`${title} (${MODE_TEXT[percent]})`} last />;
   return (
     <div className="space-y-8">
@@ -26,7 +28,8 @@ export function CrosstabTables({ result, percent = "column", showCounts = false 
   );
 }
 
-function OneTable({ result, table, caption, percent, showCounts, last }: { result: CrosstabResult; table: CrosstabTable; caption: string; percent: PercentMode; showCounts: boolean; last?: boolean }) {
+function OneTable({ result, table, caption, percent, showCounts, unit, last }: { result: CrosstabResult; table: CrosstabTable; caption: string; percent: PercentMode; showCounts: boolean; unit?: RowUnit; last?: boolean }) {
+  const survey = !unit || unit.survey;
   const { rowCats, colCats, rowTotals, colTotals } = table;
   const grid = { column: table.colPercent, row: table.rowPercent, total: table.totalPercent }[percent];
   const byRow = percent === "row";
@@ -43,9 +46,9 @@ function OneTable({ result, table, caption, percent, showCounts, last }: { resul
           </p>
           {last ? (
             <p>
-              N is the number of people interviewed.
-              {!byRow && colTotals.some((total) => total.n < 30) ? " A bold N marks a group with fewer than 30 people: read its percentages with caution." : ""}
-              {showCounts ? " Counts in parentheses are people interviewed, too." : ""}
+              {countNote(unit)}
+              {!byRow && colTotals.some((total) => total.n < 30) ? ` A bold N marks a group with fewer than 30 ${survey ? "people" : unit?.many}: read its percentages with caution.` : ""}
+              {showCounts ? ` Counts in parentheses are ${survey ? "people interviewed" : unit?.many}, too.` : ""}
               {result.sample.weighted ? " Percentages are weighted, so they can differ from a hand calculation with N." : ""}
             </p>
           ) : null}

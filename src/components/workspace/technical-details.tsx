@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Dataset } from "@/lib/data/dataset";
+import { rowUnit } from "@/lib/data/unit";
 import type { AnalysisResult } from "@/lib/stats/types";
 import { weightLine } from "./builder";
 import { coef, count, df, fixed, num, pct, pStatement, plural } from "./format";
@@ -10,12 +11,13 @@ type Item = [label: string, value: ReactNode];
 /** The statistics behind the reading, for students who need to report them. */
 export function TechnicalDetails({ result, dataset }: { result: AnalysisResult; dataset: Dataset }) {
   const { sample, warnings } = result;
+  const unit = rowUnit(dataset.meta);
   const items: Item[] = [
     ...testItems(result),
-    ["Cases used", `${count(sample.nValid)} of ${count(sample.nTotal)} respondents`],
+    ["Cases used", `${count(sample.nValid)} of ${count(sample.nTotal)} ${unit.many}`],
     [
       "Left out",
-      `${plural(sample.nMissing, "respondent")} without an answer on every variable used` +
+      `${plural(sample.nMissing, unit.one)} without ${unit.survey ? "an answer" : "a value"} on every variable used` +
         (sample.nTotal > sample.nEligible
           ? `; ${count(sample.nTotal - sample.nEligible)} more ${result.spec.filters?.length ? "removed by your filters" : ""}${result.spec.filters?.length && sample.weighted ? " or " : ""}${sample.weighted ? "without a survey weight (for example, not interviewed again after the election)" : ""}`
           : ""),

@@ -4,8 +4,7 @@ import { useCallback, useImperativeHandle, useRef, useState, type CSSProperties,
 import { flushSync } from "react-dom";
 import { ArrowLeft, Check, CircleCheck, Columns2, ListChecks, PanelLeftClose, PencilRuler, X } from "lucide-react";
 import { Button, cn, Markdown } from "@/components/ui";
-import { Workspace } from "@/components/workspace";
-import { useDataset } from "@/components/workspace/use-dataset";
+import { useDataset, Workspace } from "@/components/workspace";
 import type { StudentQuestionResult } from "@/lib/assignments/grade";
 import type { Answer, Answers, AssignmentContent } from "@/lib/assignments/types";
 import { specsEqual } from "@/lib/stats/spec";
@@ -229,7 +228,7 @@ export function Workbench({
             onWiden={() => setSplit(split < EVEN ? EVEN : NARROW)}
           />
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-3 pb-10 @4xl/bench:pr-6 @4xl/bench:pl-1">
-            <Workspace key={loaded.key} compact datasetId={datasetId} initialSpec={loaded.spec} onSpecChange={onSpecChange} attach={attach} />
+            <Workspace key={loaded.key} compact examples={false} datasetId={datasetId} initialSpec={loaded.spec} onSpecChange={onSpecChange} attach={attach} />
           </div>
         </section>
       </div>

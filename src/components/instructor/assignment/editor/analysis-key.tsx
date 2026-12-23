@@ -110,7 +110,7 @@ export function AnalysisKey({
                 known.filters === undefined
                   ? reopen
                   : known.filters.length > 0
-                    ? `Students must limit the analysis to exactly the same respondents (${known.filters.map((filter) => describeFilter(filter, dataset ?? undefined)).join("; ")}).`
+                    ? `Students must limit the analysis to exactly the same cases (${known.filters.map((filter) => describeFilter(filter, dataset ?? undefined)).join("; ")}).`
                     : "Your analysis has no filters, so students must not use any either."
               }
             />
@@ -129,7 +129,13 @@ export function AnalysisKey({
           <Workspace
             datasetId={datasetId}
             initialSpec={requirement && dataset && missing.length === 0 ? specFromKey(requirement, known, dataset) : undefined}
-            attach={{ label: "Use as the expected answer", onAttach: use }}
+            attach={{
+              label: "Use as the expected answer",
+              onAttach: use,
+              prompt: "Is this the analysis students should hand in?",
+              done: "This analysis is now the expected answer.",
+              changed: "You changed the analysis since you chose it. Press the button again to update the expected answer.",
+            }}
           />
         </div>
       </FullDialog>

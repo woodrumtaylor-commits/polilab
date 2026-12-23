@@ -9,8 +9,8 @@ import { linear, ticks } from "./scale";
 import { textWidth, wrapText } from "./text";
 import { useLimit } from "./use-limit";
 
-/** Horizontal bars: the share of respondents in each category. */
-export function FrequencyChart({ result }: { result: DescribeResult }) {
+/** Horizontal bars: the share of respondents (or states, or cases) in each category. */
+export function FrequencyChart({ result, unitMany = "respondents" }: { result: DescribeResult; unitMany?: string }) {
   const all = result.frequencies ?? [];
   const { shown, limited, control } = useLimit(all.length, 20, "categories");
   const biggest = [...all].sort((a, b) => b.percent - a.percent).slice(0, shown);
@@ -35,7 +35,7 @@ export function FrequencyChart({ result }: { result: DescribeResult }) {
       height: bottom + 44,
       body: (
         <>
-          <XAxis scale={x} values={axis} labels={axis.map((value) => `${value}%`)} top={0} bottom={bottom} title="Percent of respondents" titleX={(gutter + width - 48) / 2} />
+          <XAxis scale={x} values={axis} labels={axis.map((value) => `${value}%`)} top={0} bottom={bottom} title={`Percent of ${unitMany}`} titleX={(gutter + width - 48) / 2} />
           {rows.map((row, i) => {
             const mid = i * rowHeight + rowHeight / 2 + 2;
             return (
@@ -70,7 +70,7 @@ export function FrequencyChart({ result }: { result: DescribeResult }) {
     <>
       <ChartFrame
         name={`Bar chart of ${result.variable.label}`}
-        description={`Percent of respondents in each category. ${all.map((row) => `${row.label}: ${pct(row.percent)}`).join("; ")}.`}
+        description={`Percent of ${unitMany} in each category. ${all.map((row) => `${row.label}: ${pct(row.percent)}`).join("; ")}.`}
         layout={layout}
       />
       {control}

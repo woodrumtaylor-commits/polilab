@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Filter as FilterIcon, Plus, X } from "lucide-react";
 import type { Dataset } from "@/lib/data/dataset";
+import { rowUnit, type RowUnit } from "@/lib/data/unit";
 import type { VariableMeta } from "@/lib/data/types";
 import type { Filter } from "@/lib/stats/types";
 import { Button, Input, Label, Modal } from "@/components/ui";
@@ -62,7 +63,7 @@ export function Filters({ dataset, filters, onChange }: { dataset: Dataset; filt
       <VariablePicker
         open={editing?.step === "pick"}
         title="Filter: choose a variable"
-        hint="A filter keeps only some respondents, for example only voters or only people under 30."
+        hint={rowUnit(dataset.meta).survey ? "A filter keeps only some respondents, for example only voters or only people under 30." : `A filter keeps only some ${rowUnit(dataset.meta).many}, for example only those in one region.`}
         dataset={dataset}
         fit={() => ({ ok: true })}
         noteFor={(variable) => (filters.some((filter) => filter.variable === variable.name) ? "Already filtered: choosing it edits that filter" : undefined)}
@@ -76,6 +77,7 @@ export function Filters({ dataset, filters, onChange }: { dataset: Dataset; filt
         {edited ? (
           <FilterForm
             variable={dataset.variable(edited.variable)}
+            unit={rowUnit(dataset.meta)}
             initial={filters[edited.index]}
             onCancel={close}
             onSave={(filter) => {
@@ -89,7 +91,7 @@ export function Filters({ dataset, filters, onChange }: { dataset: Dataset; filt
   );
 }
 
-function FilterForm({ variable, initial, onSave, onCancel }: { variable: VariableMeta; initial?: Filter; onSave: (filter: Filter) => void; onCancel: () => void }) {
+function FilterForm({ variable, unit, initial, onSave, onCancel }: { variable: VariableMeta; unit: RowUnit; initial?: Filter; onSave: (filter: Filter) => void; onCancel: () => void }) {
   const values = variable.values ?? [];
   const byCategory = values.length > 0;
   const [codes, setCodes] = useState<number[]>(() => {
@@ -123,7 +125,7 @@ function FilterForm({ variable, initial, onSave, onCancel }: { variable: Variabl
     >
       {byCategory ? (
         <fieldset>
-          <legend className="mb-2 text-sm font-medium text-slate-700">Keep only respondents who answered:</legend>
+          <legend className="mb-2 text-sm font-medium text-slate-700">{unit.survey ? "Keep only respondents who answered:" : `Keep only ${unit.many} in these categories:`}</legend>
           <div className="max-h-[45vh] space-y-0.5 overflow-y-auto pl-0.5">
             {values.map((value) => (
               <label key={value.code} className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm hover:bg-slate-50">
@@ -141,8 +143,8 @@ function FilterForm({ variable, initial, onSave, onCancel }: { variable: Variabl
       ) : (
         <fieldset>
           <legend className="mb-2 text-sm font-medium text-slate-700">
-            Keep only respondents between
-            {variable.min !== undefined && variable.max !== undefined ? ` (the survey has ${variable.min} to ${variable.max}${variable.unit ? ` ${variable.unit}` : ""})` : ""}:
+            Keep only {unit.many} between
+            {variable.min !== undefined && variable.max !== undefined ? ` (the data run from ${variable.min} to ${variable.max}${variable.unit ? ` ${variable.unit}` : ""})` : ""}:
           </legend>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">

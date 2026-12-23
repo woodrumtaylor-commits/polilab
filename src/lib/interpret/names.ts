@@ -1,12 +1,11 @@
 /** Turns variable and category labels into phrases that fit inside a sentence. */
 import type { Dataset } from "@/lib/data/dataset";
 import type { VariableMeta } from "@/lib/data/types";
+import { rowUnit } from "@/lib/data/unit";
 import type { AnalysisResult, Category, VarRef } from "@/lib/stats/types";
 import { fixed, list, plainLabel, quoted, variableToken } from "./text";
 
 const withoutScaleNote = (label: string) => label.replace(/\s*\(\d[^)]*\)\s*$/, "") || label;
-
-const US_STATE = /^(alabama|california|new york|texas|wyoming)$/i;
 
 /** What one row of the dataset is: a person in a survey, or a state / unit in an aggregate file. */
 export interface Unit {
@@ -48,12 +47,8 @@ const DID: Record<string, string> = {
 const ANSWER = /^((strongly|somewhat|definitely|probably|very|not (very|at all|too)) )?(support|oppose|favor|approve|disapprove|agree|disagree|yes|no|neither.*|not sure|don't know)$/i;
 
 export function makeNames(result: AnalysisResult, dataset: Dataset, refs: VarRef[]): Names {
-  const labels = dataset.meta.rowLabels;
-  const unit: Unit = !labels
-    ? { one: "person", many: "people", survey: true }
-    : labels.some((label) => US_STATE.test(label))
-      ? { one: "state", many: "states", survey: false }
-      : { one: "case", many: "cases", survey: false };
+  const rows = rowUnit(dataset.meta);
+  const unit: Unit = rows.survey ? { one: "person", many: "people", survey: true } : rows;
 
   const variable = (ref: { name: string; label: string }) => {
     const short = withoutScaleNote(ref.label);

@@ -1,14 +1,16 @@
 import type { DescribeResult } from "@/lib/stats/types";
+import type { RowUnit } from "@/lib/data/unit";
 import { count, num, pct } from "../format";
 import { Cell, Head, RowHead, StatTable } from "./primitives";
 
-export function DescribeTables({ result }: { result: DescribeResult }) {
+export function DescribeTables({ result, unit }: { result: DescribeResult; unit?: RowUnit }) {
   const { summary, frequencies, variable, sample } = result;
+  const nNote = countNote(unit);
   const weightedNote = sample.weighted ? " Percentages are weighted." : "";
   return (
     <div className="space-y-8">
       {summary ? (
-        <StatTable narrow caption={`Summary of ${variable.label}`} notes={<p>N is the number of people interviewed.{sample.weighted ? " All other figures are weighted." : ""}</p>}>
+        <StatTable narrow caption={`Summary of ${variable.label}`} notes={<p>{nNote}{sample.weighted ? " All other figures are weighted." : ""}</p>}>
           <thead>
             <tr>
               <Head first>Statistic</Head>
@@ -36,7 +38,7 @@ export function DescribeTables({ result }: { result: DescribeResult }) {
         </StatTable>
       ) : null}
       {frequencies ? (
-        <StatTable narrow caption={`${variable.label}: how many gave each answer`} notes={<p>N is the number of people interviewed.{weightedNote}</p>}>
+        <StatTable narrow caption={`${variable.label}: ${unit && !unit.survey ? `how many ${unit.many} are in each category` : "how many gave each answer"}`} notes={<p>{nNote}{weightedNote}</p>}>
           <thead>
             <tr>
               <Head first>{summary ? "Value" : "Category"}</Head>
@@ -67,4 +69,9 @@ export function DescribeTables({ result }: { result: DescribeResult }) {
       ) : null}
     </div>
   );
+}
+
+/** What N counts: interviews in a survey, rows (for example states) in any other file. */
+export function countNote(unit?: RowUnit): string {
+  return !unit || unit.survey ? "N is the number of people interviewed." : `N is the number of ${unit.many}.`;
 }

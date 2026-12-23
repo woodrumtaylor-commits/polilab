@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, ChevronDown, Copy, ImageDown } from "lucide-react";
 import type { Dataset } from "@/lib/data/dataset";
+import { rowUnit } from "@/lib/data/unit";
 import { interpret } from "@/lib/interpret";
 import type { AnalysisResult } from "@/lib/stats/types";
 import {
@@ -32,7 +33,7 @@ export function Results({ result, dataset, stale, share }: { result: AnalysisRes
   const [showCounts, setShowCounts] = useState(false);
   const chartBox = useRef<HTMLDivElement>(null);
   const tableBox = useRef<HTMLDivElement>(null);
-  const text = chartText(result);
+  const text = chartText(result, dataset);
   const crosstab = result.kind === "crosstab";
 
   async function savePng() {
@@ -122,7 +123,7 @@ export function Results({ result, dataset, stale, share }: { result: AnalysisRes
 function Chart({ result, dataset, mode }: { result: AnalysisResult; dataset: Dataset; mode: CrosstabChartMode }) {
   switch (result.kind) {
     case "describe":
-      return result.histogram ? <Histogram result={result} unit={dataset.variable(result.variable.name).unit} /> : <FrequencyChart key={result.variable.name} result={result} />;
+      return result.histogram ? <Histogram result={result} unit={dataset.variable(result.variable.name).unit} /> : <FrequencyChart key={result.variable.name} result={result} unitMany={rowUnit(dataset.meta).many} />;
     case "crosstab":
       return <CrosstabChart result={result} mode={mode} />;
     case "means":
@@ -134,10 +135,11 @@ function Chart({ result, dataset, mode }: { result: AnalysisResult; dataset: Dat
   }
 }
 
-function chartText(result: AnalysisResult): { title: string; subtitle: string } {
+function chartText(result: AnalysisResult, dataset: Dataset): { title: string; subtitle: string } {
+  const unit = rowUnit(dataset.meta);
   switch (result.kind) {
     case "describe":
-      return { title: result.variable.label, subtitle: result.histogram ? "Percent of respondents at each value" : "Percent of respondents giving each answer" };
+      return { title: result.variable.label, subtitle: result.histogram ? `Percent of ${unit.many} at each value` : unit.survey ? "Percent of respondents giving each answer" : `Percent of ${unit.many} in each category` };
     case "crosstab":
       return {
         title: `${result.row.label} by ${result.col.label}`,
@@ -152,12 +154,12 @@ function chartText(result: AnalysisResult): { title: string; subtitle: string } 
       const points = drawnPoints(result.points);
       const what =
         points.mode === "cells"
-          ? `Bigger bubbles hold more respondents${result.points.mode === "sample" ? ` (${result.points.x.length.toLocaleString("en-US")} randomly chosen out of ${result.points.sampledFrom.toLocaleString("en-US")})` : ""}.`
+          ? `Bigger bubbles hold more ${unit.many}${result.points.mode === "sample" ? ` (${result.points.x.length.toLocaleString("en-US")} randomly chosen out of ${result.points.sampledFrom.toLocaleString("en-US")})` : ""}.`
           : points.mode === "sample"
-            ? `Dots are ${points.x.length.toLocaleString("en-US")} randomly chosen respondents out of ${points.sampledFrom.toLocaleString("en-US")}.`
+            ? `Dots are ${points.x.length.toLocaleString("en-US")} randomly chosen ${unit.many} out of ${points.sampledFrom.toLocaleString("en-US")}.`
             : points.labels
-              ? "Each dot is one case. Point at a dot to see its name."
-              : "Each dot is one respondent.";
+              ? `Each dot is one ${unit.one}. Point at a dot to see its name.`
+              : `Each dot is one ${unit.one}.`;
       return { title: `${result.y.label} by ${result.x.label}`, subtitle: `${what} The line is the best straight-line fit.` };
     }
     case "regression":

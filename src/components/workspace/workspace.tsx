@@ -24,8 +24,13 @@ export interface WorkspaceProps {
   syncUrl?: boolean;
   /** Called whenever the runnable analysis changes; null while it is incomplete. */
   onSpecChange?: (spec: AnalysisSpec | null) => void;
-  /** Assignment mode: a prominent button hands the current analysis over once it has a result. */
-  attach?: { label: string; onAttach: (spec: AnalysisSpec) => void };
+  /**
+   * Assignment mode: a prominent button hands the current analysis over once it has a result.
+   * `prompt`, `done` and `changed` replace the wording written for students ("Is this the analysis you want to hand in?").
+   */
+  attach?: { label: string; onAttach: (spec: AnalysisSpec) => void; prompt?: string; done?: string; changed?: string };
+  /** Offer "Show me an example" while nothing is chosen. Defaults to on, except in assignment mode. */
+  examples?: boolean;
   /** Embedded in a narrow column (about 720px): the variable browser becomes a slide-over. */
   compact?: boolean;
 }
@@ -46,7 +51,7 @@ const ICONS: Record<AnalysisKind, LucideIcon> = {
   regression: TrendingUp,
 };
 
-function ReadyWorkspace({ dataset, initialSpec, syncUrl = false, onSpecChange, attach, compact = false }: WorkspaceProps & { dataset: Dataset }) {
+function ReadyWorkspace({ dataset, initialSpec, syncUrl = false, onSpecChange, attach, examples, compact = false }: WorkspaceProps & { dataset: Dataset }) {
   // Only ever rendered in the browser (after the dataset has loaded), so reading the URL here is safe.
   const [start] = useState(() => {
     const fromUrl = syncUrl ? queryToDraft(window.location.search, dataset) : null;
@@ -141,9 +146,9 @@ function ReadyWorkspace({ dataset, initialSpec, syncUrl = false, onSpecChange, a
               {outcome.error}
             </Alert>
           ) : null}
-          {result && attach ? <AttachBar label={attach.label} onAttach={() => attach.onAttach(result.spec)} specKey={specKey} /> : null}
+          {result && attach ? <AttachBar label={attach.label} prompt={attach.prompt} done={attach.done} changed={attach.changed} onAttach={() => attach.onAttach(result.spec)} specKey={specKey} /> : null}
           {result ? <Results key={result.kind} result={result} dataset={dataset} stale={stale} share={share} /> : null}
-          {!spec ? <NextStep dataset={dataset} draft={draft} onExample={attach ? undefined : update} /> : null}
+          {!spec ? <NextStep dataset={dataset} draft={draft} onExample={(examples ?? !attach) ? update : undefined} /> : null}
         </div>
       </div>
       <Drawer open={browsing} onClose={() => setBrowsing(false)} title="Variables">
@@ -201,7 +206,7 @@ function KindTabs({ value, onChange }: { value: AnalysisKind; onChange: (kind: A
   );
 }
 
-function AttachBar({ label, onAttach, specKey }: { label: string; onAttach: () => void; specKey: string }) {
+function AttachBar({ label, prompt, done, changed, onAttach, specKey }: { label: string; prompt?: string; done?: string; changed?: string; onAttach: () => void; specKey: string }) {
   const [attached, setAttached] = useState<string | null>(null);
   const isAttached = attached === specKey;
   return (
@@ -213,10 +218,10 @@ function AttachBar({ label, onAttach, specKey }: { label: string; onAttach: () =
     >
       <p role="status" className={cn("text-sm font-medium", isAttached ? "text-emerald-900" : "text-brand-900")}>
         {isAttached
-          ? "Attached. Your answer now includes this analysis."
+          ? (done ?? "Attached. Your answer now includes this analysis.")
           : attached
-            ? "You changed the analysis since you attached it. Attach it again to update your answer."
-            : "Is this the analysis you want to hand in?"}
+            ? (changed ?? "You changed the analysis since you attached it. Attach it again to update your answer.")
+            : (prompt ?? "Is this the analysis you want to hand in?")}
       </p>
       <Button
         disabled={isAttached}

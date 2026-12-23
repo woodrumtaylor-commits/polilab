@@ -1,23 +1,25 @@
 import type { MeansResult, MeansTable } from "@/lib/stats/types";
+import type { RowUnit } from "@/lib/data/unit";
+import { countNote } from "./describe-table";
 import { count, num } from "../format";
 import { meansTestText } from "../statistics";
 import { Cell, Head, RowHead, StatTable } from "./primitives";
 
-export function MeansTables({ result }: { result: MeansResult }) {
+export function MeansTables({ result, unit }: { result: MeansResult; unit?: RowUnit }) {
   const { layers, control, outcome, group, table } = result;
   const title = `Average ${outcome.label} by ${group.label}`;
-  if (!layers?.length) return <OneTable result={result} table={table} caption={title} last />;
+  if (!layers?.length) return <OneTable result={result} table={table} caption={title} unit={unit} last />;
   return (
     <div className="space-y-8">
       {layers.map((layer) => (
-        <OneTable key={layer.category.code} result={result} table={layer.table} caption={`${control?.label}: ${layer.category.label}. ${title}`} />
+        <OneTable key={layer.category.code} result={result} table={layer.table} caption={`${control?.label}: ${layer.category.label}. ${title}`} unit={unit} />
       ))}
-      <OneTable result={result} table={table} caption={`Everyone together, without the control. ${title}`} last />
+      <OneTable result={result} table={table} caption={`Everyone together, without the control. ${title}`} unit={unit} last />
     </div>
   );
 }
 
-function OneTable({ result, table, caption, last }: { result: MeansResult; table: MeansTable; caption: string; last?: boolean }) {
+function OneTable({ result, table, caption, unit, last }: { result: MeansResult; table: MeansTable; caption: string; unit?: RowUnit; last?: boolean }) {
   const { difference, test } = table;
   const label = (code: number) => table.groups.find((g) => g.category.code === code)?.category.label ?? String(code);
   return (
@@ -32,7 +34,7 @@ function OneTable({ result, table, caption, last }: { result: MeansResult; table
             </p>
           ) : null}
           <p>{test ? `${meansTestText(test)}.` : "No significance test: it needs at least two groups with cases."}</p>
-          {last ? <p>N is the number of people interviewed.{result.sample.weighted ? " All other figures are weighted." : ""}</p> : null}
+          {last ? <p>{countNote(unit)}{result.sample.weighted ? " All other figures are weighted." : ""}</p> : null}
         </>
       }
     >
